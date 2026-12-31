@@ -24,6 +24,12 @@ import all HodgeConjecture.Realization.Betti.PointExcision
 import all HodgeConjecture.Realization.FinitePointSupports
 import all HodgeConjecture.Realization.GeometricPointTrace
 import all HodgeConjecture.Realization.GeometricChartData
+import all HodgeConjecture.Realization.Betti.ComplexLinearHomotopy
+import all HodgeConjecture.Realization.Betti.PuncturedHomotopy
+import all HodgeConjecture.Realization.Betti.ChartDerivative
+import all HodgeConjecture.Realization.Betti.ChartIndependence
+import all HodgeConjecture.Realization.Betti.PuncturedPullback
+import all HodgeConjecture.Realization.Betti.PointPullback
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 
@@ -128,6 +134,19 @@ run_cmd do
   let chartData := `HodgeConjecture.GeometricHodge.ChartData.toLocalData
   let chartLift := `HodgeConjecture.GeometricHodge.ChartData.lift_away
   let chartStatement := `HodgeConjecture.GeometricHodge.statement_iff_of_chart_data
+  let linearPath := `HodgeConjecture.ComplexLinearHomotopy.homotopic_id
+  let radius := `HodgeConjecture.DerivativeHomotopy.exists_radius
+  let punctured := `HodgeConjecture.DerivativeHomotopy.homotopic
+  let derivative := `HodgeConjecture.ChartOrientation.transition_derivative
+  let pointOpen := `HodgeConjecture.SingularSupports.pointPull_open
+  let pullChart := `HodgeConjecture.SingularSupports.centeredChart_pull
+  let pullResidue := `HodgeConjecture.SingularSupports.pointPull_residue
+  let pullHomotopy := `HodgeConjecture.SingularSupports.pointPull_eq_of_punctured_homotopy
+  let centeredLocal := `HodgeConjecture.ChartOrientation.centeredChart_eq_of_derivative
+  let centeredAnalytic := `HodgeConjecture.ChartOrientation.centeredChart_eq
+  let traceEq := `HodgeConjecture.SingularSupports.chartTrace_eq
+  let scaleOne := `HodgeConjecture.SingularSupports.chartTrace_transition_eq_one
+  let intrinsic := `HodgeConjecture.GeometricHodge.Variety.pointTraces_eq_chartTrace
   let some expected := challenge.find? criterion
     | throwError "Missing Challenge theorem"
   let some actual := solution.find? criterion
@@ -226,6 +245,17 @@ run_cmd do
   checkUses chartData [inRange, crossBound]
   checkUses chartLift [lift, chartData]
   checkUses chartStatement [chartData, geometric]
+  checkUses punctured [linearPath]
+  checkUses derivative [`ModelWithCorners.isInvertible_fderivWithin_extendCoordChange]
+  checkUses pullResidue [`HodgeConjecture.RelativeCochains.connecting_subtype_naturality]
+  checkUses pullHomotopy [originMap, pullResidue,
+    `HodgeConjecture.SingularHomotopy.cohomologyPullback_eq_of_homotopic]
+  checkUses centeredLocal [radius, punctured, pullHomotopy, pullChart,
+    `HodgeConjecture.SingularSupports.pointPull_open_injective]
+  checkUses centeredAnalytic [centeredLocal, derivative]
+  checkUses traceEq [centeredAnalytic]
+  checkUses scaleOne [traceEq]
+  checkUses intrinsic [traceEq]
   for decl in [criterion, signed, localCriterion, vanishing, above, bounded, endpoint,
       injective, bijective, filtered, middle, transfer, diagonal, normalized, reading,
       zeroMap, leftInverse, rightInverse, degreeZero, signedZero, image, paths, dimZero,
@@ -237,7 +267,9 @@ run_cmd do
       excision, chartExcision, isolated, low, originMap, originApply, originPositive, sign,
       origin, originBelow, centered, localTrace, localBelow, transition, finiteLower,
       finiteVanish, tracePoints, pointOne, pointBelow, lowerOne, crossOne, curveTrace,
-      topTraces, inRange, topData, crossBound, chartData, chartLift, chartStatement] do
+      topTraces, inRange, topData, crossBound, chartData, chartLift, chartStatement,
+      linearPath, radius, punctured, derivative, pointOpen, pullChart, pullResidue,
+      pullHomotopy, centeredLocal, centeredAnalytic, traceEq, scaleOne, intrinsic] do
     unless (solution.find? decl).isSome do throwError "Missing {decl}"
     let axioms ← Lean.collectAxioms decl
     for ax in axioms do

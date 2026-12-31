@@ -14,7 +14,8 @@ project:
     kernel of the signed evaluation differences within each component.
     In positive codimension, local traces and residues with vanishing
     on crossings give Chow maps. Excision in étale charts computes
-    top-degree point traces and vanishing below the top degree. This
+    top-degree point traces and vanishing below the top degree. Analytic
+    changes of coordinates preserve the traces. The vanishing
     handles crossings for curves. The restriction kernel at each support
     is both a space of signed differences and the cycle image of the span
     of that generator. Independent period tests give detection.
@@ -104,8 +105,8 @@ automation:
 fidelity:
   divergences: >-
     The compared statement quantifies over linear maps. The geometric
-    application constructs point traces in chosen charts. Invariance
-    of their normalization under holomorphic coordinate changes, traces
+    application proves invariance of the point traces under holomorphic
+    coordinate changes. Comparison with the classical orientation, traces
     for positive-dimensional supports, residue equations, crossing
     vanishing for supports of dimension at least two, analytic
     connectedness, general Betti finiteness and compatibility with

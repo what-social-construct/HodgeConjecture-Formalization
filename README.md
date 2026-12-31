@@ -151,10 +151,22 @@ handles the first degree in the vanishing argument.
 The trace inverts these maps and evaluates on the
 [counterclockwise circle cycle](HodgeConjecture/Realization/Betti/Examples/CircleOrientedPairing.lean).
 The [relative boundary](HodgeConjecture/Realization/Betti/PointBoundary.lean)
-is the residue map used below. The relative generator depends on the
-chosen chart in the construction. `chartTrace_transition` gives a
-nonzero rational change of scale. Proving that scale equals one for
-holomorphic transitions remains open here.
+is the residue map used below.
+
+**Why the chart does not matter.** For arbitrary topological charts,
+`chartTrace_transition` gives a nonzero rational scale factor. For two
+charts of the maximal complex analytic atlas, `chartTrace_eq` identifies
+the entire trace and `chartTrace_transition_eq_one` forces the factor to
+be $1$. This includes complex dimension zero.
+
+On a small punctured ball the [centered coordinate change](HodgeConjecture/Realization/Betti/ChartIndependence.lean)
+[deforms to its derivative](HodgeConjecture/Realization/Betti/DerivativeHomotopy.lean).
+The derivative is complex linear and invertible. To
+[deform it to the identity](HodgeConjecture/Realization/Betti/ComplexLinearHomotopy.lean),
+choose a path in the complex parameter plane avoiding the finitely many
+singular interpolations. [Naturality of the residue](HodgeConjecture/Realization/Betti/PuncturedPullback.lean)
+and excision then identify the two relative classes. This argument fixes
+the change of coordinates for the chosen circle normalization.
 
 ### Relative units and residues
 
@@ -243,7 +255,7 @@ criterion allows arbitrary known subspaces and infinite-dimensional spaces.
 ## What remains open
 
 - Prove analytic connectedness of each component in positive dimension.
-- Compare the point normalization across charts and with the classical
+- Compare the intrinsic point normalization with the classical
   complex orientation. Construct traces for positive-dimensional supports.
 - Prove crossing vanishing for higher-dimensional supports, establish the
   principal-divisor residue equations and identify the classical cycle map.

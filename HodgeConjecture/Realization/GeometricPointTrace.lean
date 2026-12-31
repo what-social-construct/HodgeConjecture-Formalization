@@ -2,7 +2,7 @@ module
 
 public import HodgeConjecture.Realization.Betti.IsolatedPointTrace
 public import HodgeConjecture.Realization.Betti.PointLowDegrees
-public import HodgeConjecture.Realization.Betti.PointBoundary
+public import HodgeConjecture.Realization.Betti.ChartIndependence
 public import HodgeConjecture.Realization.FinitePointSupports
 public import HodgeConjecture.Realization.ProjectiveTopology
 
@@ -11,8 +11,8 @@ public import HodgeConjecture.Realization.ProjectiveTopology
 
 Compute the supported group in a chosen chart. Below twice the dimension
 it vanishes. In the top degree the relative boundary and angular trace
-provide a rational coordinate. Independence of this normalization under
-a change of holomorphic charts is a separate question.
+provide a rational coordinate. Holomorphic changes of chart preserve
+this coordinate and the relative unit exactly.
 -/
 
 @[expose] public noncomputable section
@@ -22,6 +22,9 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
 namespace HodgeConjecture
+
+open scoped Manifold ContDiff
+open IsManifold
 
 namespace SingularSupports
 
@@ -53,8 +56,7 @@ theorem chart_below (m : ℕ) (hlt : m < 2 * d) :
   have := origin_below d m hlt
   exact (centeredChart e x hx m).symm.surjective.subsingleton
 
-/-- The transition scalar is nonzero. Its value for two holomorphic
-charts still requires a comparison of the orientations. -/
+/-- For arbitrary topological charts the transition scalar is nonzero. -/
 theorem chartTrace_transition (e' : OpenPartialHomeomorph X (Fin d → ℂ))
     (hx' : x ∈ e'.source) :
     ∃ q : ℚ, q ≠ 0 ∧ (chartTrace e' x hx').symm 1 = q • (chartTrace e x hx).symm 1 := by
@@ -64,6 +66,31 @@ theorem chartTrace_transition (e' : OpenPartialHomeomorph X (Fin d → ℂ))
   · simp [t, u]
   · change u = t u • t.symm 1
     rw [← map_smul, smul_eq_mul, mul_one, LinearEquiv.symm_apply_apply]
+
+section Analytic
+
+variable [ChartedSpace (Fin d → ℂ) X]
+  (e' : OpenPartialHomeomorph X (Fin d → ℂ)) (hx' : x ∈ e'.source)
+  (he : e ∈ maximalAtlas 𝓘(ℂ, Fin d → ℂ) ω X)
+  (he' : e' ∈ maximalAtlas 𝓘(ℂ, Fin d → ℂ) ω X)
+
+include he he' in
+/-- The entire trace is unchanged under analytic coordinate changes. -/
+theorem chartTrace_eq :
+    chartTrace e x hx = chartTrace e' x hx' := by
+  unfold chartTrace
+  rw [ChartOrientation.centeredChart_eq e e' x hx hx' he he']
+
+include he he' in
+/-- This identifies the scalar of any comparison of the two units. -/
+theorem chartTrace_transition_eq_one {q : ℚ}
+    (hq : (chartTrace e' x hx').symm 1 = q • (chartTrace e x hx).symm 1) :
+    q = 1 := by
+  rw [chartTrace_eq e x hx e' hx' he he'] at hq
+  have h := congrArg (chartTrace e' x hx') hq
+  simpa using h.symm
+
+end Analytic
 
 end SingularSupports
 
@@ -76,6 +103,15 @@ variable (V : Variety)
 /-- Use the atlas from étale coordinates on the original complex point space. -/
 def pointTraces : PointTraces V.map (2 * V.dim) := fun x ↦
   chartTrace (chartAt (Fin V.dim → ℂ) x) x (mem_chart_source _ _)
+
+/-- Any chart in the maximal complex analytic atlas computes the same trace. -/
+theorem pointTraces_eq_chartTrace (x : Scheme.ComplexPoints V.map)
+    (e : OpenPartialHomeomorph (Scheme.ComplexPoints V.map) (Fin V.dim → ℂ))
+    (hx : x ∈ e.source)
+    (he : e ∈ maximalAtlas 𝓘(ℂ, Fin V.dim → ℂ) ω (Scheme.ComplexPoints V.map)) :
+    V.pointTraces x = chartTrace e x hx :=
+  chartTrace_eq (chartAt (Fin V.dim → ℂ) x) x (mem_chart_source _ _) e hx
+    (chart_mem_maximalAtlas x) he
 
 @[simp] theorem pointTraces_unit (x : Scheme.ComplexPoints V.map) :
     V.pointTraces x ((V.pointTraces x).symm 1) = 1 :=
