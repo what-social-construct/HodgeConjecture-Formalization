@@ -18,6 +18,25 @@ namespace HodgeConjecture.Specialization
 
 open LinearMap
 
+section SignedDifference
+
+variable {K U V W : Type*} [Field K]
+  [AddCommGroup U] [Module K U] [AddCommGroup V] [Module K V]
+  [AddCommGroup W] [Module K W]
+
+/-- The signed difference, with the convention second ruling minus first.
+The two classes agree after specialization but can differ beforehand. -/
+def aVanishingCycle (first second : U →ₗ[K] V) : U →ₗ[K] V :=
+  second - first
+
+/-- Equal specializations put the signed difference in the kernel. -/
+theorem aVanishingCycle_mem_ker (first second : U →ₗ[K] V) (S : V →ₗ[K] W)
+    (h : ∀ x, S (second x) = S (first x)) (x : U) :
+    aVanishingCycle first second x ∈ ker S := by
+  rw [mem_ker, aVanishingCycle, sub_apply, map_sub, h, sub_self]
+
+end SignedDifference
+
 /-- Each specialization S i is invariant under its own operator T i.
 The invariant tests detect E modulo the known classes. -/
 theorem descent
@@ -41,8 +60,8 @@ theorem descent
   intro i
   apply LinearMap.ext
   intro x
-  have h : T i x - x ∈ ker (S i) := by
-    rw [mem_ker, map_sub, invariant, sub_self]
+  have h : T i x - x ∈ ker (S i) :=
+    aVanishingCycle_mem_ker (LinearMap.id : V →ₗ[ℚ] V) (T i) (S i) (invariant i) x
   exact sub_eq_zero.mp ((map_sub φ (T i x) x).symm.trans (vanishes _ (lift i h)))
 
 end HodgeConjecture.Specialization

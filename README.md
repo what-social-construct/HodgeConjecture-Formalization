@@ -1,9 +1,11 @@
 # Specialization and the rational Hodge target
 
-**Conditional result.** Fix a family of cycle maps on smooth projective
-complex varieties. To obtain a Chow representative for every rational class
-passing the filtration test, it suffices to supply specialization data in
-codimensions $0 \le p \le \dim X$. Above that range the zero cycle suffices.
+**Conditional result.** Supply cycle maps and specialization data for
+$1\le p\le\dim X$ on smooth projective complex varieties. With the
+component map in codimension zero and the zero map above the dimension,
+the full target holds if and only if any two complex points on the same
+irreducible component can be joined by a path. This last condition is
+automatic in dimension zero.
 
 **Editorial rule.** Include a result only if it discharges a hypothesis,
 establishes a geometric identification needed by the proof, or verifies
@@ -14,9 +16,9 @@ a dependency of the final theorem.
 1. [The geometric statement](HodgeConjecture/Realization/GeometricHodgeStatement.lean)
    defines `Variety`, `Chow`, `Betti`, `hodgeClasses` and `Statement`.
 2. [The main theorem](HodgeConjecture.lean),
-   `GeometricHodge.statement_of_bounded_specialization`, splits the proof at
-   the dimension of the variety. `SpecializationData` lists the assumptions
-   for the lower range.
+   `GeometricHodge.statement_iff_of_positive_specialization`, separates
+   codimension zero, positive codimensions up to the dimension and the
+   range above it. `fromPositive` assembles the three maps.
 3. [The linear argument](Solution.lean) proves `Specialization.descent`.
    [Challenge.lean](Challenge.lean) states the same implication independently
    using Mathlib alone.
@@ -32,8 +34,36 @@ V=H^{2p}(X(\mathbf C),\mathbf Q),\qquad
 E=\{\alpha\in V:\alpha_{\mathbf C}\text{ passes the }F^p\text{ test}\}.
 $$
 
-The filtration is specified independently of the supplied map
+The filtration is specified independently of the cycle map
 $\mathrm{cl}:Z\to V$. The goal is $E\subseteq\operatorname{im}\mathrm{cl}$.
+
+## Codimension zero and `aVanishingCycle`
+
+The [component map](HodgeConjecture/Realization/GeometricCycleZeroComponents.lean)
+sends the fundamental class of a component $C$ to the indicator of
+$C(\mathbf C)$. Smoothness makes the components open and closed, so the
+indicator is a singular zero-cocycle. No principal divisor can come from
+a carrier of dimension $d+1$. The map therefore descends to rational Chow.
+[Evaluation on one point of each component](HodgeConjecture/Realization/GeometricCycleZeroLift.lean)
+recovers every coefficient. The map is injective and is zero exactly when
+the scheme is empty.
+
+[`aVanishingCycle`](Solution.lean) takes the second map minus the first,
+following the [signed ruling convention](https://github.com/what-social-construct/HodgeConjecture/blob/cd3501fdf1a100e59eb57b2bb77d32f954801288/HodgeConjecture/Realization/Etale/QuadricDiagonal.lean#L37).
+In degree zero use the two evaluations at $x$ and $y$.
+
+$$
+\delta_{x,y}=\operatorname{ev}_y-\operatorname{ev}_x,\qquad
+\operatorname{im}(\mathrm{cl}_0)
+=\bigcap_{C}\ \bigcap_{x,y\in C(\mathbf C)}\ker\delta_{x,y}.
+$$
+
+The outer intersection runs over irreducible components. A class killed
+by every such difference is constant on each component, so reconstruction
+gives a Chow representative. On all of $H^0$, $\delta_{x,y}=0$ exactly
+when the points are joined by a path. Otherwise the indicator of the path
+component of $x$ separates them. Since every rational zero-class passes
+the filtration test, this gives the [exact path criterion](HodgeConjecture/Realization/GeometricComponentPaths.lean).
 
 ## Which comparison is needed?
 
@@ -61,7 +91,7 @@ Injectivity identifies $F^p_S$ with the pullback of $F^p_{\mathrm{hol}}$.
 Conjugation fixes $1\otimes\alpha$, so membership in the middle step
 also gives membership in its conjugate. `Variety.at_iff_of_comparison`
 transfers the cycle statement in both directions with the same map.
-`represents_piece_of_bounded_specialization` applies this to the
+`represents_piece_of_positive_specialization` applies this to the
 specialization criterion.
 
 ## Above the dimension
@@ -74,7 +104,7 @@ The comparison is injective on rational classes, so $E=0$.
 then takes the zero Chow cycle. [Projective geometry](HodgeConjecture/Realization/ProjectiveTopology.lean)
 supplies Hausdorffness and second countability of the complex points.
 
-## Specialization in codimensions zero through the dimension
+## Positive codimensions up to the dimension
 
 For each test $i$, the triangle commutes.
 
@@ -92,18 +122,20 @@ The other three assumptions are as follows.
 - Every functional fixed by all $T_i$ that kills $B$ also kills $E$.
 - Every vector in each $\ker \mathrm{sp}_i$ has a Chow representative.
 
-Take a functional $\varphi$ vanishing on the cycle image. The triangle puts
-$T_i x-x$ in $\ker\mathrm{sp}_i$, so $\varphi(T_i x)=\varphi(x)$.
+Take a functional $\varphi$ vanishing on the cycle image. Apply
+`aVanishingCycle` to the identity and $T_i$. The triangle puts the
+difference $T_i x-x$ in $\ker\mathrm{sp}_i$. Lifting gives
+$\varphi(T_i x)=\varphi(x)$.
 Since $\varphi$ kills $B$, the second assumption makes it vanish on $E$.
 Dual separation gives $E\subseteq\operatorname{im}\mathrm{cl}$.
 This linear argument also works for infinite-dimensional vector spaces.
 
 ## What the theorem leaves open
 
-The theorem still takes a cycle map for every $X$ and $p$. Only the
-specialization data are restricted to $p \le d$, including $p=0$.
-The original `statement_of_specialization` follows by restricting a
-family of data supplied for all codimensions.
+The component path condition remains an input in positive dimension.
+The positive maps and specialization data are indexed in Lean by $p$
+with $p<d$, representing codimension $p+1$. For a family supplied in
+all codimensions, `statement_of_bounded_specialization` remains available.
 
 The specialization maps and operators in Lean are linear maps. Constructing
 them from geometry and proving detection and lifting independently are the
@@ -112,8 +144,8 @@ goal. For instance, take $B=\operatorname{im}\mathrm{cl}$ and use identity
 maps. Then detection itself asks every functional annihilating the cycle
 image to annihilate $E$.
 
-The classical application still requires genuine cycle maps, a geometric
-pure Hodge structure and the middle-step equality for that structure
+The classical application still requires geometric cycle maps in positive
+codimension, a pure Hodge structure and the middle-step equality for it
 under the constructed comparison. General Betti finiteness is not
 established here. No proof of the Hodge conjecture or new case of it
 is claimed.
@@ -130,7 +162,7 @@ lake env lean Verify.lean
 
 [Verify.lean](Verify.lean) checks the Challenge and Solution types in
 separate environments. It checks axioms and proof dependencies for the
-two codimension ranges, the filtered comparison and the application to
+three codimension ranges, the filtered comparison and the application to
 the rational diagonal. Only the statement in Challenge has a deliberate
 placeholder. The [Comparator configuration](comparator.json) selects
 `Specialization.descent` alone. On Linux with working Bubblewrap, use

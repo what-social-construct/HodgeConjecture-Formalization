@@ -10,6 +10,8 @@ project:
     the known classes vanish on the target subspace. The geometric application
     specializes the criterion to rational Chow groups, singular Betti
     cohomology and a filtration test on smooth projective complex varieties.
+    In codimension zero, the image of the component map is the common
+    kernel of the signed evaluation differences within each component.
     Above the dimension, the filtration test admits only the zero class.
     Matching the middle filtration step identifies the rational diagonal
     of an independently supplied pure Hodge structure.
@@ -37,8 +39,9 @@ sources:
     location: "https://github.com/what-social-construct/HodgeConjecture/blob/cd3501fdf1a100e59eb57b2bb77d32f954801288/research/working/0100-geometric-criteria.md"
     relationship: "adapts"
     note: >-
-      The dimension bound and filtered comparison use the projective
-      topology and coefficient projections from this research checkpoint.
+      The component construction, dimension bound and comparison use the
+      projective topology, étale charts and coefficient projections from
+      this research checkpoint.
       The application to a supplied pure structure uses only its middle
       filtration step and does not assume an algebraic representative.
   - title: "Mathlib, dual vector spaces"
@@ -57,9 +60,10 @@ related_formalizations:
 status:
   scope: >-
     The compared theorem is the general linear implication. Its geometric
-    application takes cycle maps in every codimension. Specializations,
-    operators, known representatives, detection and lifting are required
-    only from codimension zero through the dimension of each variety.
+    application constructs the map in codimension zero and sets it to zero
+    above the dimension. It assumes maps and specialization data in positive
+    codimensions up to the dimension. The target for this family is then
+    equivalent to the component path condition in positive dimension.
     The Hodge conjecture remains open.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -88,9 +92,9 @@ automation:
 fidelity:
   divergences: >-
     The compared statement quantifies over linear maps. The geometric
-    application does not construct those maps for an arbitrary variety.
+    application constructs the component map in codimension zero.
     Comparison is injective in every degree and bijective under finite
-    rational Betti dimension. Constructing geometric cycle maps, supplying
+    rational Betti dimension. Positive cycle maps, the path condition,
     the classical pure structure and matching its middle filtration step
     remain independent obligations. Identity tests can move the
     original problem into the detection hypothesis.
@@ -112,8 +116,9 @@ alignment:
       status: "proved"
       note: >-
         HodgeConjecture.lean applies this criterion in
-        GeometricHodge.statement_of_bounded_specialization for p ≤ dim X.
-        GeometricHodge.at_of_dim_lt handles larger codimensions.
+        GeometricHodge.statement_iff_of_positive_specialization for
+        1 ≤ p ≤ dim X. The other branches use the component path criterion
+        and vanishing above the dimension.
 
 acknowledgements: >-
   Mathlib supplies duality, algebraic geometry and analysis. The geometric

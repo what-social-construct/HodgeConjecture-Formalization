@@ -1,20 +1,20 @@
 module
 
 public import HodgeConjecture.Realization.GeometricAboveDimension
-public import HodgeConjecture.Realization.GeometricFilteredComparison
-public import Solution
+public import HodgeConjecture.Realization.GeometricComponentPaths
 
 /-!
 # Specialization and the rational Hodge target
 
-The filtration in `GeometricHodgeStatement` fixes the rational Hodge
-subspace independently of the supplied cycle maps. Up to the dimension
-of the variety, we assume the specialization data below. In higher
-codimensions, the zero cycle represents every class passing the test.
+The geometric statement fixes the rational Hodge test independently
+of the cycle map. With maps and specialization data supplied only for
+positive codimensions up to the dimension, the remaining condition is
+exactly the path condition on algebraic components. The component map
+in codimension zero is constructed here.
 
-The final theorem applies this result to a pure structure after matching
-one filtration step. General constructions of the cycle maps, purity,
-the classical comparison and the specialization data remain open here.
+An independently supplied pure structure requires a comparison of its
+middle filtration step. The positive cycle maps, specialization inputs
+and the geometric identifications remain open in general.
 -/
 
 @[expose] public noncomputable section
@@ -45,6 +45,15 @@ structure SpecializationData (X : Variety) (p : ℕ)
   /-- Every vanishing class has a rational Chow representative. -/
   lift : ∀ i, ker (sp i) ≤ range cl
 
+/-- Apply the linear criterion to one variety and one codimension. -/
+theorem SpecializationData.toAt {V : Variety} {p : ℕ}
+    {cl : Chow V.map V.dim p →ₗ[ℚ] Betti V.map p}
+    (data : SpecializationData V p cl) : At V.map V.dim p cl := by
+  intro α hα
+  obtain ⟨I, W, B, sp, T, known, invariant, detect, lift⟩ := data
+  exact Specialization.descent cl B (hodgeClasses V.map V.dim p)
+    sp T known invariant detect lift hα
+
 /-- Specialization data in codimensions zero through the dimension suffice
 for the statement in every codimension. -/
 theorem statement_of_bounded_specialization (cl : CycleMaps)
@@ -52,10 +61,7 @@ theorem statement_of_bounded_specialization (cl : CycleMaps)
     Statement cl := by
   intro X p
   by_cases hp : p ≤ X.dim
-  · intro α hα
-    obtain ⟨I, W, B, sp, T, known, invariant, detect, lift⟩ := data X p hp
-    exact Specialization.descent (cl X p) B (hodgeClasses X.map X.dim p)
-      sp T known invariant detect lift hα
+  · exact (data X p hp).toAt
   · exact at_of_dim_lt (lt_of_not_ge hp) (cl X p)
 
 /-- The original criterion follows by restricting the supplied data. -/
@@ -76,5 +82,57 @@ theorem represents_piece_of_bounded_specialization (cl : CycleMaps)
     ∀ x : Betti V.map p, RationalComplexification.embedding _ x ∈ S.piece p p →
       ∃ z, cl V p z = x :=
   (V.at_iff_of_comparison p S h (cl V p)).mp (statement_of_bounded_specialization cl data V p)
+
+/-- Only positive codimensions up to the dimension require proposed maps.
+The index p represents codimension p + 1. -/
+abbrev PositiveCycleMaps :=
+  ∀ (V : Variety) (p : ℕ), p < V.dim → Chow V.map V.dim (p + 1) →ₗ[ℚ] Betti V.map (p + 1)
+
+/-- Use the component indicator map in codimension zero and the zero map
+above the dimension. -/
+def fromPositive (cl : PositiveCycleMaps) : CycleMaps := fun V q ↦
+  match q with
+  | 0 => componentCycleZero V.map V.dim
+  | p + 1 => if hp : p < V.dim then cl V p hp else 0
+
+/-- Under positive-codimension specialization, the remaining condition is
+exactly that two points of one algebraic component can be joined by a path.
+In dimension zero each component has a single complex point. -/
+theorem statement_iff_of_positive_specialization (cl : PositiveCycleMaps)
+    (data : ∀ (V : Variety) (p : ℕ) (hp : p < V.dim),
+      SpecializationData V (p + 1) (cl V p hp)) :
+    Statement (fromPositive cl) ↔ ∀ V : Variety, 0 < V.dim → ComponentPaths V.map := by
+  constructor
+  · exact fun h V _ ↦ (at_zero_iff_componentPaths V.map V.dim).mp (h V 0)
+  · intro paths V q
+    cases q with
+    | zero =>
+      apply (at_zero_iff_componentPaths V.map V.dim).mpr
+      rcases Nat.eq_zero_or_pos V.dim with hd | hd
+      · have : AlgebraicGeometry.SmoothOfRelativeDimension 0 V.map := by
+          rw [← hd]
+          exact V.smooth
+        exact componentPaths_zero V.map
+      · exact paths V hd
+    | succ p =>
+      by_cases hp : p < V.dim
+      · simp only [fromPositive, dite_eq_left hp]
+        exact (data V p hp).toAt
+      · exact at_of_dim_lt (Nat.lt_succ_of_le (not_lt.mp hp)) _
+
+/-- The rational diagonal has representatives for the assembled family
+under the same middle-step comparison as in the bounded criterion. -/
+theorem represents_piece_of_positive_specialization (cl : PositiveCycleMaps)
+    (data : ∀ (V : Variety) (p : ℕ) (hp : p < V.dim),
+      SpecializationData V (p + 1) (cl V p hp))
+    (paths : ∀ V : Variety, 0 < V.dim → ComponentPaths V.map)
+    (V : Variety) (q : ℕ) (S : PureRationalHodgeStructure (Betti V.map q) (2 * (q : ℤ)))
+    (h : (S.filtration q).map
+        (AlgebraicGeometry.Scheme.ComplexPoints.holomorphicBettiComparison
+          (x := V.map) V.dim (2 * q)) = V.holomorphicStep q q) :
+    ∀ x : Betti V.map q, RationalComplexification.embedding _ x ∈ S.piece q q →
+      ∃ z, fromPositive cl V q z = x :=
+  (V.at_iff_of_comparison q S h _).mp
+    ((statement_iff_of_positive_specialization cl data).mpr paths V q)
 
 end HodgeConjecture.GeometricHodge
