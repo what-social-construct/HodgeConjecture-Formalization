@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Specialization and the rational Hodge target"
+  description: >-
+    A conditional lifting criterion for rational vector spaces. If a known
+    subspace and all specialization kernels lift along a linear map, the
+    remaining test is whether common invariant functionals annihilating
+    the known classes vanish on the target subspace. The geometric application
+    specializes the criterion to rational Chow groups, singular Betti
+    cohomology and a filtration test on smooth projective complex varieties.
+  authors: ["Chloe van der Vlugt"]
+  responsible_maintainers: ["Chloe van der Vlugt"]
+  license: "MIT"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.AG"]
+  msc2020: ["14C30", "14C25", "15A03"]
+
+sources:
+  - title: "Collision Decompositions and Correspondence Projector Lifting"
+    id: "Hodge-specialization"
+    location: "https://github.com/what-social-construct/HodgeConjecture/blob/9769d4f1582acc2aaec095bc7f6570d972ac9f5a/HodgeConjecture/Realization/GeometricHodgeBridge.lean"
+    relationship: "adapts"
+    note: >-
+      The criterion in at_of_invariant_tests is proved directly by applying
+      a functional to the difference between a vector and its transform.
+      The full geometric target is retained with the cycle maps as inputs.
+  - title: "Mathlib, dual vector spaces"
+    location: "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Dual/Lemmas.lean"
+    relationship: "background"
+    note: "Dual annihilators detect subspace inclusion without a dimension bound."
+
+related_formalizations:
+  - id: "https://github.com/AxiomMath/Stacks/tree/f8e70c5dd04bfabcb423d5e325461f527c85a5d6"
+    relationship: "adapts"
+    note: "See third_party/axiom-stacks for the selected Apache-2.0 adaptations."
+  - id: "https://github.com/AxiomMath/Weil/tree/27cdb2049be62ee2911429b47f54774078450e32"
+    relationship: "adapts"
+    note: "See third_party/axiom-weil for the selected Apache-2.0 adaptations."
+
+status:
+  scope: >-
+    The compared theorem is the general linear implication. Its geometric
+    application is a separate Lean theorem with supplied cycle maps,
+    specializations, operators, detection and lifting hypotheses. The
+    Hodge conjecture remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "HodgeConjecture.Specialization.descent"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Lean, Lake, source inspection, dependency selection, type comparison
+        and axiom checks. Codex agents assisted with proof development,
+        review, wording and packaging under the author's direction.
+      prompting_notes: >-
+        The author requested the shortest geometric route to a conditional
+        Hodge statement. The proof and its geometric application were
+        separated to keep the compared statement independent of local definitions.
+  notes: "AI assistance was material. Historical model usage and cost data are incomplete."
+
+fidelity:
+  divergences: >-
+    The compared statement quantifies over linear maps. The geometric
+    application does not construct those maps for an arbitrary variety.
+    The cycle map and the classical interpretation of the filtration
+    require independent justification. Identity tests can move the
+    original problem into the detection hypothesis.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Internal Codex review checked the implications and the risk of circular
+    choices of test data. Local Lean checks cover both the criterion and
+    the application. Independent kernel replay, human review and registry
+    acceptance are pending.
+
+alignment:
+  namespace: "HodgeConjecture.Specialization"
+  statements:
+    - source: "Hodge-specialization"
+      lean: "HodgeConjecture.Specialization.descent"
+      module: "Challenge"
+      status: "proved"
+      note: "The geometric specialization is statement_of_specialization in HodgeConjecture.lean."
+
+acknowledgements: >-
+  Mathlib supplies duality, algebraic geometry and analysis. The geometric
+  development includes adaptations documented in third_party.
