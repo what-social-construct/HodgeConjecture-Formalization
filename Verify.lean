@@ -2,6 +2,14 @@ module
 
 import all HodgeConjecture
 import all Solution
+import all HodgeConjecture.LinearAlgebra.VanishingReflection
+import all HodgeConjecture.Realization.Betti.ComponentRestriction
+import all HodgeConjecture.Realization.CycleResidues
+import all HodgeConjecture.Realization.LocalCycleClass
+import all HodgeConjecture.Realization.OrientedCycleClass
+import all HodgeConjecture.Realization.PointOrientations
+import all HodgeConjecture.Realization.GeometricPeriodTests
+import all HodgeConjecture.Realization.GeometricCycleFamily
 import all HodgeConjecture.Realization.GeometricCycleZeroLift
 import all HodgeConjecture.Realization.GeometricComponentPaths
 import all HodgeConjecture.Realization.GeometricFilteredComparison
@@ -43,6 +51,36 @@ run_cmd do
   let compareZero := `HodgeConjecture.GeometricHodge.comparison_zero_of_componentPaths
   let positive := `HodgeConjecture.GeometricHodge.statement_iff_of_positive_specialization
   let positivePiece := `HodgeConjecture.GeometricHodge.represents_piece_of_positive_specialization
+  let connected := `HodgeConjecture.GeometricHodge.componentPaths_iff_connected
+  let reflection := `HodgeConjecture.Specialization.exists_vanishingReflection
+  let pieces := `HodgeConjecture.SingularSupports.forget_eq_of_piece_eq
+  let boundary := `HodgeConjecture.SingularSupports.exists_residue_iff
+  let weighted := `HodgeConjecture.AmbientCycleClass.forget_weightedClass
+  let principal := `HodgeConjecture.AmbientCycleClass.hasResidues_iff_killsPrincipal
+  let descent := `HodgeConjecture.AmbientCycleClass.hasResidues_iff
+  let crossingTest := `HodgeConjecture.AmbientCycleClass.crossingsVanish_iff_injective
+  let residues := `HodgeConjecture.AmbientCycleClass.hasComponentResidues_iff
+  let removal := `HodgeConjecture.AmbientCycleClass.traceOfRemoval
+  let units := `HodgeConjecture.AmbientCycleClass.trace_units
+  let kernel := `HodgeConjecture.AmbientCycleClass.ker_away
+  let generator := `HodgeConjecture.AmbientCycleClass.ofTraces_fundamentalClass
+  let kernelMap := `HodgeConjecture.AmbientCycleClass.ker_away_eq_map
+  let lift := `HodgeConjecture.AmbientCycleClass.lift_away
+  let singleton := `HodgeConjecture.AmbientCycleClass.complexSupport_singleton_of_degree_zero
+  let pointTraces := `HodgeConjecture.AmbientCycleClass.tracesOfPoints
+  let emptyCrossings := `HodgeConjecture.AmbientCycleClass.crossings_zero
+  let noLower := `HodgeConjecture.AmbientCycleClass.lowerVanishing_zero
+  let noCrossings := `HodgeConjecture.AmbientCycleClass.crossingsVanish_zero
+  let pointResidues := `HodgeConjecture.GeometricHodge.pointResidues_of_degree
+  let points := `HodgeConjecture.GeometricHodge.LocalData.ofPoints
+  let crossingBound := `HodgeConjecture.GeometricHodge.LocalData.vanishing
+  let support := `HodgeConjecture.GeometricHodge.LocalData.respectsSupports
+  let comparison := `HodgeConjecture.GeometricHodge.LocalData.vanishingCycle
+  let periods := `HodgeConjecture.GeometricHodge.detect_by_periods
+  let span := `HodgeConjecture.GeometricHodge.PeriodTest.hodgeClasses_eq_iSup_ker_away
+  let assemble := `HodgeConjecture.GeometricHodge.LocalData.specialization
+  let geometric := `HodgeConjecture.GeometricHodge.statement_iff_of_local_data
+  let geometricPiece := `HodgeConjecture.GeometricHodge.represents_piece_of_local_data
   let some expected := challenge.find? criterion
     | throwError "Missing Challenge theorem"
   let some actual := solution.find? criterion
@@ -54,9 +92,17 @@ run_cmd do
   -- Inspect the proof terms as well as the types. Both branches must
   -- occur in the bounded proof, and the original theorem must use it.
   let checkUses (decl : Name) (required : List Name) : CommandElabM Unit := do
-    let some (.thmInfo thm) := solution.checked.get.find? decl
-      | throwError "Missing proof of {decl}"
-    let used := thm.value.getUsedConstants
+    let body ← match solution.checked.get.find? decl with
+      | some (.thmInfo thm) => pure thm.value
+      | some (.defnInfo defn) => pure defn.value
+      | _ => throwError "Missing proof or definition of {decl}"
+    -- Lean can extract proofs from a definition into auxiliary theorems.
+    -- Inspect only the proof bodies named under and used by this declaration.
+    let mut used := body.getUsedConstants
+    for aux in body.getUsedConstants do
+      if decl.isPrefixOf aux then
+        if let some (.thmInfo thm) := solution.checked.get.find? aux then
+          used := used ++ thm.value.getUsedConstants
     for dep in required do
       unless used.contains dep do
         throwError "Proof of {decl} no longer uses {dep}"
@@ -81,10 +127,36 @@ run_cmd do
   checkUses compareZero [bijective, `HodgeConjecture.GeometricHodge.finite_betti_zero]
   checkUses positive [paths, dimZero, localCriterion, above]
   checkUses positivePiece [positive, transfer]
+  checkUses connected [`HodgeConjecture.TopDimensionalCycleClass.pathStable_of_open]
+  checkUses reflection [signed]
+  checkUses pieces [`HodgeConjecture.SingularSupports.range_extension_eq_ker_remove,
+    `HodgeConjecture.SingularSupports.extension_forget]
+  checkUses principal [boundary, weighted]
+  checkUses descent [principal, `HodgeConjecture.AmbientCycleClass.killsPrincipal_iff]
+  checkUses residues [pieces, boundary, `HodgeConjecture.AmbientCycleClass.weightedClass_matches]
+  checkUses removal [`HodgeConjecture.SingularSupports.removalEquiv]
+  checkUses generator [residues]
+  checkUses kernelMap [kernel, generator]
+  checkUses lift [kernel, generator]
+  checkUses pointTraces [singleton]
+  checkUses noCrossings [noLower]
+  checkUses pointResidues [residues, noCrossings, principal]
+  checkUses points [pointTraces]
+  checkUses crossingBound [noCrossings]
+  checkUses support [crossingBound, `HodgeConjecture.GeometricHodge.orientedCycle_support]
+  checkUses comparison [reflection, kernel, kernelMap]
+  checkUses periods [`HodgeConjecture.PeriodDetection.detect, `HodgeConjecture.GeometricHodge.ker_period]
+  checkUses span [kernel, `HodgeConjecture.PeriodDetection.ker_eq_span]
+  checkUses assemble [comparison, periods]
+  checkUses geometric [assemble, positive, connected]
+  checkUses geometricPiece [geometric, transfer]
   for decl in [criterion, signed, localCriterion, vanishing, above, bounded, endpoint,
       injective, bijective, filtered, middle, transfer, diagonal, normalized, reading,
       zeroMap, leftInverse, rightInverse, degreeZero, signedZero, image, paths, dimZero,
-      compareZero, positive, positivePiece] do
+      compareZero, positive, positivePiece, connected, reflection, pieces, boundary, weighted,
+      principal, descent, crossingTest, residues, removal, units, kernel, generator, kernelMap,
+      lift, singleton, pointTraces, emptyCrossings, noLower, noCrossings, pointResidues, points,
+      crossingBound, support, comparison, periods, span, assemble, geometric, geometricPiece] do
     unless (solution.find? decl).isSome do throwError "Missing {decl}"
     let axioms ← Lean.collectAxioms decl
     for ax in axioms do

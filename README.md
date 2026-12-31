@@ -1,11 +1,12 @@
 # Specialization and the rational Hodge target
 
-**Conditional result.** Supply cycle maps and specialization data for
-$1\le p\le\dim X$ on smooth projective complex varieties. With the
-component map in codimension zero and the zero map above the dimension,
-the full target holds if and only if any two complex points on the same
-irreducible component can be joined by a path. This last condition is
-automatic in dimension zero.
+**Conditional result.** For smooth projective complex varieties, the
+construction starts from supported traces, a vanishing condition on
+crossings and principal-divisor residues. Independent period tests
+supply detection. With these inputs in positive codimension through the
+dimension, the full target is equivalent to analytic connectedness of
+each irreducible component in positive dimension. The period test
+carries the central spanning problem. The Hodge conjecture remains open.
 
 **Editorial rule.** Include a result only if it discharges a hypothesis,
 establishes a geometric identification needed by the proof, or verifies
@@ -16,9 +17,9 @@ a dependency of the final theorem.
 1. [The geometric statement](HodgeConjecture/Realization/GeometricHodgeStatement.lean)
    defines `Variety`, `Chow`, `Betti`, `hodgeClasses` and `Statement`.
 2. [The main theorem](HodgeConjecture.lean),
-   `GeometricHodge.statement_iff_of_positive_specialization`, separates
-   codimension zero, positive codimensions up to the dimension and the
-   range above it. `fromPositive` assembles the three maps.
+   `GeometricHodge.statement_iff_of_local_data`, applies
+   `statement_iff_of_positive_specialization` to complement restrictions.
+   `fromLocalData` assembles the three codimension ranges.
 3. [The linear argument](Solution.lean) proves `Specialization.descent`.
    [Challenge.lean](Challenge.lean) states the same implication independently
    using Mathlib alone.
@@ -64,6 +65,10 @@ gives a Chow representative. On all of $H^0$, $\delta_{x,y}=0$ exactly
 when the points are joined by a path. Otherwise the indicator of the path
 component of $x$ separates them. Since every rational zero-class passes
 the filtration test, this gives the [exact path criterion](HodgeConjecture/Realization/GeometricComponentPaths.lean).
+Smooth complex charts make the ambient space locally path connected.
+Paths stay inside each clopen component. Thus the criterion is equivalent
+to analytic connectedness of each component. In dimension zero each
+component has a single complex point.
 
 ## Which comparison is needed?
 
@@ -91,8 +96,7 @@ Injectivity identifies $F^p_S$ with the pullback of $F^p_{\mathrm{hol}}$.
 Conjugation fixes $1\otimes\alpha$, so membership in the middle step
 also gives membership in its conjugate. `Variety.at_iff_of_comparison`
 transfers the cycle statement in both directions with the same map.
-`represents_piece_of_positive_specialization` applies this to the
-specialization criterion.
+`represents_piece_of_local_data` applies this to the assembled maps.
 
 ## Above the dimension
 
@@ -104,51 +108,95 @@ The comparison is injective on rational classes, so $E=0$.
 then takes the zero Chow cycle. [Projective geometry](HodgeConjecture/Realization/ProjectiveTopology.lean)
 supplies Hausdorffness and second countability of the complex points.
 
-## Positive codimensions up to the dimension
+## Positive codimensions through the dimension
 
-For each test $i$, the triangle commutes.
+In this section $1\le p\le d$. Lean uses the predecessor as the index
+of `LocalData` and `PeriodTest`.
+
+### Relative units and residues
+
+For each integral support $W$ of dimension $d-p$, supply a
+[trace](HodgeConjecture/Realization/OrientedCycleClass.lean)
+$H^{2p}_{W}(X(\mathbf C),\mathbf Q)\simeq\mathbf Q$. The inverse image
+of $1$ is a relative unit. Write $u_W$ for its absolute image.
+`traceOfRemoval` also accepts a trace off a smaller closed set if
+cohomology supported on that set vanishes in degrees $2p$ and $2p+1$.
+
+For a principal divisor $D=\sum_i n_i W_i$, remove the union $C$ of all
+pairwise intersections of its distinct nonzero terms. Supply **one**
+class on the complement of $|D|$ whose boundary on every separated
+component agrees with $n_i$ times the chosen unit there. The
+[difference](HodgeConjecture/Realization/Betti/ComponentRestriction.lean)
+between this boundary and the weighted class comes from support on $C$.
+Only the following map has to vanish.
 
 $$
-\begin{array}{ccc}
-V & \xrightarrow{\ T_i\ } & V\\
-{\scriptstyle \mathrm{sp}_i}\searrow &&\swarrow{\scriptstyle \mathrm{sp}_i}\\
-& W_i &
-\end{array}
+H_C^{2p}(X(\mathbf C),\mathbf Q)\longrightarrow H^{2p}(X(\mathbf C),\mathbf Q).
 $$
 
-The other three assumptions are as follows.
+Equivalently, restriction away from $C$ is injective in that degree.
+Under this hypothesis the [component equations](HodgeConjecture/Realization/LocalCycleClass.lean)
+are equivalent to [full residues](HodgeConjecture/Realization/CycleResidues.lean),
+possibly for a different complement class. Exactness identifies full
+residues with the existence of a unique map on rational Chow sending each
+$[W]$ to $u_W$. In particular the map respects supports.
 
-- A known subspace $B$ lies in the cycle image.
-- Every functional fixed by all $T_i$ that kills $B$ also kills $E$.
-- Every vector in each $\ker \mathrm{sp}_i$ has a Chow representative.
+At $p=d$, [every integral support is a single point](HodgeConjecture/Realization/PointOrientations.lean)
+and $C$ is empty. There is no crossing hypothesis. Given point traces,
+`pointResidues_of_degree` deduces residues if the coefficients of each
+principal divisor sum to zero and the absolute point classes agree
+within that divisor. The common class can depend on the divisor.
 
-Take a functional $\varphi$ vanishing on the cycle image. Apply
-`aVanishingCycle` to the identity and $T_i$. The triangle puts the
-difference $T_i x-x$ in $\ker\mathrm{sp}_i$. Lifting gives
-$\varphi(T_i x)=\varphi(x)$.
-Since $\varphi$ kills $B$, the second assumption makes it vanish on $E$.
-Dual separation gives $E\subseteq\operatorname{im}\mathrm{cl}$.
-This linear argument also works for infinite-dimensional vector spaces.
+### Which classes vanish on the complement?
 
-## What the theorem leaves open
+Let $\rho_W$ restrict to the complement of $W$. The pair sequence
+identifies $\ker\rho_W=\mathbf Q u_W$ before Chow descent. A
+[linear reflection](HodgeConjecture/LinearAlgebra/VanishingReflection.lean)
+$T_W$ reverses $u_W$ and satisfies $\rho_W T_W=\rho_W$.
+For $u_W\ne 0$ choose a dual coordinate taking the value one on $u_W$.
+For $u_W=0$ take the identity. The
+[vanishing theorem](HodgeConjecture/Realization/GeometricCycleFamily.lean)
+then gives
 
-The component path condition remains an input in positive dimension.
-The positive maps and specialization data are indexed in Lean by $p$
-with $p<d$, representing codimension $p+1$. For a family supplied in
-all codimensions, `statement_of_bounded_specialization` remains available.
+$$
+\operatorname{im}\bigl(\texttt{aVanishingCycle}(\mathrm{id},T_W)\bigr)
+=\ker\rho_W=\mathrm{cl}\bigl(\mathbf Q[W]\bigr).
+$$
 
-The specialization maps and operators in Lean are linear maps. Constructing
-them from geometry and proving detection and lifting independently are the
-substantive tasks. Merely asserting that some data exist can restate the
-goal. For instance, take $B=\operatorname{im}\mathrm{cl}$ and use identity
-maps. Then detection itself asks every functional annihilating the cycle
-image to annihilate $E$.
+This proves lifting on the same support, even when the image is zero.
+The involution is auxiliary. No degeneration, monodromy action or Galois
+action is constructed.
 
-The classical application still requires geometric cycle maps in positive
-codimension, a pure Hodge structure and the middle-step equality for it
-under the constructed comparison. General Betti finiteness is not
-established here. No proof of the Hodge conjecture or new case of it
-is claimed.
+### What detection requires
+
+The [period map](HodgeConjecture/Realization/GeometricPeriodTests.lean)
+$P$ sends a rational vector to its complexification modulo the pulled-back
+filtration step, so $\ker P=E$. Assume $V$ is finite dimensional. Choose
+$r$ supports with independent absolute orientations in $E$, and $s$
+rational vectors whose images under $P$ are rationally independent.
+If $\dim_{\mathbf Q}V\le r+s$, [rank-nullity](HodgeConjecture/LinearAlgebra/PeriodDetection.lean)
+forces
+
+$$
+E=\sum_{i=1}^r\ker\rho_{W_i}=\operatorname{span}_{\mathbf Q}\{u_{W_i}\}.
+$$
+
+This is `PeriodTest.hodgeClasses_eq_iSup_ker_away`. It uses no residue
+equations. An invariant functional kills each reversed direction and
+hence $E$. Together with lifting, this supplies the hypotheses of
+`Specialization.descent` with known subspace zero. The general linear
+criterion allows arbitrary known subspaces and infinite-dimensional spaces.
+
+## What remains open
+
+- Prove analytic connectedness of each component in positive dimension.
+- Construct traces with the classical complex normalization, establish
+  the crossing vanishing and residue equations, and identify the resulting
+  map with the classical cycle map.
+- Establish Betti finiteness and the period tests in general. Finding the
+  required supports already entails the spanning assertion above.
+- Construct the classical pure structure and match its middle filtration
+  step under the comparison.
 
 ## Verification
 
@@ -162,9 +210,10 @@ lake env lean Verify.lean
 
 [Verify.lean](Verify.lean) checks the Challenge and Solution types in
 separate environments. It checks axioms and proof dependencies for the
-three codimension ranges, the filtered comparison and the application to
-the rational diagonal. Only the statement in Challenge has a deliberate
-placeholder. The [Comparator configuration](comparator.json) selects
+three codimension ranges, residue descent, kernel lifting, period detection,
+the filtered comparison and the application to the rational diagonal.
+Only the statement in Challenge has a deliberate placeholder.
+The [Comparator configuration](comparator.json) selects
 `Specialization.descent` alone. On Linux with working Bubblewrap, use
 `lake comparator --paranoid` for independent replay. Registration and
 independent replay are pending.

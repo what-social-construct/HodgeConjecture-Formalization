@@ -126,4 +126,38 @@ theorem ofGenerators_fundamentalClass (h : KillsPrincipal p δ n m a)
     ofGenerators p δ n m a h (fundamentalClass δ n W hW) = a W hW :=
   onCycles_fundamentalCycle p δ n m a W hW
 
+theorem onCycles_eq_comp (L : RationalChowGroup δ n →ₗ[ℚ] SchemeBetti.Cohomology p m)
+    (hL : ∀ W hW, L (fundamentalClass δ n W hW) = a W hW) :
+    onCycles p δ n m a = L.comp (rationalClassMap δ n) := by
+  let e := (coefficients δ n).symm
+  have he : (onCycles p δ n m a).comp e.toLinearMap =
+      (L.comp (rationalClassMap δ n)).comp e.toLinearMap := by
+    apply Finsupp.lhom_ext'
+    intro W
+    apply LinearMap.ext_ring
+    have hw : e (Finsupp.single W 1) =
+        ⟨fundamentalCycle ℚ W.val, fundamentalCycle_mem_cyclesOfDegree ℚ δ n W.val W.property⟩ :=
+      Subtype.ext (Finsupp.supportedEquivFinsupp_symm_single {Z | supportDegree δ Z = n} W 1)
+    change onCycles p δ n m a (e (Finsupp.single W 1)) =
+      L (rationalClassMap δ n (e (Finsupp.single W 1)))
+    rw [hw, onCycles_fundamentalCycle p δ n m a W.val W.property]
+    exact (hL _ _).symm
+  exact LinearMap.ext fun c ↦ by
+    obtain ⟨v, rfl⟩ := e.surjective c
+    exact LinearMap.congr_fun he v
+
+theorem killsPrincipal_iff :
+    KillsPrincipal p δ n m a ↔
+      ∃! L : RationalChowGroup δ n →ₗ[ℚ] SchemeBetti.Cohomology p m,
+        ∀ W hW, L (fundamentalClass δ n W hW) = a W hW := by
+  constructor
+  · intro h
+    refine ⟨ofGenerators p δ n m a h, ofGenerators_fundamentalClass p δ n m a h, ?_⟩
+    intro L hL
+    exact OpenCycleClass.ext δ n fun W hW ↦
+      (hL W hW).trans (ofGenerators_fundamentalClass p δ n m a h W hW).symm
+  · rintro ⟨L, hL, _⟩ d
+    rw [onCycles_eq_comp p δ n m a L hL, LinearMap.comp_apply,
+      rationalClassMap_principalRelation, map_zero]
+
 end HodgeConjecture.AmbientCycleClass

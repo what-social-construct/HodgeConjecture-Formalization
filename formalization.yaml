@@ -12,6 +12,10 @@ project:
     cohomology and a filtration test on smooth projective complex varieties.
     In codimension zero, the image of the component map is the common
     kernel of the signed evaluation differences within each component.
+    In positive codimension, local traces and residues with vanishing
+    on crossings give Chow maps. The restriction kernel at each support
+    is both a space of signed differences and the cycle image of the span
+    of that generator. Independent period tests give detection.
     Above the dimension, the filtration test admits only the zero class.
     Matching the middle filtration step identifies the rational diagonal
     of an independently supplied pure Hodge structure.
@@ -39,9 +43,10 @@ sources:
     location: "https://github.com/what-social-construct/HodgeConjecture/blob/cd3501fdf1a100e59eb57b2bb77d32f954801288/research/working/0100-geometric-criteria.md"
     relationship: "adapts"
     note: >-
-      The component construction, dimension bound and comparison use the
-      projective topology, étale charts and coefficient projections from
-      this research checkpoint.
+      The component construction, dimension bound, comparison, relative
+      cohomology, supported traces and rank test use this checkpoint.
+      Descent needs only vanishing after forgetting support on crossings
+      of the principal divisors under consideration.
       The application to a supplied pure structure uses only its middle
       filtration step and does not assume an algebraic representative.
   - title: "Mathlib, dual vector spaces"
@@ -60,10 +65,11 @@ related_formalizations:
 status:
   scope: >-
     The compared theorem is the general linear implication. Its geometric
-    application constructs the map in codimension zero and sets it to zero
-    above the dimension. It assumes maps and specialization data in positive
-    codimensions up to the dimension. The target for this family is then
-    equivalent to the component path condition in positive dimension.
+    application builds the map from relative units and residue equations
+    with vanishing on crossings, which is automatic for zero-cycles.
+    Complement restrictions supply the lifting argument. Given the
+    independent period tests, the remaining condition is analytic
+    connectedness of every irreducible component in positive dimension.
     The Hodge conjecture remains open.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -92,12 +98,12 @@ automation:
 fidelity:
   divergences: >-
     The compared statement quantifies over linear maps. The geometric
-    application constructs the component map in codimension zero.
-    Comparison is injective in every degree and bijective under finite
-    rational Betti dimension. Positive cycle maps, the path condition,
-    the classical pure structure and matching its middle filtration step
-    remain independent obligations. Identity tests can move the
-    original problem into the detection hypothesis.
+    application uses chosen rational traces. Their complex normalization,
+    residue equations, vanishing on crossings in intermediate codimensions,
+    analytic connectedness, general Betti finiteness and compatibility with
+    the classical pure filtration remain open here. The period hypotheses
+    force the selected orientations to span the rational Hodge test space.
+    The constructed reflections need no geometric monodromy.
 
 review:
   status: "agent-reviewed"
@@ -115,10 +121,10 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: >-
-        HodgeConjecture.lean applies this criterion in
-        GeometricHodge.statement_iff_of_positive_specialization for
-        1 ≤ p ≤ dim X. The other branches use the component path criterion
-        and vanishing above the dimension.
+        GeometricHodge.statement_iff_of_local_data applies the criterion
+        via LocalData.specialization and statement_iff_of_positive_specialization.
+        The other branches use component connectedness and vanishing above
+        the dimension.
 
 acknowledgements: >-
   Mathlib supplies duality, algebraic geometry and analysis. The geometric

@@ -1,7 +1,7 @@
 module
 
 public import HodgeConjecture.Realization.GeometricAboveDimension
-public import HodgeConjecture.Realization.GeometricComponentPaths
+public import HodgeConjecture.Realization.GeometricCycleFamily
 
 /-!
 # Specialization and the rational Hodge target
@@ -13,8 +13,10 @@ exactly the path condition on algebraic components. The component map
 in codimension zero is constructed here.
 
 An independently supplied pure structure requires a comparison of its
-middle filtration step. The positive cycle maps, specialization inputs
-and the geometric identifications remain open in general.
+middle filtration step. In positive codimension we build cycle maps from
+supported traces, crossing vanishing and residue equations. Independent
+period tests give the detection step. These geometric and numerical
+inputs remain open in general.
 -/
 
 @[expose] public noncomputable section
@@ -134,5 +136,71 @@ theorem represents_piece_of_positive_specialization (cl : PositiveCycleMaps)
       ∃ z, fromPositive cl V q z = x :=
   (V.at_iff_of_comparison q S h _).mp
     ((statement_iff_of_positive_specialization cl data).mpr paths V q)
+
+section Local
+
+open AmbientCycleClass OpenCycleClass SingularSupports TopologicalSpace
+
+/-- Restrict to the actual complements of the selected integral supports.
+Lifting comes from the supported units. Only detection uses the period test. -/
+def LocalData.specialization {V : Variety} {p : ℕ} (a : LocalData V.map V.dim p)
+    (hp : p < V.dim) (t : PeriodTest V.map V.dim p a.traces) :
+    SpecializationData V (p + 1) (a.cycleMap hp) := by
+  let ex := fun i ↦ a.vanishingCycle hp (t.support i) (t.degree i)
+  let T := fun i ↦ (ex i).choose
+  have ht := fun i ↦ (ex i).choose_spec
+  refine {
+    I := Fin t.r
+    W := fun i ↦ ↥((SubcomplexCochains.complex
+      (boundary _ (complexSupport V.map (t.support i))).toSSet).homology (2 * (p + 1)))
+    B := ⊥
+    sp := fun i ↦ away V.map (2 * (p + 1)) (t.support i)
+    T := T
+    known := bot_le
+    invariant := fun i ↦ (ht i).2.2.1
+    detect := ?_
+    lift := ?_ }
+  · have := t.finite
+    intro φ hf _
+    exact detect_by_periods V.map V.dim (p + 1) t.vectors t.independent t.type t.periods
+      (by simpa using t.bound) T (fun i ↦ (ht i).1) φ hf
+  · intro i
+    exact (ht i).2.2.2.2.le.trans LinearMap.map_le_range
+
+variable (A : ∀ (V : Variety) (p : ℕ), p < V.dim → LocalData V.map V.dim p)
+  (tests : ∀ (V : Variety) (p : ℕ) (hp : p < V.dim),
+    PeriodTest V.map V.dim p (A V p hp).traces)
+
+/-- The component map, oriented positive classes and the zero map above
+the dimension give one family for the original geometric statement. -/
+def fromLocalData : CycleMaps :=
+  fromPositive (fun V p hp ↦ (A V p hp).cycleMap hp)
+
+include tests in
+/-- The remaining degree-zero hypothesis concerns analytic connectedness.
+No positive cycle map or lift is supplied as an extra hypothesis. -/
+theorem statement_iff_of_local_data :
+    Statement (fromLocalData A) ↔ ∀ V : Variety, 0 < V.dim →
+      ∀ a : genericPoints V.scheme, IsConnected (componentPoints V.map a) := by
+  unfold fromLocalData
+  rw [statement_iff_of_positive_specialization _
+    (fun V p hp ↦ (A V p hp).specialization hp (tests V p hp))]
+  exact forall_congr' fun V ↦ forall_congr' fun _ ↦ componentPaths_iff_connected V.map V.dim
+
+include tests in
+/-- Transfer to a supplied pure structure under the middle-step comparison. -/
+theorem represents_piece_of_local_data
+    (connected : ∀ V : Variety, 0 < V.dim →
+      ∀ a : genericPoints V.scheme, IsConnected (componentPoints V.map a))
+    (V : Variety) (q : ℕ) (S : PureRationalHodgeStructure (Betti V.map q) (2 * (q : ℤ)))
+    (h : (S.filtration q).map
+        (AlgebraicGeometry.Scheme.ComplexPoints.holomorphicBettiComparison
+          (x := V.map) V.dim (2 * q)) = V.holomorphicStep q q) :
+    ∀ x : Betti V.map q, RationalComplexification.embedding _ x ∈ S.piece q q →
+      ∃ z, fromLocalData A V q z = x :=
+  (V.at_iff_of_comparison q S h _).mp
+    ((statement_iff_of_local_data A tests).mpr connected V q)
+
+end Local
 
 end HodgeConjecture.GeometricHodge

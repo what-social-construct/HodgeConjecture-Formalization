@@ -114,6 +114,28 @@ theorem at_zero_iff_componentPaths :
     (h α (by rw [hodgeClasses_zero]; trivial)) a x hx y hy
 
 include d in
+/-- Smooth charts reduce the path test to ordinary analytic connectedness
+of the complex points of each algebraic component. -/
+theorem componentPaths_iff_connected :
+    ComponentPaths f ↔ ∀ a : genericPoints X, IsConnected (componentPoints f a) := by
+  have : LocallyPathConnectedSpace (Scheme.ComplexPoints f) :=
+    ChartedSpace.locallyPathConnectedSpace (Fin d → ℂ) _
+  constructor
+  · intro h a
+    obtain ⟨x, hx⟩ := component_nonempty f a
+    have he : componentPoints f a = pathComponent x := by
+      ext y
+      rw [mem_pathComponent_iff]
+      refine ⟨h a x hx y, fun hy ↦ ?_⟩
+      exact (TopDimensionalCycleClass.pathStable_of_open f _ d (isOpen_top_support f d)
+        _ (component_degree f d a) hy).mp hx
+    rw [he, pathComponent_eq_connectedComponent]
+    exact isConnected_connectedComponent
+  · intro h a x hx y hy
+    rw [← mem_pathComponent_iff, pathComponent_eq_connectedComponent]
+    exact (h a).isPreconnected.subset_connectedComponent hx hy
+
+include d in
 /-- Finitely many component evaluations are sufficient for finiteness of H⁰. -/
 theorem finite_betti_zero (hc : ComponentPaths f) : FiniteDimensional ℚ (Betti f 0) := by
   classical
