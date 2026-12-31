@@ -15,8 +15,9 @@ project:
     In positive codimension, local traces and residues with vanishing
     on crossings give Chow maps. Excision in étale charts computes
     top-degree point traces and vanishing below the top degree. Analytic
-    changes of coordinates preserve the traces. The vanishing
-    handles crossings for curves. The restriction kernel at each support
+    changes of coordinates preserve the traces. The absolute point class
+    is constant along paths. Vanishing on finite sets handles crossings
+    for curves. The restriction kernel at each support
     is both a space of signed differences and the cycle image of the span
     of that generator. Independent period tests give detection.
     Above the dimension, the filtration test admits only the zero class.
@@ -73,7 +74,8 @@ status:
     application builds the map from relative units and residue equations
     with vanishing on crossings. It constructs traces at points, extends
     curve traces over finitely many points and proves crossing vanishing
-    for support dimensions zero and one.
+    for support dimensions zero and one. Under component connectedness
+    the integral degree formula on carrier curves supplies point residues.
     Complement restrictions supply the lifting argument. Given the
     independent period tests, the remaining condition is analytic
     connectedness of every irreducible component in positive dimension.
@@ -107,8 +109,9 @@ fidelity:
     The compared statement quantifies over linear maps. The geometric
     application proves invariance of the point traces under holomorphic
     coordinate changes. Comparison with the classical orientation, traces
-    for positive-dimensional supports, residue equations, crossing
-    vanishing for supports of dimension at least two, analytic
+    and residue equations for positive-dimensional supports, the principal
+    degree formula on carrier curves, crossing vanishing for supports
+    of dimension at least two, analytic
     connectedness, general Betti finiteness and compatibility with
     the classical pure filtration remain open here. The period hypotheses
     force the selected orientations to span the rational Hodge test space.
@@ -132,8 +135,9 @@ alignment:
       note: >-
         GeometricHodge.statement_iff_of_chart_data supplies the local data
         for statement_iff_of_local_data and LocalData.specialization.
-        The other branches use component connectedness and vanishing above
-        the dimension.
+        GeometricHodge.statement_of_degrees uses component connectedness
+        both in codimension zero and for point residues. Above the dimension
+        the filtration test admits only zero.
 
 acknowledgements: >-
   Mathlib supplies duality, algebraic geometry and analysis. The geometric

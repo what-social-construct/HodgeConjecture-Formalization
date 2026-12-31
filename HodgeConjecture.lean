@@ -1,7 +1,8 @@
 module
 
 public import HodgeConjecture.Realization.GeometricAboveDimension
-public import HodgeConjecture.Realization.GeometricChartData
+public import HodgeConjecture.Realization.PointDegreeDescent
+public import HodgeConjecture.Realization.DivisorDegree
 
 /-!
 # Specialization and the rational Hodge target
@@ -15,8 +16,10 @@ in codimension zero is constructed here.
 An independently supplied pure structure requires a comparison of its
 middle filtration step. In positive codimension we build cycle maps from
 supported traces, crossing vanishing and residue equations. Independent
-period tests give the detection step. The atlas gives point traces, and
-crossing vanishing is proved for points and curves. Higher support data,
+period tests give the detection step. Moving a point along a path preserves
+its absolute class. This reduces point residues to the principal degree
+formula under the same connectedness assumption as in codimension zero.
+Crossing vanishing is proved for points and curves. Higher support data,
 classical normalization and the period tests remain open in general.
 -/
 
@@ -224,5 +227,46 @@ theorem statement_iff_of_chart_data :
   statement_iff_of_local_data (fun V p hp ↦ (A V p hp).toLocalData) tests
 
 end Charts
+
+section Degrees
+
+open AlgebraicGeometry SchemeCycles AmbientCycleClass OpenCycleClass TopologicalSpace
+
+/-- The ordinary integral degree formula on each carrier curve, before
+closed pushforward, passage to rational coefficients or realization. -/
+def PrincipalDegrees (V : Variety) : Prop :=
+  ∀ b : PrincipalRelationData (grading V.map) 0,
+    let _ := b.1.val.property
+    let q := principalDivisor b.1.val.val.subscheme b.2
+    ∑ j ∈ q.support, q j = 0
+
+variable
+  (A : ∀ (V : Variety) (p : ℕ) (h : p + 1 < V.dim),
+    ChartData V p (Nat.lt_trans (Nat.lt_succ_self p) h))
+  (connected : ∀ V : Variety, 0 < V.dim →
+    ∀ a : genericPoints V.scheme, IsConnected (componentPoints V.map a))
+  (degrees : ∀ V : Variety, 0 < V.dim → PrincipalDegrees V)
+
+/-- Supply chart data only for positive-dimensional supports. In top
+codimension use the component paths already needed in codimension zero. -/
+def chartsOfDegrees (V : Variety) (p : ℕ) (hp : p < V.dim) : ChartData V p hp := by
+  by_cases h : p + 1 < V.dim
+  · exact A V p h
+  have hd : p + 1 = V.dim := by omega
+  have hv : 0 < V.dim := by omega
+  refine ChartData.ofDegree V p hd
+    ((componentPaths_iff_connected V.map V.dim).mpr (connected V hv)) ?_
+  intro b
+  exact (divisor_degree_eq b).trans (Int.cast_eq_zero.mpr (degrees V hv b))
+
+/-- Point residues and all point orientations are constructed in this
+version. The period tests still apply in every positive codimension. -/
+theorem statement_of_degrees
+    (tests : ∀ (V : Variety) (p : ℕ) (hp : p < V.dim),
+      PeriodTest V.map V.dim p (chartsOfDegrees A connected degrees V p hp).toLocalData.traces) :
+    Statement (fromCharts (chartsOfDegrees A connected degrees)) :=
+  (statement_iff_of_chart_data _ tests).mpr connected
+
+end Degrees
 
 end HodgeConjecture.GeometricHodge

@@ -71,7 +71,7 @@ def ofPointDegrees (hd : p + 1 = V.dim)
       ∀ i ∈ (coefficients _ _ (divisor _ _ b)).support,
         absolute V.map (grading V.map) 0 _
           (units _ _ _ _ (tracesOfPoints _ _ (V.topPointTraces p hd))) i.val i.property = u) :
-    ChartData V p (by omega) := by
+    ChartData V p hd.le := by
   refine ⟨fun h ↦ False.elim (by omega), fun h ↦ False.elim (by omega), ?_⟩
   have aux (n : ℤ) (hn : n = 0) :
       HasComponentResidues V.map (grading V.map) n (2 * p + 1)

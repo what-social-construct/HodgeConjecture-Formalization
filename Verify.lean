@@ -30,6 +30,12 @@ import all HodgeConjecture.Realization.Betti.ChartDerivative
 import all HodgeConjecture.Realization.Betti.ChartIndependence
 import all HodgeConjecture.Realization.Betti.PuncturedPullback
 import all HodgeConjecture.Realization.Betti.PointPullback
+import all HodgeConjecture.Realization.Betti.SupportExcision
+import all HodgeConjecture.Realization.Betti.ChartPaths
+import all HodgeConjecture.Realization.MovingPoint
+import all HodgeConjecture.Realization.DivisorComponent
+import all HodgeConjecture.Realization.DivisorDegree
+import all HodgeConjecture.Realization.PointDegreeDescent
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 
@@ -147,6 +153,24 @@ run_cmd do
   let traceEq := `HodgeConjecture.SingularSupports.chartTrace_eq
   let scaleOne := `HodgeConjecture.SingularSupports.chartTrace_transition_eq_one
   let intrinsic := `HodgeConjecture.GeometricHodge.Variety.pointTraces_eq_chartTrace
+  let supportOpen := `HodgeConjecture.SingularSupports.supportPull_open_bijective
+  let supportOnto := `HodgeConjecture.SingularSupports.supportPull_open_surjective
+  let supportForget := `HodgeConjecture.SingularSupports.supportPull_forget
+  let supportComp := `HodgeConjecture.SingularSupports.supportPull_comp
+  let joinedCharts := `HodgeConjecture.ChartPaths.eq_of_joined
+  let joinedSlices := `HodgeConjecture.ChartPaths.slices_homotopic
+  let graphClass := `HodgeConjecture.SingularSupports.exists_graph_class
+  let sliceEq := `HodgeConjecture.SingularSupports.chartPoint_eq_of_joined
+  let absolutePoint := `HodgeConjecture.GeometricHodge.Variety.absolutePoint
+  let movingPoint := `HodgeConjecture.GeometricHodge.Variety.absolutePoint_eq_of_joined
+  let carrierSupport := `HodgeConjecture.GeometricHodge.divisor_support_subset
+  let carrierComponent := `HodgeConjecture.GeometricHodge.divisor_component
+  let carrierSum := `HodgeConjecture.GeometricHodge.divisor_degree_eq
+  let divisorEq := `HodgeConjecture.GeometricHodge.same_on_divisor
+  let ofDegree := `HodgeConjecture.GeometricHodge.ChartData.ofDegree
+  let principalDegrees := `HodgeConjecture.GeometricHodge.PrincipalDegrees
+  let degreeCharts := `HodgeConjecture.GeometricHodge.chartsOfDegrees
+  let degreeStatement := `HodgeConjecture.GeometricHodge.statement_of_degrees
   let some expected := challenge.find? criterion
     | throwError "Missing Challenge theorem"
   let some actual := solution.find? criterion
@@ -256,6 +280,17 @@ run_cmd do
   checkUses traceEq [centeredAnalytic]
   checkUses scaleOne [traceEq]
   checkUses intrinsic [traceEq]
+  checkUses supportOnto [supportOpen]
+  checkUses graphClass [supportOnto, supportComp, pullChart,
+    `HodgeConjecture.SingularSupports.pointPull_open_injective]
+  checkUses sliceEq [graphClass, supportForget, joinedSlices,
+    `HodgeConjecture.SingularHomotopy.cohomologyPullback_eq_of_homotopic]
+  checkUses movingPoint [joinedCharts, intrinsic, sliceEq]
+  checkUses carrierComponent [carrierSupport]
+  checkUses divisorEq [carrierComponent, movingPoint]
+  checkUses ofDegree [topData, divisorEq]
+  checkUses degreeCharts [connected, carrierSum, ofDegree]
+  checkUses degreeStatement [chartStatement]
   for decl in [criterion, signed, localCriterion, vanishing, above, bounded, endpoint,
       injective, bijective, filtered, middle, transfer, diagonal, normalized, reading,
       zeroMap, leftInverse, rightInverse, degreeZero, signedZero, image, paths, dimZero,
@@ -269,7 +304,10 @@ run_cmd do
       finiteVanish, tracePoints, pointOne, pointBelow, lowerOne, crossOne, curveTrace,
       topTraces, inRange, topData, crossBound, chartData, chartLift, chartStatement,
       linearPath, radius, punctured, derivative, pointOpen, pullChart, pullResidue,
-      pullHomotopy, centeredLocal, centeredAnalytic, traceEq, scaleOne, intrinsic] do
+      pullHomotopy, centeredLocal, centeredAnalytic, traceEq, scaleOne, intrinsic,
+      supportOpen, supportOnto, supportForget, supportComp, joinedCharts, joinedSlices,
+      graphClass, sliceEq, absolutePoint, movingPoint, carrierSupport, carrierComponent,
+      carrierSum, divisorEq, ofDegree, principalDegrees, degreeCharts, degreeStatement] do
     unless (solution.find? decl).isSome do throwError "Missing {decl}"
     let axioms ← Lean.collectAxioms decl
     for ax in axioms do

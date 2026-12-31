@@ -1,13 +1,15 @@
 # Specialization and the rational Hodge target
 
-**Conditional result.** For smooth projective complex varieties, the
-construction uses local traces and principal-divisor residues. Charts
-give point traces. Vanishing at finite sets of points handles crossings
-of curves. Independent period tests supply detection. With these inputs
-in positive codimension through the dimension, the full target is equivalent
-to analytic connectedness of each irreducible component in positive
-dimension. The period test carries the central spanning problem.
-The Hodge conjecture remains open.
+**Conditional result.** For a smooth projective complex variety, the
+construction uses local traces and principal-divisor residues to build
+rational Chow maps. Given these data in positive codimension and
+independent period tests, the full target is equivalent to analytic
+connectedness of each irreducible component in positive dimension.
+
+The same connectedness reduces point residues to the principal degree
+formula on curves. Charts give intrinsic point traces. Vanishing at finite
+sets of points handles crossings of curves. The period test still carries
+the central spanning problem. The Hodge conjecture remains open.
 
 **Editorial rule.** Include a result only if it discharges a hypothesis,
 establishes a geometric identification needed by the proof, or verifies
@@ -21,7 +23,8 @@ a dependency of the final theorem.
    `GeometricHodge.statement_iff_of_chart_data`, uses
    [local data](HodgeConjecture/Realization/GeometricChartData.lean)
    and complement restrictions. `fromCharts` assembles the three
-   codimension ranges.
+   codimension ranges. The variant `statement_of_degrees` uses the ordinary
+   degree formula in place of point residues.
 3. [The linear argument](Solution.lean) proves `Specialization.descent`.
    [Challenge.lean](Challenge.lean) states the same implication independently
    using Mathlib alone.
@@ -200,7 +203,7 @@ The support dimension determines which inputs remain.
 
 | Dimension of $W$ | Trace | Crossing vanishing |
 |---|---|---|
-| $0$ | Computed in a chart | Crossings are empty |
+| $0$ | Independent of analytic chart | Crossings are empty |
 | $1$ | A trace off a closed set of points suffices | Proved by finite support vanishing |
 | $\ge 2$ | Supplied | Required on principal divisors |
 
@@ -208,9 +211,48 @@ For curves the [finite support reduction](HodgeConjecture/Realization/FinitePoin
 applies in both degrees $2d-2$ and $2d-1$, which also gives
 `Variety.curveTraceOfRemoval`. At $p=d$,
 [every integral support is a single point](HodgeConjecture/Realization/PointOrientations.lean).
-`ChartData.ofPointDegrees` supplies the residue equations if the
-coefficients of each principal divisor sum to zero and its computed
-absolute point classes agree. The common class can depend on the divisor.
+
+### Moving a point and descending to Chow
+
+Write $u_a$ for the absolute image of the local unit at $a$. If $a$ and
+$b$ are joined by a path, `Variety.absolutePoint_eq_of_joined` proves
+$u_a=u_b$ in $H^{2d}(X(\mathbf C),\mathbf Q)$.
+
+For a chart $e$ on $U$, [pull the origin unit back](HodgeConjecture/Realization/MovingPoint.lean)
+along $(x,a)\mapsto e(x)-e(a)$ on $U\times U$. Its support is the graph
+$\Gamma=\{(a,a):a\in U\}$, closed in $X(\mathbf C)\times U$.
+[Excision](HodgeConjecture/Realization/Betti/SupportExcision.lean) extends
+this class to $w$ on the product with support in $\Gamma$. For the slice
+$i_a(x)=(x,a)$ the two ways around the square agree.
+
+$$
+\begin{array}{ccc}
+H^{2d}_\Gamma(X(\mathbf C)\times U) & \xrightarrow{\rm forget} & H^{2d}(X(\mathbf C)\times U) \\
+\downarrow i_a^* && \downarrow i_a^* \\
+H^{2d}_{\{a\}}(X(\mathbf C)) & \xrightarrow{\rm forget} & H^{2d}(X(\mathbf C))
+\end{array}
+$$
+
+The left pullback of $w$ is the point unit by construction. On the
+right, [homotopic slices](HodgeConjecture/Realization/Betti/ChartPaths.lean)
+give equal pullbacks. Chart independence extends the argument to paths
+that leave the chart.
+
+For a principal zero-cycle $D=\sum_i n_i[a_i]$, the nonzero terms
+[lie on one irreducible component](HodgeConjecture/Realization/DivisorComponent.lean).
+If the complex points of each component are connected, their absolute
+classes therefore [agree on this divisor](HodgeConjecture/Realization/PointDegreeDescent.lean).
+Writing $u$ for the common class gives $\sum_i n_i u_{a_i}=(\sum_i n_i)u$.
+This also works for an empty sum and requires no comparison between
+different components.
+
+`divisor_degree_eq` [identifies the coefficient sum](HodgeConjecture/Realization/DivisorDegree.lean)
+with the integer sum on the original carrier curve, cast to $\mathbf Q$.
+Its vanishing is exactly the input `PrincipalDegrees`. With this equality
+and component paths, `chartsOfDegrees` applies `ChartData.ofDegree` to
+construct the point residues.
+Thus `statement_of_degrees` takes chart data only for positive-dimensional
+supports. Period tests still cover every positive codimension.
 
 ### Which classes vanish on the complement?
 
@@ -257,8 +299,11 @@ criterion allows arbitrary known subspaces and infinite-dimensional spaces.
 - Prove analytic connectedness of each component in positive dimension.
 - Compare the intrinsic point normalization with the classical
   complex orientation. Construct traces for positive-dimensional supports.
-- Prove crossing vanishing for higher-dimensional supports, establish the
-  principal-divisor residue equations and identify the classical cycle map.
+- Prove the integral degree formula for principal divisors on the carrier
+  curves, including singular curves.
+- Prove crossing vanishing in support dimension at least two and the
+  residue equations for positive-dimensional supports. Identify the
+  classical cycle map.
 - Establish Betti finiteness and the period tests in general. Finding the
   required supports already entails the spanning assertion above.
 - Construct the classical pure structure and match its middle filtration
@@ -276,9 +321,9 @@ lake env lean Verify.lean
 
 [Verify.lean](Verify.lean) checks the Challenge and Solution types in
 separate environments. It checks axioms and proof dependencies for the
-three codimension ranges, point traces, vanishing, residue descent, kernel
-lifting, period detection, the filtered comparison and the application to
-the rational diagonal.
+three codimension ranges, point traces, path invariance, the reduction to
+degree, vanishing, residue descent, kernel lifting, period detection, the
+filtered comparison and the application to the rational diagonal.
 Only the statement in Challenge has a deliberate placeholder.
 The [Comparator configuration](comparator.json) selects
 `Specialization.descent` alone. On Linux with working Bubblewrap, use
