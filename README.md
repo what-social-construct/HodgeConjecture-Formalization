@@ -1,20 +1,25 @@
 # Specialization and the rational Hodge target
 
-**Conditional result.** Given a family of cycle maps, a test by invariant
-functionals and algebraic lifts of specialization kernels suffice to
-represent every rational class passing the Hodge test. The geometric inputs
-remain open in general.
+**Conditional result.** Fix a family of cycle maps on smooth projective
+complex varieties. To obtain a Chow representative for every rational class
+passing the filtration test, it suffices to supply specialization data in
+codimensions $0 \le p \le \dim X$. Above that range the zero cycle suffices.
+
+**Editorial rule.** Include a result only if it discharges a hypothesis,
+establishes a geometric identification needed by the proof, or verifies
+a dependency of the final theorem.
 
 ## Read the argument
 
 1. [The geometric statement](HodgeConjecture/Realization/GeometricHodgeStatement.lean)
    defines `Variety`, `Chow`, `Betti`, `hodgeClasses` and `Statement`.
-2. [The proof](Solution.lean) gives the linear argument in
-   `HodgeConjecture.Specialization.descent`. [Challenge.lean](Challenge.lean)
-   states the same implication independently, using Mathlib alone.
-3. [The application](HodgeConjecture.lean) lists the geometric inputs in
-   `SpecializationData`. The theorem `GeometricHodge.statement_of_specialization`
-   applies the implication to every variety and codimension.
+2. [The main theorem](HodgeConjecture.lean),
+   `GeometricHodge.statement_of_bounded_specialization`, splits the proof at
+   the dimension of the variety. `SpecializationData` lists the assumptions
+   for the lower range.
+3. [The linear argument](Solution.lean) proves `Specialization.descent`.
+   [Challenge.lean](Challenge.lean) states the same implication independently
+   using Mathlib alone.
 
 For a smooth projective complex variety $X$ of dimension $d$, fix $p$ and write
 
@@ -27,7 +32,17 @@ $$
 The filtration is specified independently of the supplied map
 $\mathrm{cl}:Z\to V$. The goal is $E\subseteq\operatorname{im}\mathrm{cl}$.
 
-## Why specialization suffices
+## Above the dimension
+
+When $p>d$, every term of the filtered holomorphic complex vanishes.
+Below $p$ this follows from truncation. In degrees at least $p$, it follows
+from [alternation in dimension $d$](HodgeConjecture/Geometry/Holomorphic/Dimension.lean).
+The comparison is injective on rational classes, so $E=0$.
+[The vanishing proof](HodgeConjecture/Realization/GeometricAboveDimension.lean)
+then takes the zero Chow cycle. [Projective geometry](HodgeConjecture/Realization/ProjectiveTopology.lean)
+supplies Hausdorffness and second countability of the complex points.
+
+## Specialization in codimensions zero through the dimension
 
 For each test $i$, the triangle commutes.
 
@@ -49,9 +64,14 @@ Take a functional $\varphi$ vanishing on the cycle image. The triangle puts
 $T_i x-x$ in $\ker\mathrm{sp}_i$, so $\varphi(T_i x)=\varphi(x)$.
 Since $\varphi$ kills $B$, the second assumption makes it vanish on $E$.
 Dual separation gives $E\subseteq\operatorname{im}\mathrm{cl}$.
-The argument uses neither a dimension bound nor a group action.
+This linear argument also works for infinite-dimensional vector spaces.
 
 ## What the theorem leaves open
+
+The theorem still takes a cycle map for every $X$ and $p$. Only the
+specialization data are restricted to $p \le d$, including $p=0$.
+The original `statement_of_specialization` follows by restricting a
+family of data supplied for all codimensions.
 
 The specialization maps and operators in Lean are linear maps. Constructing
 them from geometry and proving detection and lifting independently are the
@@ -76,9 +96,10 @@ lake env lean Verify.lean
 ```
 
 [Verify.lean](Verify.lean) checks the Challenge and Solution types in
-separate environments and audits both the proof and its geometric
-application for axioms. Only the statement in Challenge has a deliberate
-placeholder. The [Comparator configuration](comparator.json) selects
+separate environments. It audits axioms and checks that the bounded proof
+uses both `Specialization.descent` and `at_of_dim_lt` and that the original
+theorem follows from the bounded one. Only the statement in Challenge has
+a deliberate placeholder. The [Comparator configuration](comparator.json) selects
 `Specialization.descent` alone. On Linux with working Bubblewrap, use
 `lake comparator --paranoid` for independent replay. Registration and
 independent replay are pending.

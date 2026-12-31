@@ -1,20 +1,19 @@
 module
 
-public import HodgeConjecture.Realization.GeometricHodgeStatement
+public import HodgeConjecture.Realization.GeometricAboveDimension
+public import HodgeConjecture.Realization.ProjectiveTopology
 public import Solution
 
 /-!
 # Specialization and the rational Hodge target
 
-For each smooth projective complex variety and each codimension, the
-rational Hodge subspace is specified by the filtration in
-`GeometricHodgeStatement`. A supplied cycle map must realize the known
-classes and lift every specialization kernel. The remaining detection
-condition concerns invariant functionals on the original Betti group.
+The filtration in `GeometricHodgeStatement` fixes the rational Hodge
+subspace independently of the supplied cycle maps. Up to the dimension
+of the variety, we assume the specialization data below. In higher
+codimensions, the zero cycle represents every class passing the test.
 
-The theorem is conditional. Constructing the geometric maps and the
-data below, and identifying the filtration with its classical counterpart,
-remain open in general.
+Constructing the geometric maps, identifying the classical filtration
+and proving the remaining specialization hypotheses are open in general.
 -/
 
 @[expose] public noncomputable section
@@ -45,13 +44,22 @@ structure SpecializationData (X : Variety) (p : ℕ)
   /-- Every vanishing class has a rational Chow representative. -/
   lift : ∀ i, ker (sp i) ≤ range cl
 
-/-- For the supplied family of maps, every class passing the Hodge test
-has a rational Chow representative whenever the specialization data exist. -/
+/-- Specialization data in codimensions zero through the dimension suffice
+for the statement in every codimension. -/
+theorem statement_of_bounded_specialization (cl : CycleMaps)
+    (data : ∀ (X : Variety) (p : ℕ), p ≤ X.dim → SpecializationData X p (cl X p)) :
+    Statement cl := by
+  intro X p
+  by_cases hp : p ≤ X.dim
+  · intro α hα
+    obtain ⟨I, W, B, sp, T, known, invariant, detect, lift⟩ := data X p hp
+    exact Specialization.descent (cl X p) B (hodgeClasses X.map X.dim p)
+      sp T known invariant detect lift hα
+  · exact at_of_dim_lt (lt_of_not_ge hp) (cl X p)
+
+/-- The original criterion follows by restricting the supplied data. -/
 theorem statement_of_specialization (cl : CycleMaps)
-    (data : ∀ X p, SpecializationData X p (cl X p)) : Statement cl := by
-  intro X p α hα
-  obtain ⟨I, W, B, sp, T, known, invariant, detect, lift⟩ := data X p
-  exact Specialization.descent (cl X p) B (hodgeClasses X.map X.dim p)
-    sp T known invariant detect lift hα
+    (data : ∀ X p, SpecializationData X p (cl X p)) : Statement cl :=
+  statement_of_bounded_specialization cl (fun X p _ ↦ data X p)
 
 end HodgeConjecture.GeometricHodge

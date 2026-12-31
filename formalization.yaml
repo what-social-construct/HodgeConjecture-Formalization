@@ -10,6 +10,7 @@ project:
     the known classes vanish on the target subspace. The geometric application
     specializes the criterion to rational Chow groups, singular Betti
     cohomology and a filtration test on smooth projective complex varieties.
+    Above the dimension, the filtration test admits only the zero class.
   authors: ["Chloe van der Vlugt"]
   responsible_maintainers: ["Chloe van der Vlugt"]
   license: "MIT"
@@ -46,9 +47,10 @@ related_formalizations:
 status:
   scope: >-
     The compared theorem is the general linear implication. Its geometric
-    application is a separate Lean theorem with supplied cycle maps,
-    specializations, operators, detection and lifting hypotheses. The
-    Hodge conjecture remains open.
+    application takes cycle maps in every codimension. Specializations,
+    operators, known representatives, detection and lifting are required
+    only from codimension zero through the dimension of each variety.
+    The Hodge conjecture remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -96,7 +98,10 @@ alignment:
       lean: "HodgeConjecture.Specialization.descent"
       module: "Challenge"
       status: "proved"
-      note: "The geometric specialization is statement_of_specialization in HodgeConjecture.lean."
+      note: >-
+        HodgeConjecture.lean applies this criterion in
+        GeometricHodge.statement_of_bounded_specialization for p ≤ dim X.
+        GeometricHodge.at_of_dim_lt handles larger codimensions.
 
 acknowledgements: >-
   Mathlib supplies duality, algebraic geometry and analysis. The geometric
