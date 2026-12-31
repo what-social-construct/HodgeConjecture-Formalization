@@ -2,7 +2,7 @@ module
 
 public import HodgeConjecture.Realization.GeometricAboveDimension
 public import HodgeConjecture.Realization.PointDegreeDescent
-public import HodgeConjecture.Realization.DivisorDegree
+public import HodgeConjecture.Realization.PrincipalDegrees
 
 /-!
 # Specialization and the rational Hodge target
@@ -17,8 +17,9 @@ An independently supplied pure structure requires a comparison of its
 middle filtration step. In positive codimension we build cycle maps from
 supported traces, crossing vanishing and residue equations. Independent
 period tests give the detection step. Moving a point along a path preserves
-its absolute class. This reduces point residues to the principal degree
-formula under the same connectedness assumption as in codimension zero.
+its absolute class. A finite projection proves the principal degree formula
+on every carrier curve. Hence point residues follow from the connectedness
+assumption already used in codimension zero.
 Crossing vanishing is proved for points and curves. Higher support data,
 classical normalization and the period tests remain open in general.
 -/
@@ -232,14 +233,6 @@ section Degrees
 
 open AlgebraicGeometry SchemeCycles AmbientCycleClass OpenCycleClass TopologicalSpace
 
-/-- The ordinary integral degree formula on each carrier curve, before
-closed pushforward, passage to rational coefficients or realization. -/
-def PrincipalDegrees (V : Variety) : Prop :=
-  ∀ b : PrincipalRelationData (grading V.map) 0,
-    let _ := b.1.val.property
-    let q := principalDivisor b.1.val.val.subscheme b.2
-    ∑ j ∈ q.support, q j = 0
-
 variable
   (A : ∀ (V : Variety) (p : ℕ) (h : p + 1 < V.dim),
     ChartData V p (Nat.lt_trans (Nat.lt_succ_self p) h))
@@ -266,6 +259,15 @@ theorem statement_of_degrees
       PeriodTest V.map V.dim p (chartsOfDegrees A connected degrees V p hp).toLocalData.traces) :
     Statement (fromCharts (chartsOfDegrees A connected degrees)) :=
   (statement_iff_of_chart_data _ tests).mpr connected
+
+/-- Construct all point residues by projecting the actual carrier curves.
+The remaining chart inputs concern positive-dimensional supports alone. -/
+theorem statement_of_positive_supports
+    (tests : ∀ (V : Variety) (p : ℕ) (hp : p < V.dim),
+      PeriodTest V.map V.dim p
+        (chartsOfDegrees A connected (fun X _ ↦ principalDegrees X) V p hp).toLocalData.traces) :
+    Statement (fromCharts (chartsOfDegrees A connected (fun X _ ↦ principalDegrees X))) :=
+  statement_of_degrees A connected (fun X _ ↦ principalDegrees X) tests
 
 end Degrees
 

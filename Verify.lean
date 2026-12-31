@@ -36,6 +36,16 @@ import all HodgeConjecture.Realization.MovingPoint
 import all HodgeConjecture.Realization.DivisorComponent
 import all HodgeConjecture.Realization.DivisorDegree
 import all HodgeConjecture.Realization.PointDegreeDescent
+import all HodgeConjecture.Geometry.CurvePencil
+import all HodgeConjecture.Geometry.PencilCharts
+import all HodgeConjecture.Geometry.PencilGluing
+import all HodgeConjecture.Geometry.CurveProjection
+import all HodgeConjecture.Geometry.ProjectiveProper
+import all HodgeConjecture.Cycles.ClosedPointDegree
+import all HodgeConjecture.Cycles.CurveDegree
+import all HodgeConjecture.Cycles.FinitePrincipalDivisor
+import all HodgeConjecture.Cycles.ProjectiveLinePrincipalDegreeZero
+import all HodgeConjecture.Realization.PrincipalDegrees
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 
@@ -171,6 +181,27 @@ run_cmd do
   let principalDegrees := `HodgeConjecture.GeometricHodge.PrincipalDegrees
   let degreeCharts := `HodgeConjecture.GeometricHodge.chartsOfDegrees
   let degreeStatement := `HodgeConjecture.GeometricHodge.statement_of_degrees
+  let avoid := `HodgeConjecture.SchemeCycles.form_avoiding_finite
+  let pencilAt := `HodgeConjecture.SchemeCycles.curve_pencil_at
+  let pencil := `HodgeConjecture.SchemeCycles.curve_pencil
+  let overBase := `HodgeConjecture.GeometricHodge.Pencil.coord_over
+  let overlap := `HodgeConjecture.GeometricHodge.Pencil.coord_overlap
+  let glueCharts := `HodgeConjecture.GeometricHodge.Pencil.glue
+  let infinity := `HodgeConjecture.GeometricHodge.Pencil.coord_infinity
+  let projMap := `HodgeConjecture.GeometricHodge.Pencil.projection
+  let projectiveProper := `HodgeConjecture.GeometricHodge.projectiveSpaceMap_isProper
+  let curveProjection := `HodgeConjecture.GeometricHodge.projective_curve_projection
+  let dimensionOne := `HodgeConjecture.SchemeCycles.supportDegree_ofLocallyOfFiniteType_eq_iff
+  let residueOne := `HodgeConjecture.SchemeCycles.residueFieldDegree_eq_one_of_isClosed
+  let sumPreserved := `HodgeConjecture.SchemeCycles.coefficientSum_finitePushforward
+  let orderNorm := `HodgeConjecture.SchemeCycles.divisorOrder_norm_eq_sum_fiber
+  let principalNorm := `HodgeConjecture.SchemeCycles.finitePushforward_principalDivisor
+  let degreeLine := `HodgeConjecture.ProjectiveLineCycles.coefficientSum_principalDivisor_eq_zero
+  let finiteCurve := `HodgeConjecture.SchemeCycles.isFinite_of_dominant_proper_curve
+  let degreeDominant := `HodgeConjecture.SchemeCycles.principal_degree_of_dominant
+  let degreeIntegral := `HodgeConjecture.GeometricHodge.projective_curve_degree
+  let degreeAll := `HodgeConjecture.GeometricHodge.principalDegrees
+  let positiveSupports := `HodgeConjecture.GeometricHodge.statement_of_positive_supports
   let some expected := challenge.find? criterion
     | throwError "Missing Challenge theorem"
   let some actual := solution.find? criterion
@@ -291,6 +322,17 @@ run_cmd do
   checkUses ofDegree [topData, divisorEq]
   checkUses degreeCharts [connected, carrierSum, ofDegree]
   checkUses degreeStatement [chartStatement]
+  checkUses pencilAt [avoid, `HodgeConjecture.SchemeCycles.finite_of_curve_closed_notMem_genericPoint]
+  checkUses pencil [pencilAt]
+  checkUses overlap [`HodgeConjecture.ProjectiveLineProper.param_inv]
+  checkUses projMap [overBase, overlap, glueCharts, infinity]
+  checkUses curveProjection [pencil, projMap, projectiveProper]
+  checkUses sumPreserved [residueOne, `HodgeConjecture.SchemeCycles.finitePushforwardDegree_eq_residueFieldDegree]
+  checkUses principalNorm [orderNorm]
+  checkUses degreeDominant [finiteCurve, sumPreserved, principalNorm, degreeLine]
+  checkUses degreeIntegral [curveProjection, degreeDominant]
+  checkUses degreeAll [dimensionOne, degreeIntegral]
+  checkUses positiveSupports [degreeStatement, degreeAll]
   for decl in [criterion, signed, localCriterion, vanishing, above, bounded, endpoint,
       injective, bijective, filtered, middle, transfer, diagonal, normalized, reading,
       zeroMap, leftInverse, rightInverse, degreeZero, signedZero, image, paths, dimZero,
@@ -307,7 +349,11 @@ run_cmd do
       pullHomotopy, centeredLocal, centeredAnalytic, traceEq, scaleOne, intrinsic,
       supportOpen, supportOnto, supportForget, supportComp, joinedCharts, joinedSlices,
       graphClass, sliceEq, absolutePoint, movingPoint, carrierSupport, carrierComponent,
-      carrierSum, divisorEq, ofDegree, principalDegrees, degreeCharts, degreeStatement] do
+      carrierSum, divisorEq, ofDegree, principalDegrees, degreeCharts, degreeStatement,
+      avoid, pencilAt, pencil, overBase, overlap, glueCharts, infinity, projMap,
+      projectiveProper, curveProjection, dimensionOne, residueOne, sumPreserved,
+      orderNorm, principalNorm, degreeLine, finiteCurve, degreeDominant, degreeIntegral,
+      degreeAll, positiveSupports] do
     unless (solution.find? decl).isSome do throwError "Missing {decl}"
     let axioms ← Lean.collectAxioms decl
     for ax in axioms do

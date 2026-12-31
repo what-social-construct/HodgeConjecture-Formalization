@@ -16,7 +16,9 @@ project:
     on crossings give Chow maps. Excision in étale charts computes
     top-degree point traces and vanishing below the top degree. Analytic
     changes of coordinates preserve the traces. The absolute point class
-    is constant along paths. Vanishing on finite sets handles crossings
+    is constant along paths. Finite projection to the projective line and
+    the function-field norm prove the principal degree formula on every
+    integral carrier curve. Vanishing on finite sets handles crossings
     for curves. The restriction kernel at each support
     is both a space of signed differences and the cycle image of the span
     of that generator. Independent period tests give detection.
@@ -55,6 +57,14 @@ sources:
       of the principal divisors under consideration.
       The application to a supplied pure structure uses only its middle
       filtration step and does not assume an algebraic representative.
+  - title: "Finite pushforward and the projective-line degree formula"
+    location: "https://github.com/what-social-construct/HodgeConjecture/tree/cd3501fdf1a100e59eb57b2bb77d32f954801288/HodgeConjecture/Cycles"
+    relationship: "adapts"
+    note: >-
+      The finite norm identity, length calculation, glued projective line
+      and its principal degree formula come from this revision. The new
+      argument constructs a map from the actual carrier curve and proves
+      preservation of the coefficient sum on closed points.
   - title: "Mathlib, dual vector spaces"
     location: "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Dual/Lemmas.lean"
     relationship: "background"
@@ -74,11 +84,12 @@ status:
     application builds the map from relative units and residue equations
     with vanishing on crossings. It constructs traces at points, extends
     curve traces over finitely many points and proves crossing vanishing
-    for support dimensions zero and one. Under component connectedness
-    the integral degree formula on carrier curves supplies point residues.
-    Complement restrictions supply the lifting argument. Given the
-    independent period tests, the remaining condition is analytic
-    connectedness of every irreducible component in positive dimension.
+    for support dimensions zero and one. The degree theorem applies to
+    singular carrier curves as well. With component connectedness this
+    supplies point residues. Complement restrictions supply lifting.
+    The conditional statement uses chart data for positive-dimensional
+    supports, period tests and analytic connectedness of each irreducible
+    component in positive dimension.
     The Hodge conjecture remains open.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -109,9 +120,8 @@ fidelity:
     The compared statement quantifies over linear maps. The geometric
     application proves invariance of the point traces under holomorphic
     coordinate changes. Comparison with the classical orientation, traces
-    and residue equations for positive-dimensional supports, the principal
-    degree formula on carrier curves, crossing vanishing for supports
-    of dimension at least two, analytic
+    and residue equations for positive-dimensional supports, crossing
+    vanishing for supports of dimension at least two, analytic
     connectedness, general Betti finiteness and compatibility with
     the classical pure filtration remain open here. The period hypotheses
     force the selected orientations to span the rational Hodge test space.
@@ -135,8 +145,10 @@ alignment:
       note: >-
         GeometricHodge.statement_iff_of_chart_data supplies the local data
         for statement_iff_of_local_data and LocalData.specialization.
-        GeometricHodge.statement_of_degrees uses component connectedness
-        both in codimension zero and for point residues. Above the dimension
+        GeometricHodge.statement_of_positive_supports applies
+        GeometricHodge.statement_of_degrees with the proved degree formula.
+        It uses component connectedness in codimension zero and for
+        point residues. Above the dimension
         the filtration test admits only zero.
 
 acknowledgements: >-

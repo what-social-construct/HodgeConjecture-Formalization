@@ -6,9 +6,10 @@ rational Chow maps. Given these data in positive codimension and
 independent period tests, the full target is equivalent to analytic
 connectedness of each irreducible component in positive dimension.
 
-The same connectedness reduces point residues to the principal degree
-formula on curves. Charts give intrinsic point traces. Vanishing at finite
-sets of points handles crossings of curves. The period test still carries
+For zero-cycles, charts give intrinsic point traces and projection to
+the projective line proves the degree formula on every carrier curve.
+Thus component connectedness alone supplies the point residues. Vanishing
+on finite sets handles crossings of curves. The period test still carries
 the central spanning problem. The Hodge conjecture remains open.
 
 **Editorial rule.** Include a result only if it discharges a hypothesis,
@@ -20,11 +21,12 @@ a dependency of the final theorem.
 1. [The geometric statement](HodgeConjecture/Realization/GeometricHodgeStatement.lean)
    defines `Variety`, `Chow`, `Betti`, `hodgeClasses` and `Statement`.
 2. [The main theorem](HodgeConjecture.lean),
-   `GeometricHodge.statement_iff_of_chart_data`, uses
-   [local data](HodgeConjecture/Realization/GeometricChartData.lean)
-   and complement restrictions. `fromCharts` assembles the three
-   codimension ranges. The variant `statement_of_degrees` uses the ordinary
-   degree formula in place of point residues.
+   `GeometricHodge.statement_of_positive_supports`, takes component
+   connectedness, [chart data](HodgeConjecture/Realization/GeometricChartData.lean)
+   for positive-dimensional supports and period tests in positive
+   codimensions through the dimension. It supplies the principal degree
+   formula to `statement_of_degrees`. The underlying equivalence is
+   `statement_iff_of_chart_data`.
 3. [The linear argument](Solution.lean) proves `Specialization.descent`.
    [Challenge.lean](Challenge.lean) states the same implication independently
    using Mathlib alone.
@@ -248,11 +250,44 @@ different components.
 
 `divisor_degree_eq` [identifies the coefficient sum](HodgeConjecture/Realization/DivisorDegree.lean)
 with the integer sum on the original carrier curve, cast to $\mathbf Q$.
-Its vanishing is exactly the input `PrincipalDegrees`. With this equality
-and component paths, `chartsOfDegrees` applies `ChartData.ofDegree` to
-construct the point residues.
-Thus `statement_of_degrees` takes chart data only for positive-dimensional
-supports. Period tests still cover every positive codimension.
+The next step proves this integer sum is zero.
+
+### The degree formula on the carrier curve
+
+For a relation among zero-cycles, the grading identifies its integral
+carrier $C$ as a curve. The ambient projective embedding restricts to
+$C$. Choose a [pair of homogeneous forms](HodgeConjecture/Geometry/CurvePencil.lean)
+of the same positive degree $d$. The first, $f$, vanishes at a point
+and is nonzero generically. Its zeros on $C$ form a finite set. The
+second, $g$, avoids all those zeros.
+
+On $D_+(f)$ and $D_+(g)$ the [coordinates](HodgeConjecture/Geometry/PencilCharts.lean)
+$g^d/f^d$ and $f^d/g^d$ are reciprocal. They
+[glue](HodgeConjecture/Geometry/PencilGluing.lean) to a
+[projection](HodgeConjecture/Geometry/CurveProjection.lean)
+$r:C\to\mathbf P^1$ over $\mathbf C$. A zero of $f$ maps to infinity
+while the generic point lands in the first chart. This proves dominance.
+Projectivity gives properness, so the
+[map of curves is finite](HodgeConjecture/Cycles/ProperCurveFinite.lean).
+
+For a nonzero rational function $h$ on $C$, the
+[norm formula](HodgeConjecture/Cycles/FinitePrincipalDivisor.lean) gives
+
+$$
+r_*\operatorname{div}_C(h)
+=\operatorname{div}_{\mathbf P^1}\!\left(N_{\mathbf C(C)/\mathbf C(\mathbf P^1)}h\right).
+$$
+
+Each closed point has [residue degree one](HodgeConjecture/Cycles/ClosedPointDegree.lean).
+Consequently [pushforward preserves the sum of coefficients](HodgeConjecture/Cycles/CurveDegree.lean),
+even when several points have the same image. The
+[degree formula on the line](HodgeConjecture/Cycles/ProjectiveLinePrincipalDegreeZero.lean)
+makes the sum zero. No smoothness of $C$ enters this argument.
+
+The resulting [`principalDegrees V`](HodgeConjecture/Realization/PrincipalDegrees.lean)
+works for every `Variety`. Together with component paths, it supplies
+`ChartData.ofDegree` and hence the rational Chow map on zero-cycles
+in positive dimension. Period tests still cover every positive codimension.
 
 ### Which classes vanish on the complement?
 
@@ -299,8 +334,6 @@ criterion allows arbitrary known subspaces and infinite-dimensional spaces.
 - Prove analytic connectedness of each component in positive dimension.
 - Compare the intrinsic point normalization with the classical
   complex orientation. Construct traces for positive-dimensional supports.
-- Prove the integral degree formula for principal divisors on the carrier
-  curves, including singular curves.
 - Prove crossing vanishing in support dimension at least two and the
   residue equations for positive-dimensional supports. Identify the
   classical cycle map.
@@ -321,8 +354,8 @@ lake env lean Verify.lean
 
 [Verify.lean](Verify.lean) checks the Challenge and Solution types in
 separate environments. It checks axioms and proof dependencies for the
-three codimension ranges, point traces, path invariance, the reduction to
-degree, vanishing, residue descent, kernel lifting, period detection, the
+three codimension ranges, point traces, path invariance, finite projection,
+the norm and degree formulas, vanishing, residue descent, kernel lifting, period detection, the
 filtered comparison and the application to the rational diagonal.
 Only the statement in Challenge has a deliberate placeholder.
 The [Comparator configuration](comparator.json) selects
