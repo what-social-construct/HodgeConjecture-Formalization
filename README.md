@@ -1,16 +1,16 @@
 # Specialization and the rational Hodge target
 
-**Conditional result.** For a smooth projective complex variety, the
-construction uses local traces and principal-divisor residues to build
-rational Chow maps. Given these data in positive codimension and
-independent period tests, the full target is equivalent to analytic
-connectedness of each irreducible component in positive dimension.
+**Conditional result.** For a smooth projective complex variety of
+dimension $d$, the construction proves the rational Hodge target given
+chart data for supports of dimensions $1,\ldots,d-1$ and period tests
+in codimensions $1,\ldots,d$. The period tests still carry the central
+spanning problem. The Hodge conjecture remains open.
 
-For zero-cycles, charts give intrinsic point traces and projection to
-the projective line proves the degree formula on every carrier curve.
-Thus component connectedness alone supplies the point residues. Vanishing
-on finite sets handles crossings of curves. The period test still carries
-the central spanning problem. The Hodge conjecture remains open.
+We prove that the complex points of each irreducible component are
+analytically connected. This gives a bijective cycle map in codimension
+zero. For zero-cycles, paths identify the point classes on each component
+and projection to the projective line proves the degree formula on every
+carrier curve. Together they give the point residue equations.
 
 **Editorial rule.** Include a result only if it discharges a hypothesis,
 establishes a geometric identification needed by the proof, or verifies
@@ -21,12 +21,12 @@ a dependency of the final theorem.
 1. [The geometric statement](HodgeConjecture/Realization/GeometricHodgeStatement.lean)
    defines `Variety`, `Chow`, `Betti`, `hodgeClasses` and `Statement`.
 2. [The main theorem](HodgeConjecture.lean),
-   `GeometricHodge.statement_of_positive_supports`, takes component
-   connectedness, [chart data](HodgeConjecture/Realization/GeometricChartData.lean)
-   for positive-dimensional supports and period tests in positive
-   codimensions through the dimension. It supplies the principal degree
-   formula to `statement_of_degrees`. The underlying equivalence is
-   `statement_iff_of_chart_data`.
+   `GeometricHodge.statement_of_supports`, takes
+   [chart data](HodgeConjecture/Realization/GeometricChartData.lean)
+   for positive-dimensional supports and period tests. In Lean the
+   index `p` represents codimension `p + 1`. The construction
+   `chartsOfSupports` supplies the point data from the connectedness
+   and degree theorems.
 3. [The linear argument](Solution.lean) proves `Specialization.descent`.
    [Challenge.lean](Challenge.lean) states the same implication independently
    using Mathlib alone.
@@ -72,10 +72,50 @@ gives a Chow representative. On all of $H^0$, $\delta_{x,y}=0$ exactly
 when the points are joined by a path. Otherwise the indicator of the path
 component of $x$ separates them. Since every rational zero-class passes
 the filtration test, this gives the [exact path criterion](HodgeConjecture/Realization/GeometricComponentPaths.lean).
-Smooth complex charts make the ambient space locally path connected.
-Paths stay inside each clopen component. Thus the criterion is equivalent
-to analytic connectedness of each component. In dimension zero each
-component has a single complex point.
+
+### Why one algebraic component gives one path component
+
+In [smooth coordinates](HodgeConjecture/Geometry/Connected/ChartBridge.lean),
+an analytic clopen set gives a locally constant choice of roots. In a
+[standard étale chart](HodgeConjecture/Geometry/Connected/StandardLocal.lean)
+the derivative is a unit. Exactly one prime factor of the monic equation
+passes through a given point. Invert the complementary factor. The local
+question is now whether a clopen choice can split the simple roots of
+a monic prime equation $P(x,t)=0$ on a principal open.
+
+Choose a nonzero $D(x)$ whose zero set contains the parameters with
+an excluded root. Away from this set the chosen roots vary locally in
+[holomorphic branches](HodgeConjecture/Geometry/Connected/Branches.lean).
+The [polynomial detector](HodgeConjecture/Geometry/Connected/SelectionPolynomial.lean) is
+
+$$
+B(x,t)=D(x)^2\prod_{u\ \mathrm{chosen\ over}\ x}(t-u).
+$$
+
+The monic equation bounds the roots by a polynomial in $\lVert x\rVert$.
+The square of $D$ makes the product differentiable even over $D=0$.
+[Liouville's theorem on lines](HodgeConjecture/Geometry/Connected/LineGrowth.lean)
+and [interpolation](HodgeConjecture/Geometry/Connected/Grid.lean) then
+make $B$ polynomial. Its zeros detect the choice only where $D\ne0$.
+
+If a branch is chosen, [divisibility](HodgeConjecture/Geometry/Connected/Constancy.lean)
+forces $P\mid B$. Otherwise their common roots project into a proper
+algebraic subset of the base, while the chosen simple branch persists
+over a neighborhood. The same neighborhood argument moves any omitted
+simple root off $D=0$, contradicting divisibility. Thus each complex point
+has a Zariski neighborhood on which the clopen test is constant.
+
+Apply this to a path component, which is clopen by local path connectedness.
+Two such neighborhoods on one irreducible component contain its generic
+point. Their intersection contains a [closed complex point](HodgeConjecture/Realization/GeometricPathGluing.lean)
+where the two values agree. Paths stay inside each clopen algebraic component.
+
+[The resulting theorems](HodgeConjecture/Realization/GeometricConnected.lean)
+give $\delta_{x,y}=0$ for all $x,y$ on one component, the bijection
+$\mathrm{CH}_d(X)_{\mathbf Q}\simeq H^0(X(\mathbf C),\mathbf Q)$ and
+the degree-zero comparison isomorphism. The path argument uses smoothness
+of fixed relative dimension and local finite type over $\mathbf C$.
+The connectedness statement also assumes a Noetherian scheme.
 
 ## Which comparison is needed?
 
@@ -242,8 +282,8 @@ that leave the chart.
 
 For a principal zero-cycle $D=\sum_i n_i[a_i]$, the nonzero terms
 [lie on one irreducible component](HodgeConjecture/Realization/DivisorComponent.lean).
-If the complex points of each component are connected, their absolute
-classes therefore [agree on this divisor](HodgeConjecture/Realization/PointDegreeDescent.lean).
+The component paths therefore make their absolute
+classes [agree on this divisor](HodgeConjecture/Realization/PointDegreeDescent.lean).
 Writing $u$ for the common class gives $\sum_i n_i u_{a_i}=(\sum_i n_i)u$.
 This also works for an empty sum and requires no comparison between
 different components.
@@ -331,7 +371,6 @@ criterion allows arbitrary known subspaces and infinite-dimensional spaces.
 
 ## What remains open
 
-- Prove analytic connectedness of each component in positive dimension.
 - Compare the intrinsic point normalization with the classical
   complex orientation. Construct traces for positive-dimensional supports.
 - Prove crossing vanishing in support dimension at least two and the
@@ -354,9 +393,10 @@ lake env lean Verify.lean
 
 [Verify.lean](Verify.lean) checks the Challenge and Solution types in
 separate environments. It checks axioms and proof dependencies for the
-three codimension ranges, point traces, path invariance, finite projection,
-the norm and degree formulas, vanishing, residue descent, kernel lifting, period detection, the
-filtered comparison and the application to the rational diagonal.
+three codimension ranges, analytic connectedness, point traces, path
+invariance, finite projection, the norm and degree formulas, vanishing,
+residue descent, kernel lifting, period detection, the filtered comparison
+and the application to the rational diagonal.
 Only the statement in Challenge has a deliberate placeholder.
 The [Comparator configuration](comparator.json) selects
 `Specialization.descent` alone. On Linux with working Bubblewrap, use

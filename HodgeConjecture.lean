@@ -1,6 +1,7 @@
 module
 
 public import HodgeConjecture.Realization.GeometricAboveDimension
+public import HodgeConjecture.Realization.GeometricConnected
 public import HodgeConjecture.Realization.PointDegreeDescent
 public import HodgeConjecture.Realization.PrincipalDegrees
 
@@ -9,17 +10,17 @@ public import HodgeConjecture.Realization.PrincipalDegrees
 
 The geometric statement fixes the rational Hodge test independently
 of the cycle map. With maps and specialization data supplied only for
-positive codimensions up to the dimension, the remaining condition is
-exactly the path condition on algebraic components. The component map
-in codimension zero is constructed here.
+positive codimensions up to the dimension, the path criterion on
+algebraic components accounts for codimension zero. We prove this
+criterion using analytic constancy in smooth coordinates.
 
 An independently supplied pure structure requires a comparison of its
 middle filtration step. In positive codimension we build cycle maps from
 supported traces, crossing vanishing and residue equations. Independent
 period tests give the detection step. Moving a point along a path preserves
 its absolute class. A finite projection proves the principal degree formula
-on every carrier curve. Hence point residues follow from the connectedness
-assumption already used in codimension zero.
+on every carrier curve. Together with the same component paths,
+this proves the point residue equations.
 Crossing vanishing is proved for points and curves. Higher support data,
 classical normalization and the period tests remain open in general.
 -/
@@ -182,7 +183,7 @@ def fromLocalData : CycleMaps :=
   fromPositive (fun V p hp ↦ (A V p hp).cycleMap hp)
 
 include tests in
-/-- The remaining degree-zero hypothesis concerns analytic connectedness.
+/-- This equivalence identifies the role of analytic connectedness.
 No positive cycle map or lift is supplied as an extra hypothesis. -/
 theorem statement_iff_of_local_data :
     Statement (fromLocalData A) ↔ ∀ V : Variety, 0 < V.dim →
@@ -268,6 +269,19 @@ theorem statement_of_positive_supports
         (chartsOfDegrees A connected (fun X _ ↦ principalDegrees X) V p hp).toLocalData.traces) :
     Statement (fromCharts (chartsOfDegrees A connected (fun X _ ↦ principalDegrees X))) :=
   statement_of_degrees A connected (fun X _ ↦ principalDegrees X) tests
+
+/-- Complete the chart family by supplying the point traces and residues. -/
+def chartsOfSupports (V : Variety) (p : ℕ) (hp : p < V.dim) : ChartData V p hp :=
+  chartsOfDegrees A (fun X _ ↦ component_connected X.map X.dim)
+    (fun X _ ↦ principalDegrees X) V p hp
+
+/-- Only positive-dimensional supports require chart data. Period tests
+are still required in every positive codimension through the dimension. -/
+theorem statement_of_supports
+    (tests : ∀ (V : Variety) (p : ℕ) (hp : p < V.dim),
+      PeriodTest V.map V.dim p (chartsOfSupports A V p hp).toLocalData.traces) :
+    Statement (fromCharts (chartsOfSupports A)) :=
+  statement_of_positive_supports A (fun X _ ↦ component_connected X.map X.dim) tests
 
 end Degrees
 

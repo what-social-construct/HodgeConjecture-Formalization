@@ -12,6 +12,10 @@ project:
     cohomology and a filtration test on smooth projective complex varieties.
     In codimension zero, the image of the component map is the common
     kernel of the signed evaluation differences within each component.
+    A clopen choice of simple roots on an irreducible equation is
+    constant by polynomial growth and divisibility. Smooth charts give
+    component paths, so all these signed differences vanish and the
+    component map is bijective.
     In positive codimension, local traces and residues with vanishing
     on crossings give Chow maps. Excision in étale charts computes
     top-degree point traces and vanishing below the top degree. Analytic
@@ -85,11 +89,11 @@ status:
     with vanishing on crossings. It constructs traces at points, extends
     curve traces over finitely many points and proves crossing vanishing
     for support dimensions zero and one. The degree theorem applies to
-    singular carrier curves as well. With component connectedness this
-    supplies point residues. Complement restrictions supply lifting.
-    The conditional statement uses chart data for positive-dimensional
-    supports, period tests and analytic connectedness of each irreducible
-    component in positive dimension.
+    singular carrier curves as well. The proof of analytic connectedness
+    gives the degree-zero comparison and supplies paths for point residues.
+    Complement restrictions supply lifting. The conditional statement uses
+    chart data for positive-dimensional supports and period tests in each
+    positive codimension through the dimension.
     The Hodge conjecture remains open.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -121,8 +125,8 @@ fidelity:
     application proves invariance of the point traces under holomorphic
     coordinate changes. Comparison with the classical orientation, traces
     and residue equations for positive-dimensional supports, crossing
-    vanishing for supports of dimension at least two, analytic
-    connectedness, general Betti finiteness and compatibility with
+    vanishing for supports of dimension at least two, general
+    Betti finiteness and compatibility with
     the classical pure filtration remain open here. The period hypotheses
     force the selected orientations to span the rational Hodge test space.
     The constructed reflections need no geometric monodromy.
@@ -145,11 +149,12 @@ alignment:
       note: >-
         GeometricHodge.statement_iff_of_chart_data supplies the local data
         for statement_iff_of_local_data and LocalData.specialization.
-        GeometricHodge.statement_of_positive_supports applies
-        GeometricHodge.statement_of_degrees with the proved degree formula.
-        It uses component connectedness in codimension zero and for
-        point residues. Above the dimension
-        the filtration test admits only zero.
+        GeometricHodge.statement_of_supports applies
+        GeometricHodge.statement_of_positive_supports with
+        GeometricHodge.component_connected. The same component paths
+        give the bijection in codimension zero and, with the principal
+        degree formula, the point residues. Above the dimension the
+        filtration test admits only zero.
 
 acknowledgements: >-
   Mathlib supplies duality, algebraic geometry and analysis. The geometric
