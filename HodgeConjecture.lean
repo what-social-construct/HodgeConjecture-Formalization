@@ -1,7 +1,7 @@
 module
 
 public import HodgeConjecture.Realization.GeometricAboveDimension
-public import HodgeConjecture.Realization.GeometricCycleFamily
+public import HodgeConjecture.Realization.GeometricChartData
 
 /-!
 # Specialization and the rational Hodge target
@@ -15,8 +15,9 @@ in codimension zero is constructed here.
 An independently supplied pure structure requires a comparison of its
 middle filtration step. In positive codimension we build cycle maps from
 supported traces, crossing vanishing and residue equations. Independent
-period tests give the detection step. These geometric and numerical
-inputs remain open in general.
+period tests give the detection step. The atlas gives point traces, and
+crossing vanishing is proved for points and curves. Higher support data,
+classical normalization and the period tests remain open in general.
 -/
 
 @[expose] public noncomputable section
@@ -202,5 +203,26 @@ theorem represents_piece_of_local_data
     ((statement_iff_of_local_data A tests).mpr connected V q)
 
 end Local
+
+section Charts
+
+open TopologicalSpace
+
+variable (A : ∀ (V : Variety) (p : ℕ) (hp : p < V.dim), ChartData V p hp)
+  (tests : ∀ (V : Variety) (p : ℕ) (hp : p < V.dim),
+    PeriodTest V.map V.dim p (A V p hp).toLocalData.traces)
+
+/-- Only positive-dimensional supports take traces as input. Only supports
+of dimension at least two take crossing vanishing as input. -/
+def fromCharts : CycleMaps :=
+  fromLocalData (fun V p hp ↦ (A V p hp).toLocalData)
+
+include tests in
+theorem statement_iff_of_chart_data :
+    Statement (fromCharts A) ↔ ∀ V : Variety, 0 < V.dim →
+      ∀ a : genericPoints V.scheme, IsConnected (componentPoints V.map a) :=
+  statement_iff_of_local_data (fun V p hp ↦ (A V p hp).toLocalData) tests
+
+end Charts
 
 end HodgeConjecture.GeometricHodge

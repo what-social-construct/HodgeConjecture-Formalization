@@ -1,12 +1,13 @@
 # Specialization and the rational Hodge target
 
 **Conditional result.** For smooth projective complex varieties, the
-construction starts from supported traces, a vanishing condition on
-crossings and principal-divisor residues. Independent period tests
-supply detection. With these inputs in positive codimension through the
-dimension, the full target is equivalent to analytic connectedness of
-each irreducible component in positive dimension. The period test
-carries the central spanning problem. The Hodge conjecture remains open.
+construction uses local traces and principal-divisor residues. Charts
+give point traces. Vanishing at finite sets of points handles crossings
+of curves. Independent period tests supply detection. With these inputs
+in positive codimension through the dimension, the full target is equivalent
+to analytic connectedness of each irreducible component in positive
+dimension. The period test carries the central spanning problem.
+The Hodge conjecture remains open.
 
 **Editorial rule.** Include a result only if it discharges a hypothesis,
 establishes a geometric identification needed by the proof, or verifies
@@ -17,9 +18,10 @@ a dependency of the final theorem.
 1. [The geometric statement](HodgeConjecture/Realization/GeometricHodgeStatement.lean)
    defines `Variety`, `Chow`, `Betti`, `hodgeClasses` and `Statement`.
 2. [The main theorem](HodgeConjecture.lean),
-   `GeometricHodge.statement_iff_of_local_data`, applies
-   `statement_iff_of_positive_specialization` to complement restrictions.
-   `fromLocalData` assembles the three codimension ranges.
+   `GeometricHodge.statement_iff_of_chart_data`, uses
+   [local data](HodgeConjecture/Realization/GeometricChartData.lean)
+   and complement restrictions. `fromCharts` assembles the three
+   codimension ranges.
 3. [The linear argument](Solution.lean) proves `Specialization.descent`.
    [Challenge.lean](Challenge.lean) states the same implication independently
    using Mathlib alone.
@@ -111,11 +113,52 @@ supplies Hausdorffness and second countability of the complex points.
 ## Positive codimensions through the dimension
 
 In this section $1\le p\le d$. Lean uses the predecessor as the index
-of `LocalData` and `PeriodTest`.
+of `ChartData` and `PeriodTest`.
+
+### Local cohomology at a point
+
+For every $x\in X(\mathbf C)$ the
+[chart computation](HodgeConjecture/Realization/GeometricPointTrace.lean)
+gives
+
+$$
+H^m_{\{x\}}(X(\mathbf C),\mathbf Q)=0\quad(m<2d),
+\qquad
+H^{2d}_{\{x\}}(X(\mathbf C),\mathbf Q)\simeq\mathbf Q.
+$$
+
+[Excision](HodgeConjecture/Realization/Betti/PointExcision.lean)
+at both ends of an étale coordinate chart and translation reduce the pair
+to the origin in $\mathbf C^d$. For $d=0$ the trace is evaluation.
+For $d>0$ the pair sequence gives the last arrow below.
+
+$$
+H^1(S^1;\mathbf Q)
+\xrightarrow{\sim}
+H^{2d-1}(\mathbf C^d\setminus\{0\};\mathbf Q)
+\xrightarrow{\partial}
+H^{2d}_{\{0\}}(\mathbf C^d;\mathbf Q).
+$$
+
+The first arrow starts with radial pullback. For each further real
+coordinate, cover the punctured product by the
+[complements of the two closed half-axes](HodgeConjecture/Realization/Betti/PuncturedProduct.lean).
+Both pieces are contractible and their intersection retracts to the
+previous punctured space. The [Mayer–Vietoris boundary](HodgeConjecture/Realization/Betti/AngularCohomology.lean)
+raises positive degrees by one. The [connected overlap](HodgeConjecture/Realization/Betti/ConnectedOverlap.lean)
+handles the first degree in the vanishing argument.
+
+The trace inverts these maps and evaluates on the
+[counterclockwise circle cycle](HodgeConjecture/Realization/Betti/Examples/CircleOrientedPairing.lean).
+The [relative boundary](HodgeConjecture/Realization/Betti/PointBoundary.lean)
+is the residue map used below. The relative generator depends on the
+chosen chart in the construction. `chartTrace_transition` gives a
+nonzero rational change of scale. Proving that scale equals one for
+holomorphic transitions remains open here.
 
 ### Relative units and residues
 
-For each integral support $W$ of dimension $d-p$, supply a
+An integral support $W$ of dimension $d-p$ uses a
 [trace](HodgeConjecture/Realization/OrientedCycleClass.lean)
 $H^{2p}_{W}(X(\mathbf C),\mathbf Q)\simeq\mathbf Q$. The inverse image
 of $1$ is a relative unit. Write $u_W$ for its absolute image.
@@ -141,11 +184,21 @@ possibly for a different complement class. Exactness identifies full
 residues with the existence of a unique map on rational Chow sending each
 $[W]$ to $u_W$. In particular the map respects supports.
 
-At $p=d$, [every integral support is a single point](HodgeConjecture/Realization/PointOrientations.lean)
-and $C$ is empty. There is no crossing hypothesis. Given point traces,
-`pointResidues_of_degree` deduces residues if the coefficients of each
-principal divisor sum to zero and the absolute point classes agree
-within that divisor. The common class can depend on the divisor.
+The support dimension determines which inputs remain.
+
+| Dimension of $W$ | Trace | Crossing vanishing |
+|---|---|---|
+| $0$ | Computed in a chart | Crossings are empty |
+| $1$ | A trace off a closed set of points suffices | Proved by finite support vanishing |
+| $\ge 2$ | Supplied | Required on principal divisors |
+
+For curves the [finite support reduction](HodgeConjecture/Realization/FinitePointSupports.lean)
+applies in both degrees $2d-2$ and $2d-1$, which also gives
+`Variety.curveTraceOfRemoval`. At $p=d$,
+[every integral support is a single point](HodgeConjecture/Realization/PointOrientations.lean).
+`ChartData.ofPointDegrees` supplies the residue equations if the
+coefficients of each principal divisor sum to zero and its computed
+absolute point classes agree. The common class can depend on the divisor.
 
 ### Which classes vanish on the complement?
 
@@ -190,9 +243,10 @@ criterion allows arbitrary known subspaces and infinite-dimensional spaces.
 ## What remains open
 
 - Prove analytic connectedness of each component in positive dimension.
-- Construct traces with the classical complex normalization, establish
-  the crossing vanishing and residue equations, and identify the resulting
-  map with the classical cycle map.
+- Compare the point normalization across charts and with the classical
+  complex orientation. Construct traces for positive-dimensional supports.
+- Prove crossing vanishing for higher-dimensional supports, establish the
+  principal-divisor residue equations and identify the classical cycle map.
 - Establish Betti finiteness and the period tests in general. Finding the
   required supports already entails the spanning assertion above.
 - Construct the classical pure structure and match its middle filtration
@@ -210,8 +264,9 @@ lake env lean Verify.lean
 
 [Verify.lean](Verify.lean) checks the Challenge and Solution types in
 separate environments. It checks axioms and proof dependencies for the
-three codimension ranges, residue descent, kernel lifting, period detection,
-the filtered comparison and the application to the rational diagonal.
+three codimension ranges, point traces, vanishing, residue descent, kernel
+lifting, period detection, the filtered comparison and the application to
+the rational diagonal.
 Only the statement in Challenge has a deliberate placeholder.
 The [Comparator configuration](comparator.json) selects
 `Specialization.descent` alone. On Linux with working Bubblewrap, use

@@ -14,6 +14,16 @@ import all HodgeConjecture.Realization.GeometricCycleZeroLift
 import all HodgeConjecture.Realization.GeometricComponentPaths
 import all HodgeConjecture.Realization.GeometricFilteredComparison
 import all HodgeConjecture.Realization.DeRham.AnalyticCoefficientProjection
+import all HodgeConjecture.Realization.Betti.AngularCohomology
+import all HodgeConjecture.Realization.Betti.AngularVanishing
+import all HodgeConjecture.Realization.Betti.ConnectedOverlap
+import all HodgeConjecture.Realization.Betti.PointBoundary
+import all HodgeConjecture.Realization.Betti.IsolatedPointTrace
+import all HodgeConjecture.Realization.Betti.PointLowDegrees
+import all HodgeConjecture.Realization.Betti.PointExcision
+import all HodgeConjecture.Realization.FinitePointSupports
+import all HodgeConjecture.Realization.GeometricPointTrace
+import all HodgeConjecture.Realization.GeometricChartData
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 
@@ -81,6 +91,43 @@ run_cmd do
   let assemble := `HodgeConjecture.GeometricHodge.LocalData.specialization
   let geometric := `HodgeConjecture.GeometricHodge.statement_iff_of_local_data
   let geometricPiece := `HodgeConjecture.GeometricHodge.represents_piece_of_local_data
+  let hOne := `HodgeConjecture.SingularMayerVietoris.h1_of_connected_overlap
+  let isoBoundary := `HodgeConjecture.AngularCohomology.connecting_isIso
+  let realShift := `HodgeConjecture.AngularCohomology.suspend
+  let complexShift := `HodgeConjecture.AngularCohomology.complexStep
+  let baseSign := `HodgeConjecture.AngularCohomology.coordinate_generator
+  let stepSign := `HodgeConjecture.AngularCohomology.coordinate_step
+  let angular := `HodgeConjecture.AngularCohomology.coordinate
+  let angleBelow := `HodgeConjecture.AngularCohomology.below
+  let excision := `HodgeConjecture.SingularSupports.openPointEquiv
+  let chartExcision := `HodgeConjecture.SingularSupports.chartEquiv
+  let isolated := `HodgeConjecture.SingularSupports.isolatedPointTrace_apply
+  let low := `HodgeConjecture.SingularSupports.point_low
+  let originMap := `HodgeConjecture.SingularSupports.originBoundary
+  let originApply := `HodgeConjecture.SingularSupports.originBoundary_apply
+  let originPositive := `HodgeConjecture.SingularSupports.positiveOriginTrace
+  let sign := `HodgeConjecture.SingularSupports.positiveOriginTrace_generator
+  let origin := `HodgeConjecture.SingularSupports.originTrace
+  let originBelow := `HodgeConjecture.SingularSupports.origin_below
+  let centered := `HodgeConjecture.SingularSupports.centeredChart
+  let localTrace := `HodgeConjecture.SingularSupports.chartTrace
+  let localBelow := `HodgeConjecture.SingularSupports.chart_below
+  let transition := `HodgeConjecture.SingularSupports.chartTrace_transition
+  let finiteLower := `HodgeConjecture.AmbientCycleClass.finite_pointsOver_of_lt_one
+  let finiteVanish := `HodgeConjecture.AmbientCycleClass.lowerVanishing_one_of_points
+  let tracePoints := `HodgeConjecture.GeometricHodge.Variety.pointTraces
+  let pointOne := `HodgeConjecture.GeometricHodge.Variety.pointTraces_unit
+  let pointBelow := `HodgeConjecture.GeometricHodge.Variety.point_below
+  let lowerOne := `HodgeConjecture.GeometricHodge.Variety.lowerVanishing_one
+  let crossOne := `HodgeConjecture.GeometricHodge.Variety.crossingsVanish_one
+  let curveTrace := `HodgeConjecture.GeometricHodge.Variety.curveTraceOfRemoval
+  let topTraces := `HodgeConjecture.GeometricHodge.Variety.topPointTraces
+  let inRange := `HodgeConjecture.GeometricHodge.Variety.tracesInRange
+  let topData := `HodgeConjecture.GeometricHodge.ChartData.ofPointDegrees
+  let crossBound := `HodgeConjecture.GeometricHodge.ChartData.crossingVanishing
+  let chartData := `HodgeConjecture.GeometricHodge.ChartData.toLocalData
+  let chartLift := `HodgeConjecture.GeometricHodge.ChartData.lift_away
+  let chartStatement := `HodgeConjecture.GeometricHodge.statement_iff_of_chart_data
   let some expected := challenge.find? criterion
     | throwError "Missing Challenge theorem"
   let some actual := solution.find? criterion
@@ -150,13 +197,47 @@ run_cmd do
   checkUses assemble [comparison, periods]
   checkUses geometric [assemble, positive, connected]
   checkUses geometricPiece [geometric, transfer]
+  checkUses hOne [`HodgeConjecture.SingularMayerVietoris.difference_surjective_of_connected_overlap]
+  checkUses realShift [isoBoundary, `HodgeConjecture.PuncturedProduct.overlap]
+  checkUses complexShift [realShift, `HodgeConjecture.ComplexCoordinates.stepPunctured]
+  checkUses baseSign [`HodgeConjecture.CircleOrientedPairing.loopPairing_coverGenerator]
+  checkUses angleBelow [realShift, complexShift]
+  checkUses excision [`HodgeConjecture.RelativeExcision.excisionIso]
+  checkUses chartExcision [excision, `HodgeConjecture.SingularSupports.homeoPointEquiv]
+  checkUses low [`HodgeConjecture.SingularSupports.supported_low]
+  checkUses originPositive [originMap, angular]
+  checkUses sign [`HodgeConjecture.SingularSupports.positiveOriginTrace_circle,
+    `HodgeConjecture.CircleOrientedPairing.loopPairing_coverGenerator]
+  checkUses origin [originPositive, `HodgeConjecture.SingularSupports.isolatedPointTrace]
+  checkUses originBelow [low, angleBelow, originMap]
+  checkUses centered [chartExcision]
+  checkUses localTrace [centered, origin]
+  checkUses localBelow [centered, originBelow]
+  checkUses finiteVanish [finiteLower, `HodgeConjecture.SingularSupports.coprod_extension_bijective]
+  checkUses tracePoints [localTrace]
+  checkUses pointBelow [localBelow]
+  checkUses lowerOne [pointBelow, finiteVanish]
+  checkUses crossOne [lowerOne]
+  checkUses curveTrace [removal, lowerOne]
+  checkUses topTraces [tracePoints]
+  checkUses inRange [topTraces, pointTraces]
+  checkUses topData [pointResidues, topTraces]
+  checkUses crossBound [crossOne]
+  checkUses chartData [inRange, crossBound]
+  checkUses chartLift [lift, chartData]
+  checkUses chartStatement [chartData, geometric]
   for decl in [criterion, signed, localCriterion, vanishing, above, bounded, endpoint,
       injective, bijective, filtered, middle, transfer, diagonal, normalized, reading,
       zeroMap, leftInverse, rightInverse, degreeZero, signedZero, image, paths, dimZero,
       compareZero, positive, positivePiece, connected, reflection, pieces, boundary, weighted,
       principal, descent, crossingTest, residues, removal, units, kernel, generator, kernelMap,
       lift, singleton, pointTraces, emptyCrossings, noLower, noCrossings, pointResidues, points,
-      crossingBound, support, comparison, periods, span, assemble, geometric, geometricPiece] do
+      crossingBound, support, comparison, periods, span, assemble, geometric, geometricPiece,
+      hOne, isoBoundary, realShift, complexShift, baseSign, stepSign, angular, angleBelow,
+      excision, chartExcision, isolated, low, originMap, originApply, originPositive, sign,
+      origin, originBelow, centered, localTrace, localBelow, transition, finiteLower,
+      finiteVanish, tracePoints, pointOne, pointBelow, lowerOne, crossOne, curveTrace,
+      topTraces, inRange, topData, crossBound, chartData, chartLift, chartStatement] do
     unless (solution.find? decl).isSome do throwError "Missing {decl}"
     let axioms ← Lean.collectAxioms decl
     for ax in axioms do
