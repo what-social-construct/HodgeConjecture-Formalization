@@ -1,7 +1,7 @@
 module
 
 public import HodgeConjecture.Realization.GeometricAboveDimension
-public import HodgeConjecture.Realization.ProjectiveTopology
+public import HodgeConjecture.Realization.GeometricFilteredComparison
 public import Solution
 
 /-!
@@ -12,8 +12,9 @@ subspace independently of the supplied cycle maps. Up to the dimension
 of the variety, we assume the specialization data below. In higher
 codimensions, the zero cycle represents every class passing the test.
 
-Constructing the geometric maps, identifying the classical filtration
-and proving the remaining specialization hypotheses are open in general.
+The final theorem applies this result to a pure structure after matching
+one filtration step. General constructions of the cycle maps, purity,
+the classical comparison and the specialization data remain open here.
 -/
 
 @[expose] public noncomputable section
@@ -61,5 +62,19 @@ theorem statement_of_bounded_specialization (cl : CycleMaps)
 theorem statement_of_specialization (cl : CycleMaps)
     (data : ∀ X p, SpecializationData X p (cl X p)) : Statement cl :=
   statement_of_bounded_specialization cl (fun X p _ ↦ data X p)
+
+/-- For a pure structure whose middle step maps onto holomorphic
+truncation, bounded specialization gives a Chow representative of each
+rational class of type (p,p). The structure and the comparison of steps
+are independent of the cycle map. -/
+theorem represents_piece_of_bounded_specialization (cl : CycleMaps)
+    (data : ∀ (X : Variety) (p : ℕ), p ≤ X.dim → SpecializationData X p (cl X p))
+    (V : Variety) (p : ℕ) (S : PureRationalHodgeStructure (Betti V.map p) (2 * (p : ℤ)))
+    (h : (S.filtration p).map
+        (AlgebraicGeometry.Scheme.ComplexPoints.holomorphicBettiComparison
+          (x := V.map) V.dim (2 * p)) = V.holomorphicStep p p) :
+    ∀ x : Betti V.map p, RationalComplexification.embedding _ x ∈ S.piece p p →
+      ∃ z, cl V p z = x :=
+  (V.at_iff_of_comparison p S h (cl V p)).mp (statement_of_bounded_specialization cl data V p)
 
 end HodgeConjecture.GeometricHodge

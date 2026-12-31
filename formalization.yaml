@@ -11,6 +11,8 @@ project:
     specializes the criterion to rational Chow groups, singular Betti
     cohomology and a filtration test on smooth projective complex varieties.
     Above the dimension, the filtration test admits only the zero class.
+    Matching the middle filtration step identifies the rational diagonal
+    of an independently supplied pure Hodge structure.
   authors: ["Chloe van der Vlugt"]
   responsible_maintainers: ["Chloe van der Vlugt"]
   license: "MIT"
@@ -31,6 +33,14 @@ sources:
       The criterion in at_of_invariant_tests is proved directly by applying
       a functional to the difference between a vector and its transform.
       The full geometric target is retained with the cycle maps as inputs.
+  - title: "Local cycle classes, comparison and independent detection"
+    location: "https://github.com/what-social-construct/HodgeConjecture/blob/cd3501fdf1a100e59eb57b2bb77d32f954801288/research/working/0100-geometric-criteria.md"
+    relationship: "adapts"
+    note: >-
+      The dimension bound and filtered comparison use the projective
+      topology and coefficient projections from this research checkpoint.
+      The application to a supplied pure structure uses only its middle
+      filtration step and does not assume an algebraic representative.
   - title: "Mathlib, dual vector spaces"
     location: "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Dual/Lemmas.lean"
     relationship: "background"
@@ -79,8 +89,10 @@ fidelity:
   divergences: >-
     The compared statement quantifies over linear maps. The geometric
     application does not construct those maps for an arbitrary variety.
-    The cycle map and the classical interpretation of the filtration
-    require independent justification. Identity tests can move the
+    Comparison is injective in every degree and bijective under finite
+    rational Betti dimension. Constructing geometric cycle maps, supplying
+    the classical pure structure and matching its middle filtration step
+    remain independent obligations. Identity tests can move the
     original problem into the detection hypothesis.
 
 review:

@@ -1,6 +1,8 @@
 module
 
 import all HodgeConjecture
+import all HodgeConjecture.Realization.GeometricFilteredComparison
+import all HodgeConjecture.Realization.DeRham.AnalyticCoefficientProjection
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 
@@ -17,6 +19,12 @@ run_cmd do
   let above := `HodgeConjecture.GeometricHodge.at_of_dim_lt
   let vanishing := `HodgeConjecture.GeometricHodge.hodgeClasses_eq_bot_of_dim_lt
   let endpoint := `HodgeConjecture.GeometricHodge.statement_of_specialization
+  let injective := `HodgeConjecture.GeometricHodge.Variety.comparison_injective
+  let bijective := `HodgeConjecture.GeometricHodge.Variety.comparison_bijective
+  let filtered := `HodgeConjecture.GeometricHodge.Variety.comparison_filtration
+  let middle := `HodgeConjecture.GeometricHodge.Variety.mem_piece_iff_of_comparison
+  let transfer := `HodgeConjecture.GeometricHodge.Variety.at_iff_of_comparison
+  let diagonal := `HodgeConjecture.GeometricHodge.represents_piece_of_bounded_specialization
   let some expected := challenge.find? criterion
     | throwError "Missing Challenge theorem"
   let some actual := solution.find? criterion
@@ -37,7 +45,17 @@ run_cmd do
       logInfo m!"PASS dependency {decl} uses {dep}"
   checkUses bounded [criterion, above]
   checkUses endpoint [bounded]
-  for decl in [criterion, vanishing, above, bounded, endpoint] do
+  checkUses `HodgeConjecture.AnalyticBettiComparison.complexComparison_injective
+    [`HodgeConjecture.SheafCohomology.ScalarRestriction.derivedProjection_comp]
+  checkUses `HodgeConjecture.AnalyticBettiComparison.complexComparison_bijective
+    [`HodgeConjecture.AnalyticBettiComparison.complexComparison_injective,
+     `HodgeConjecture.AnalyticBettiComparison.cochainHolomorphicComparison_isIso]
+  checkUses filtered [bijective]
+  checkUses middle [injective, filtered]
+  checkUses transfer [middle]
+  checkUses diagonal [bounded, transfer]
+  for decl in [criterion, vanishing, above, bounded, endpoint, injective, bijective,
+      filtered, middle, transfer, diagonal] do
     unless (solution.find? decl).isSome do throwError "Missing {decl}"
     let axioms ← Lean.collectAxioms decl
     for ax in axioms do
