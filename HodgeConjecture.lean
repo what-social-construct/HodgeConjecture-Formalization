@@ -2,6 +2,7 @@ module
 
 public import HodgeConjecture.Realization.GeometricAboveDimension
 public import HodgeConjecture.Realization.GeometricConnected
+public import HodgeConjecture.Realization.GeometricRealizationSquare
 public import HodgeConjecture.Realization.PointDegreeDescent
 public import HodgeConjecture.Realization.PrincipalDegrees
 
@@ -16,8 +17,9 @@ criterion using analytic constancy in smooth coordinates.
 
 An independently supplied pure structure requires a comparison of its
 middle filtration step. In positive codimension we build cycle maps from
-supported traces, crossing vanishing and residue equations. Independent
-period tests give the detection step. Moving a point along a path preserves
+supported traces, crossing vanishing and residue equations. Each support
+gives a commuting square of linear projectors. Its image comparison supplies
+the lift, and independent period tests give the detection step. Moving a point along a path preserves
 its absolute class. A finite projection proves the principal degree formula
 on every carrier curve. Together with the same component paths,
 this proves the point residue equations.
@@ -148,13 +150,13 @@ section Local
 open AmbientCycleClass OpenCycleClass SingularSupports TopologicalSpace
 
 /-- Restrict to the actual complements of the selected integral supports.
-Lifting comes from the supported units. Only detection uses the period test. -/
+Each lift uses the Chow image in the realization square for that support.
+Only detection uses the period test. -/
 def LocalData.specialization {V : Variety} {p : ℕ} (a : LocalData V.map V.dim p)
     (hp : p < V.dim) (t : PeriodTest V.map V.dim p a.traces) :
     SpecializationData V (p + 1) (a.cycleMap hp) := by
-  let ex := fun i ↦ a.vanishingCycle hp (t.support i) (t.degree i)
-  let T := fun i ↦ (ex i).choose
-  have ht := fun i ↦ (ex i).choose_spec
+  let square := fun i ↦ a.supportSquare hp (t.support i) (t.degree i)
+  let T := fun i ↦ (square i).T
   refine {
     I := Fin t.r
     W := fun i ↦ ↥((SubcomplexCochains.complex
@@ -163,15 +165,15 @@ def LocalData.specialization {V : Variety} {p : ℕ} (a : LocalData V.map V.dim 
     sp := fun i ↦ away V.map (2 * (p + 1)) (t.support i)
     T := T
     known := bot_le
-    invariant := fun i ↦ (ht i).2.2.1
+    invariant := fun i ↦ (square i).invariant
     detect := ?_
     lift := ?_ }
   · have := t.finite
     intro φ hf _
     exact detect_by_periods V.map V.dim (p + 1) t.vectors t.independent t.type t.periods
-      (by simpa using t.bound) T (fun i ↦ (ht i).1) φ hf
+      (by simpa using t.bound) T (fun i ↦ (square i).neg) φ hf
   · intro i
-    exact (ht i).2.2.2.2.le.trans LinearMap.map_le_range
+    exact (square i).ker_eq_map.le.trans LinearMap.map_le_range
 
 variable (A : ∀ (V : Variety) (p : ℕ), p < V.dim → LocalData V.map V.dim p)
   (tests : ∀ (V : Variety) (p : ℕ) (hp : p < V.dim),

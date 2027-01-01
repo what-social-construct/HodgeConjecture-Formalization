@@ -23,9 +23,10 @@ project:
     is constant along paths. Finite projection to the projective line and
     the function-field norm prove the principal degree formula on every
     integral carrier curve. Vanishing on finite sets handles crossings
-    for curves. The restriction kernel at each support
-    is both a space of signed differences and the cycle image of the span
-    of that generator. Independent period tests give detection.
+    for curves. A realization square compares linear idempotents on
+    Chow and Betti groups. For a support its restriction kernel is the
+    image of the signed Betti projector and the cycle image of the
+    projected Chow summand. Independent period tests give detection.
     Above the dimension, the filtration test admits only the zero class.
     Matching the middle filtration step identifies the rational diagonal
     of an independently supplied pure Hodge structure.
@@ -49,6 +50,20 @@ sources:
       The criterion in at_of_invariant_tests is proved directly by applying
       a functional to the difference between a vector and its transform.
       The full geometric target is retained with the cycle maps as inputs.
+  - title: "Galois Obstruction Theory, section 4"
+    location: "https://github.com/what-social-construct/galois-obstruction-theory/blob/3f2cc89352b78e6843ae6d16a0036519621944ff/manuscript/04-realization-comparisons/section.tex"
+    relationship: "adapts"
+    note: >-
+      Horizontal comparison and vertical idempotents give the two
+      off-diagonal tests. The square is proved here without importing
+      the Galois project or assuming a group action.
+  - title: "Realized images of projected summands"
+    location: "https://github.com/what-social-construct/HodgeConjecture/blob/cd3501fdf1a100e59eb57b2bb77d32f954801288/HodgeConjecture/LinearAlgebra/ResidualTransport.lean"
+    relationship: "adapts"
+    note: >-
+      The range computation underlies the projected quotient. The
+      support comparison also chooses a section in the span of the
+      fundamental cycle after the geometric lift has been proved.
   - title: "Local cycle classes, comparison and independent detection"
     location: "https://github.com/what-social-construct/HodgeConjecture/blob/cd3501fdf1a100e59eb57b2bb77d32f954801288/research/working/0100-geometric-criteria.md"
     relationship: "adapts"
@@ -129,7 +144,8 @@ fidelity:
     Betti finiteness and compatibility with
     the classical pure filtration remain open here. The period hypotheses
     force the selected orientations to span the rational Hodge test space.
-    The constructed reflections need no geometric monodromy.
+    The Chow projectors are chosen linear operators. There is no
+    claim of correspondence projectors or geometric monodromy.
 
 review:
   status: "agent-reviewed"
@@ -149,7 +165,9 @@ alignment:
       note: >-
         GeometricHodge.statement_iff_of_chart_data supplies the local data
         for statement_iff_of_local_data and LocalData.specialization.
-        GeometricHodge.statement_of_supports applies
+        For each support LocalData.SupportSquare.ker_eq_map supplies
+        the lift via the realization square. The period test supplies
+        detection. GeometricHodge.statement_of_supports applies
         GeometricHodge.statement_of_positive_supports with
         GeometricHodge.component_connected. The same component paths
         give the bijection in codimension zero and, with the principal

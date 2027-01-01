@@ -1,4 +1,36 @@
-# Specialization and the rational Hodge target
+# The realization square and the rational Hodge target
+
+[Manuscript](paper/realization-square.pdf) · [LaTeX source](paper/main.tex) · [Theorem parity table](paper/PARITY.md)
+
+For a prescribed rational class $\alpha$ in the filtration test space $E$,
+seek a rational Chow class $z$ with $\mathrm{cl}(z)=\alpha$. The
+[realization square](HodgeConjecture/LinearAlgebra/RealizationSquare.lean)
+organizes the proof. In codimension $q$ on a smooth projective complex
+variety of dimension $d$, the horizontal arrows are the same cycle map.
+
+$$
+\begin{array}{ccc}
+\mathrm{CH}_{d-q}(X)_{\mathbf Q} & \xrightarrow{\mathrm{cl}} & H^{2q}(X(\mathbf C),\mathbf Q) \\
+\downarrow P_{\mathrm{alg}} && \downarrow P_{\mathrm{coh}} \\
+\mathrm{CH}_{d-q}(X)_{\mathbf Q} & \xrightarrow{\mathrm{cl}} & H^{2q}(X(\mathbf C),\mathbf Q)
+\end{array}
+$$
+
+**Compatibility.** Both off-diagonal blocks vanish exactly when the square
+commutes. This gives $\mathrm{cl}(\operatorname{im} P_{\mathrm{alg}})=
+\operatorname{im} P_{\mathrm{coh}}\cap\operatorname{im}\mathrm{cl}$.
+The quotient of $\operatorname{im} P_{\mathrm{coh}}\cap E$ by the represented
+part measures what still needs a witness. If the Betti projector preserves
+$E$, vanishing of this quotient for both complementary squares is equivalent
+to coverage of $E$.
+
+**Coverage.** For each integral support $W$, the
+[geometric construction](HodgeConjecture/Realization/GeometricRealizationSquare.lean)
+uses the relative cohomology sequence and the supported unit to lift
+the whole kernel of restriction to the complement. A choice of linear
+section gives the Chow projector. Its image lies in the span of $[W]$.
+The resulting linear operators carry no claim of an algebraic
+correspondence on $X\times X$.
 
 **Conditional result.** For a smooth projective complex variety of
 dimension $d$, the construction proves the rational Hodge target given
@@ -345,6 +377,10 @@ $$
 =\ker\rho_W=\mathrm{cl}\bigl(\mathbf Q[W]\bigr).
 $$
 
+For the support square, put $Q_W=(1-T_W)/2$. Its range equals that
+of the signed difference. With $P_W$ the corresponding Chow projector,
+the theorem `LocalData.SupportSquare.ker_eq_map` gives
+$\ker\rho_W=\operatorname{im} Q_W=\mathrm{cl}(\operatorname{im} P_W)$.
 This proves lifting on the same support, even when the image is zero.
 The involution is auxiliary. No degeneration, monodromy action or Galois
 action is constructed.
@@ -364,7 +400,13 @@ E=\sum_{i=1}^r\ker\rho_{W_i}=\operatorname{span}_{\mathbf Q}\{u_{W_i}\}.
 $$
 
 This is `PeriodTest.hodgeClasses_eq_iSup_ker_away`. It uses no residue
-equations. An invariant functional kills each reversed direction and
+equations. After Chow descent, `LocalData.hodgeClasses_eq_iSup_projected`
+expresses the same space as the sum of the realized Chow projector images.
+If a rational functional detects any class in $E$,
+`LocalData.exists_witnessed_difference` gives a signed difference on
+one selected support with a Chow lift detected by that functional.
+
+An invariant functional kills each reversed direction and
 hence $E$. Together with lifting, this supplies the hypotheses of
 `Specialization.descent` with known subspace zero. The general linear
 criterion allows arbitrary known subspaces and infinite-dimensional spaces.
@@ -393,6 +435,7 @@ lake env lean Verify.lean
 
 [Verify.lean](Verify.lean) checks the Challenge and Solution types in
 separate environments. It checks axioms and proof dependencies for the
+realization square, projected obstruction, support lifts, signed differences,
 three codimension ranges, analytic connectedness, point traces, path
 invariance, finite projection, the norm and degree formulas, vanishing,
 residue descent, kernel lifting, period detection, the filtered comparison

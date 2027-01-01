@@ -53,6 +53,10 @@ import all HodgeConjecture.Geometry.Connected.StandardLocal
 import all HodgeConjecture.Geometry.Connected.Factors
 import all HodgeConjecture.Geometry.Connected.PolynomialGrowth
 import all HodgeConjecture.Realization.GeometricConnected
+import all HodgeConjecture.LinearAlgebra.RealizationSquare
+import all HodgeConjecture.LinearAlgebra.ProjectedLift
+import all HodgeConjecture.LinearAlgebra.ReflectionProjector
+import all HodgeConjecture.Realization.GeometricRealizationSquare
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 
@@ -237,6 +241,27 @@ run_cmd do
   let comparisonZero := `HodgeConjecture.GeometricHodge.comparison_zero
   let supportCharts := `HodgeConjecture.GeometricHodge.chartsOfSupports
   let supportStatement := `HodgeConjecture.GeometricHodge.statement_of_supports
+  let offDiagonal := `HodgeConjecture.RealizationSquare.commutes_iff_offDiagonal
+  let otherSquare := `HodgeConjecture.RealizationSquare.compl
+  let projectedImage := `HodgeConjecture.RealizationSquare.map_range
+  let fullImage := `HodgeConjecture.RealizationSquare.range_eq_map_iff
+  let part := `HodgeConjecture.RealizationSquare.part
+  let obstruction := `HodgeConjecture.RealizationSquare.Obstruction
+  let obsLift := `HodgeConjecture.RealizationSquare.obstruction_iff_lift
+  let obs := `HodgeConjecture.RealizationSquare.obstruction_iff
+  let splitCoverage := `HodgeConjecture.RealizationSquare.coverage_iff
+  let projectorLift := `HodgeConjecture.RealizationSquare.exists_projected_lift
+  let signedProjector := `HodgeConjecture.Specialization.signProjector
+  let signIdem := `HodgeConjecture.Specialization.signProjector_idempotent
+  let signRange := `HodgeConjecture.Specialization.range_signProjector
+  let testSplit := `HodgeConjecture.GeometricHodge.at_iff_obstructions
+  let buildSquare := `HodgeConjecture.GeometricHodge.LocalData.exists_supportSquare
+  let chosenSquare := `HodgeConjecture.GeometricHodge.LocalData.supportSquare
+  let squareCoverage := `HodgeConjecture.GeometricHodge.LocalData.SupportSquare.coverage
+  let squareKernel := `HodgeConjecture.GeometricHodge.LocalData.SupportSquare.ker_eq_map
+  let squareZero := `HodgeConjecture.GeometricHodge.LocalData.SupportSquare.obstruction_vanishes
+  let squareSpan := `HodgeConjecture.GeometricHodge.LocalData.hodgeClasses_eq_iSup_projected
+  let witnessed := `HodgeConjecture.GeometricHodge.LocalData.exists_witnessed_difference
   let some expected := challenge.find? criterion
     | throwError "Missing Challenge theorem"
   let some actual := solution.find? criterion
@@ -303,7 +328,19 @@ run_cmd do
   checkUses comparison [reflection, kernel, kernelMap]
   checkUses periods [`HodgeConjecture.PeriodDetection.detect, `HodgeConjecture.GeometricHodge.ker_period]
   checkUses span [kernel, `HodgeConjecture.PeriodDetection.ker_eq_span]
-  checkUses assemble [comparison, periods]
+  checkUses fullImage [projectedImage]
+  checkUses obs [obsLift, projectedImage]
+  checkUses splitCoverage [otherSquare, obs]
+  checkUses testSplit [splitCoverage]
+  checkUses signedProjector [`HodgeConjecture.Specialization.aVanishingCycle]
+  checkUses buildSquare [comparison, signIdem, signRange, projectorLift]
+  checkUses chosenSquare [buildSquare]
+  checkUses squareCoverage [fullImage, kernelMap]
+  checkUses squareKernel [squareCoverage]
+  checkUses squareZero [obsLift, squareCoverage]
+  checkUses squareSpan [span, squareKernel]
+  checkUses witnessed [squareSpan, squareCoverage, signRange]
+  checkUses assemble [chosenSquare, squareKernel, periods]
   checkUses geometric [assemble, positive, connected]
   checkUses geometricPiece [geometric, transfer]
   checkUses hOne [`HodgeConjecture.SingularMayerVietoris.difference_surjective_of_connected_overlap]
@@ -406,10 +443,39 @@ run_cmd do
       branches, selectionBound, selectionZero, detector, avoidCommon, nearby, constantRoots,
       primeThrough, factorThrough, evalChart, chooseRoots, standardLocal, localizeTest,
       smoothTest, gluePaths, smoothPaths, componentConnected, vanishOnComponent, bijectiveZero,
-      atZero, comparisonZero, supportCharts, supportStatement] do
+      atZero, comparisonZero, supportCharts, supportStatement,
+      offDiagonal, otherSquare, projectedImage, fullImage, part, obstruction, obsLift, obs,
+      splitCoverage, projectorLift, signedProjector, signIdem, signRange, testSplit,
+      buildSquare, chosenSquare, squareCoverage, squareKernel, squareZero, squareSpan, witnessed,
+      `HodgeConjecture.RealizationSquare, `HodgeConjecture.Specialization.aVanishingCycle,
+      `HodgeConjecture.GeometricHodge.hodgeClasses, `HodgeConjecture.GeometricHodge.At,
+      `HodgeConjecture.GeometricHodge.Statement, `HodgeConjecture.GeometricHodge.LocalData.cycleMap,
+      `HodgeConjecture.GeometricHodge.LocalData.SupportSquare, `HodgeConjecture.GeometricHodge.ker_period,
+      `HodgeConjecture.GeometricHodge.PeriodTest, `HodgeConjecture.GeometricHodge.ChartData] do
     unless (solution.find? decl).isSome do throwError "Missing {decl}"
     let axioms ← Lean.collectAxioms decl
     for ax in axioms do
       unless [`propext, `Classical.choice, `Quot.sound].contains ax do
         throwError "Unexpected axiom {ax} in {decl}"
     logInfo m!"PASS {decl} with {axioms.toList}"
+
+/- A commuting square with nonzero obstruction. For the empty target
+   the same diagram has zero obstruction, despite failing full coverage. -/
+section
+
+open HodgeConjecture LinearMap
+
+private def blind : RealizationSquare (0 : ℚ →ₗ[ℚ] ℚ) :=
+  ⟨1, 1, by exact one_mul _, by exact one_mul _, fun _ ↦ rfl⟩
+
+example : ¬ Subsingleton (blind.Obstruction ⊤) := by
+  intro h
+  have h1 : (1 : ℚ) ∈ range (0 : ℚ →ₗ[ℚ] ℚ) :=
+    (blind.obstruction_iff ⊤).mp h ⟨⟨1,rfl⟩,trivial⟩
+  simp at h1
+
+example : Subsingleton (blind.Obstruction ⊥) := by
+  rw [blind.obstruction_iff]
+  exact le_trans inf_le_right bot_le
+
+end

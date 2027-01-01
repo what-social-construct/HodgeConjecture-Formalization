@@ -1,0 +1,331 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,left=1.08in,right=1.08in,top=1.04in,bottom=1.02in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,newtxtext,newtxmath}
+\usepackage{microtype,xcolor,tikz-cd,fancyhdr,booktabs,tabularx}
+\definecolor{ink}{HTML}{182C40}
+\definecolor{sea}{HTML}{006866}
+\definecolor{grayink}{HTML}{445768}
+\definecolor{pale}{HTML}{F0F6F5}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,bookmarksopen=true,
+  pdftitle={The realization square and the rational Hodge target},
+  pdfauthor={Chloe van der Vlugt}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries HODGE CONJECTURE}
+\fancyhead[R]{\small\sffamily\color{grayink}Geometric formalization\enspace / \enspace 1 January 2027}
+\fancyfoot[L]{\small\sffamily\color{grayink}Chloe van der Vlugt\enspace / \enspace The realization square}
+\fancyfoot[R]{\sffamily\color{sea}\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.52em plus .05em minus .15em}
+\setlength{\emergencystretch}{1em}
+\linespread{1.055}
+\raggedbottom
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\alg}{P_{\mathrm{alg}}}
+\newcommand{\coh}{P_{\mathrm{coh}}}
+\newcommand{\Obs}{\mathcal O_E}
+\newcommand{\av}{\mathsf{aVanishingCycle}}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\chapterline}[2]{\clearpage\pdfbookmark[1]{#2}{page#1}%
+  {\sffamily\bfseries\color{sea}#1}\par\vspace{1pt}%
+  {\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{4pt}}
+\newcommand{\proofend}{\hfill$\square$}
+\newcommand{\repo}[1]{\href{https://github.com/what-social-construct/HodgeConjecture-Formalization/blob/main/#1}{\textsf{Lean source}}}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{The realization square}{front}
+{\fontsize{24}{28}\selectfont\bfseries The realization square and\\the rational Hodge target\par}
+{\sffamily\color{grayink}Chloe van der Vlugt\quad\textbullet\quad Conditional theorem and proof guide}
+\smallskip
+
+Fix a smooth projective complex variety $X$ of dimension $d$ and a codimension $q$.
+Given a rational class $\alpha$ passing the Hodge test, we seek a rational Chow
+class $z$ with $\cl(z)=\alpha$. Put
+\[
+ A=\CH_{d-q}(X)_{\Q},\qquad V=H^{2q}(X(\C),\Q),\qquad E=\ker\Pi\subseteq V.
+\]
+Here $\Pi$ complexifies a Betti class and takes its image modulo the pulled-back
+holomorphic filtration step $F^q$. This fixes $E$ before any map $\cl:A\to V$
+is proposed. Section 4 specifies the comparison with the classical target.
+
+\begin{center}
+\setlength{\fboxsep}{12pt}
+\colorbox{pale}{\begin{minipage}{.90\linewidth}
+\centering\sffamily\small\bfseries\color{sea} THE CHOW--BETTI REALIZATION SQUARE
+\par\medskip
+\begin{tikzcd}[ampersand replacement=\&,row sep=2.8em,column sep=7em,arrows={line width=.7pt},cells={font=\large}]
+ \CH_{d-q}(X)_{\Q} \arrow[r,"\cl"] \arrow[d,"\alg"'] \&
+ H^{2q}(X(\C),\Q) \arrow[d,"\coh"]\\
+ \CH_{d-q}(X)_{\Q} \arrow[r,"\cl"'] \& H^{2q}(X(\C),\Q)
+\end{tikzcd}
+\par\smallskip
+$\cl\circ\alg=\coh\circ\cl$
+\end{minipage}}
+\end{center}
+
+\topic{1\quad Compatibility and coverage}
+Both vertical maps are idempotents. Commutativity says that projecting a cycle
+and realizing it gives the same class as realizing first and projecting in Betti
+cohomology. In particular,
+\[
+ \cl(\im\alg)=\im\coh\cap\im\cl. \tag{1}
+\]
+The right side retains the condition that a lift already exists. For a new
+class in $\im\coh\cap E$, what supplies that lift?
+
+\topic{Conditional result}
+For each integral support, local traces, crossing vanishing and residue
+equations give a square whose Betti image is the kernel of restriction to the
+complement. Every element of that kernel lifts on the same support. An
+independent period test then forces the selected images to span $E$.
+Under the inputs in Sections 4 and 5 this gives $E\subseteq\im\cl$ in every
+codimension. The required geometric data and period tests remain open in
+general.
+
+\topic{Origin of the diagram}
+The comparison convention follows
+\href{https://github.com/what-social-construct/galois-obstruction-theory/blob/3f2cc89352b78e6843ae6d16a0036519621944ff/manuscript/04-realization-comparisons/section.tex#L6-L43}{\emph{Galois Obstruction Theory}, \S4}.
+There the two projectors retain diagonal sheets. Here they select a
+supported summand. The argument below uses no Galois action.
+
+\chapterline{2}{The obstruction on a summand}
+
+Let $A,V$ be rational vector spaces, $c:A\to V$ linear and $E\subseteq V$ a
+subspace. Write $P$ and $Q$ for the vertical arrows of Section 1. We assume
+$P^2=P$ and $Q^2=Q$. Neither space needs to be finite dimensional.
+
+\topic{Compatibility}
+The defect of the square has two off-diagonal blocks. Precisely,
+\[
+ cP=Qc
+ \quad\Longleftrightarrow\quad
+ (1-Q)cP=0\quad\text{and}\quad Qc(1-P)=0. \tag{2}
+\]
+The forward implication follows by idempotence. Conversely the two
+vanishings give $cP=QcP=Qc$. The same square commutes for $1-P$ and $1-Q$.
+
+\topic{Proof of (1)}
+Every $c(Pz)=Q(cz)$ belongs to both images. If $v=cz$ belongs to
+$\im Q$, then $v=Qv=c(Pz)$. In particular, an arbitrary representative
+can be replaced by one in $\im P$ without changing its realization.
+\proofend
+
+\topic{Definition}
+For a commuting pair let
+\[
+ \boxed{\displaystyle
+ \Obs(P,Q)=\frac{\im Q\cap E}{c(\im P)\cap E}.} \tag{3}
+\]
+The denominator is a subspace of the numerator by (1). Its intersection
+with $E$ allows the cycle map to be studied before proving that every image
+passes the Hodge test. By (1), this quotient vanishes precisely when
+$\im Q\cap E\subseteq\im c$.
+
+\topic{Theorem 1\quad Complementary projectors}
+If $Q(E)\subseteq E$, then
+\[
+ E\subseteq\im c\quad\Longleftrightarrow\quad
+ \Obs(P,Q)=0\quad\text{and}\quad\Obs(1-P,1-Q)=0. \tag{4}
+\]
+Indeed the forward implication holds separately for each summand. For the
+converse, write $\alpha=Q\alpha+(1-Q)\alpha$. Stability puts both terms in
+$E$. By (3) they lift to $z_+\in\im P$ and $z_-\in\im(1-P)$ respectively.
+Then $c(z_++z_-)=\alpha$.\proofend
+
+\topic{Why both tests matter}
+Take $A=V=\Q$, $c=0$ and $P=Q=1$. The square commutes, yet
+$\mathcal O_{\Q}(P,Q)=\Q$. For the same square and $E=0$ the obstruction
+vanishes. These two cases are checked in \texttt{Verify.lean}.
+
+\topic{Example\quad The two rulings}
+On $\mathbf P^1\times\mathbf P^1$, factor exchange $\tau$ splits the ruling
+plane into the sum line and the difference line. The projector
+$(1-\tau)/2$ selects $\delta=b-a$. Its witness is $[Z_b]-[Z_a]$, where the
+rulings have classes $a,b$. This calculation exhibits the extra input
+in (1). The
+\href{https://github.com/what-social-construct/HodgeConjecture/blob/cd3501fdf1a100e59eb57b2bb77d32f954801288/HodgeConjecture/Realization/Betti/QuadricResidualTransport.lean#L36-L107}{separate quadric formalization}
+also compares this line with the kernel of a contraction via the ruling
+identification with homology. The present argument uses restriction instead.
+
+\chapterline{3}{One square for each support}
+
+Fix $1\le q\le d$. Suppose local data as in Section 5 give a map
+$c=\cl:A\to V$. For an integral support of codimension $q$ $W$ let $w=[W]\in A$,
+and use $W$ also for its complex points. The relative cohomology sequence gives
+\[
+ H^{2q-1}(X\setminus W,\Q)\xrightarrow{\partial}
+ H^{2q}_{W}(X,\Q)\xrightarrow{\mathrm{forg}}
+ V\xrightarrow{\rho_W} H^{2q}(X\setminus W,\Q).
+\]
+A trace identifies the supported group with $\Q$. Let $u$ be the absolute
+image of its unit. By the normalization of the constructed map, $c(w)=u$.
+Exactness now gives the independent geometric lift
+\[
+ \ker\rho_W=\Q u=c(\Q w). \tag{5}
+\]
+The boundary term allows distinct supported representatives to have the
+same absolute image.
+
+\topic{Theorem 2\quad The support square}
+For each such $W$ there exist compatible linear projectors $P_W,Q_W$ on
+$A,V$ respectively, with $\im P_W\subseteq\Q w$, such that
+\[
+ \boxed{\ker\rho_W=\im Q_W=c(\im P_W).} \tag{6}
+\]
+The restriction of $c$ to $\im P_W$ is injective. Consequently
+$\Obs(P_W,Q_W)=0$ for any target $E$. No period test enters (6).
+
+\topic{Proof}
+When $u\ne0$, choose a rational functional $\lambda$ with $\lambda(u)=1$
+and put $T(v)=v-2\lambda(v)u$. If $u=0$, use $T=1$. In both cases
+$T^2=1$, $T(u)=-u$ and $\rho_W T=\rho_W$. The signed difference takes
+the second map minus the first, giving
+\[
+ \av(1,T)=T-1,\qquad Q_W=-\tfrac12\av(1,T)=(1-T)/2.
+\]
+Thus $Q_W$ is idempotent with image $\ker\rho_W$. By (5), choose a
+linear section $s:c(\Q w)\to\Q w$ of $c$ on that image. With inclusions
+understood, set
+\[
+ P_W=s\,Q_W c .
+\]
+Then $cP_W=Q_W c$ and $P_W^2=P_W$. If $c(P_Wz)=0$, then
+$P_Wz=s(c(P_Wz))=0$. Equation (1) and the lift (5) prove (6).
+When $u=0$ both projectors vanish, even if $w$ survives in Chow.\proofend
+
+\topic{Scope of the construction}
+The Chow operator depends on a section and the Betti reflection is linear.
+This does not construct a cycle on $X\times X$ inducing $P_W$, or a degeneration
+with monodromy $T$. Equation (6) covers a single summand. In the next step
+we use a family of such squares, without assuming their projectors commute
+with one another or sum to the identity.
+
+\chapterline{4}{From a family of squares to a cycle}
+
+\topic{The independent target}
+Let $b:V_{\C}\to H^{2q}_{\mathrm{hol}}$ be the comparison to holomorphic
+de Rham hypercohomology. The image of the complex truncated below degree $q$
+defines $F^q_{\mathrm{hol}}$. Put $F^q=b^{-1}(F^q_{\mathrm{hol}})$.
+The period map is the rational linear map
+\[
+ \Pi:V\longrightarrow V_{\C}/F^q,\qquad v\longmapsto [1\otimes v].
+\]
+Thus $E=\ker\Pi$ is defined independently of the supports. For a supplied
+pure rational Hodge structure $S$ of weight $2q$ on $V$, the equality
+$b(F^q_S)=F^q_{\mathrm{hol}}$ identifies $E$ with its rational $(q,q)$-classes.
+Indeed $b$ is injective, and conjugation fixes rational vectors.
+
+\topic{The period test}
+Suppose $V$ is finite dimensional. Choose integral supports
+$W_1,\ldots,W_r$ with independent absolute classes $u_i$ in $E$, and vectors
+$v_1,\ldots,v_s$ whose images under $\Pi$ are linearly independent over
+$\Q$. Require $\dim_{\Q}V\le r+s$. Rank--nullity yields
+\[
+ r\le\dim_{\Q}E=\dim_{\Q}V-\operatorname{rank}_{\Q}\Pi
+       \le\dim_{\Q}V-s\le r .
+\]
+Hence the $u_i$ span $E$. Proving these hypotheses for a general $X$ is
+the substantive generation problem. A Betti number alone gives no such
+family.
+
+\topic{Theorem 3\quad Assembly}
+Assume the local inputs of Section 5 and the period test in this degree.
+For the projectors constructed in Section 3,
+\[
+ \boxed{\displaystyle E=\sum_i\ker\rho_{W_i}
+          =\sum_i\im Q_{W_i}=\sum_i c(\im P_{W_i}).} \tag{7}
+\]
+The first equality follows from the dimension calculation and (5).
+The other two follow from (6). In particular, solving
+$\alpha=\sum_i a_i u_i$ for $\alpha\in E$ gives the witness
+$z_\alpha=\sum_i a_i[W_i]$ with $c(z_\alpha)=\alpha$.\proofend
+
+\topic{A witnessed difference}
+Let $\ell:V\to\Q$ satisfy $\ell(\alpha)\ne0$ for some $\alpha\in E$.
+By (7) it must detect one summand. By (6) and the formula for $Q_{W_i}$
+there are $i,x$ and $z\in\im P_{W_i}$ with
+\[
+ c(z)=\av(1,T_i)x\in E,\qquad \ell(c(z))\ne0.
+\]
+If $\ell$ kills a known subspace $B$, this witness enlarges $B$. The argument
+uses the period test. It does not construct the required supports in advance.
+
+\topic{Dual detection}
+The proof of the geometric statement uses the squares in the linear
+criterion \texttt{Specialization.descent}. Let $\varphi$ be any rational linear
+functional vanishing on $\im c$. For each $i$, the difference
+$T_i v-v$ lies in $\ker\rho_{W_i}$, which lifts by (6). Thus
+$\varphi T_i=\varphi$. Since $T_i u_i=-u_i$, this forces $\varphi(u_i)=0$.
+The period test gives $\varphi(E)=0$. Dual separation yields
+$E\subseteq\im c$.
+
+The abstract criterion allows a known subspace $B\subseteq\im c$ and
+arbitrary specialization maps. This application takes $B=0$. Its
+restriction kernels and its period test use the same supports.
+
+\chapterline{5}{The conditional statement and its inputs}
+
+\topic{Theorem 4\quad All codimensions}
+Supply the following data for each smooth projective complex variety $X$
+of fixed relative dimension $d$. We allow disconnected varieties.
+For every $1\le q<d$ supply the local data specified below. For every
+$1\le q\le d$ supply the period test of Section 4 for the resulting traces.
+Then the constructed family of rational Chow maps satisfies
+\[
+ \forall X,\ q\ge0,\ \alpha\in E^q(X),\quad
+ \exists z\in\CH_{d-q}(X)_{\Q},\qquad \cl_X^q(z)=\alpha .
+\]
+In Lean this is \texttt{GeometricHodge.statement\_of\_supports}. In the
+positive range the Lean index $p$ corresponds to $q=p+1$.
+
+\topic{Local data and rational equivalence}
+A trace identifies the degree-$2q$ supported group of each integral $W$
+with $\Q$. For a principal relation $\sum n_W[W]$, use the supported
+units to form the weighted class on the union. The component residue
+condition supplies a boundary identity away from the crossings. Vanishing
+of the forget map from cohomology supported on the crossings removes
+the remaining absolute class. Thus $\sum n_W u_W=0$ and the rule
+$[W]\mapsto u_W$ descends to rational Chow.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}lXXX@{}}
+\toprule
+\textbf{Support dimension} & \textbf{Trace} & \textbf{Crossings} & \textbf{Residues}\\
+\midrule
+$0$ & Constructed & Empty & Proved\\
+$1$ & Supplied & Proved & Supplied\\
+$\ge2$ & Supplied & Supplied & Supplied\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\topic{Proof in the outer degrees}
+In codimension zero a component maps to its indicator. Analytic
+connectedness, proved using clopen tests in smooth charts, makes
+evaluation at a point of each component an inverse. At $q=d>0$,
+point traces are independent of the chart. Points on a principal divisor
+lie on one component, so path invariance identifies their absolute
+classes. Projection to the projective line gives degree zero on the
+carrier curve, proving the point residue equation. Apply Section 4 in
+the positive range. For $q>d$ the filtered complex vanishes and the
+zero cycle suffices.\proofend
+
+\topic{What remains}
+The supplied entries of the table, general Betti finiteness and period
+tests remain hypotheses. To recover the classical statement one must
+also identify the supported units with the classical normalization and
+establish the pure filtration comparison of Section 4. The Hodge
+conjecture remains open.
+
+{\small\color{grayink}\textsf{Verification.} The accompanying parity table pairs each step with
+its Lean declaration. The external comparator targets the linear descent
+theorem alone. Independent kernel replay is pending.}
+
+\end{document}
