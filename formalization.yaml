@@ -81,6 +81,27 @@ sources:
       Proposition 1 motivates the conditional exact sequence calculation.
       Theorem 1 concerns the unipotent weight-zero Hodge part. Its
       geometric comparison is not formalized here.
+  - title: "Algebraic cycles and fibrations"
+    authors: ["Charles Vial"]
+    location: "https://arxiv.org/pdf/1203.2650#page=14"
+    relationship: "background"
+    note: >-
+      Theorem 5.3 gives the blowup maps in the written family argument.
+      Proposition 7.4 covers the Hodge conclusion in the quadric example.
+      The two equivariant splittings are inputs to the Lean transfer.
+  - title: "Grothendieck ring of varieties, D- and L-equivalence, and families of quadrics"
+    authors: ["Alexander Kuznetsov", "Evgeny Shinder"]
+    location: "https://arxiv.org/pdf/1612.07193#page=8"
+    relationship: "background"
+    note: >-
+      Section 2 provides context for projection from a regular section.
+  - title: "Ruling exchange on the split quadric"
+    location: "https://github.com/what-social-construct/HodgeConjecture/blob/cd3501fdf1a100e59eb57b2bb77d32f954801288/HodgeConjecture/Realization/QuadricExchangeGraph.lean"
+    relationship: "adapts"
+    note: >-
+      QUADRIC-PROJECTOR.md tests graph separation by crossed projection,
+      the convolution idempotent and both actions in the research
+      environment. The default build has no dependency on that checkout.
   - title: "Local cycle classes, comparison and independent detection"
     location: "https://github.com/what-social-construct/HodgeConjecture/blob/cd3501fdf1a100e59eb57b2bb77d32f954801288/research/working/0100-geometric-criteria.md"
     relationship: "adapts"

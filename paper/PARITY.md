@@ -107,6 +107,36 @@ Supply exactness, $\mathrm{sp}(\beta\vert_Z)=0$ and agreement of vanishing befor
 
 The presentation assumes the proper Chow map and its generator law. It does not derive a pushforward for resolutions from the finite case. Classical normalization, the cup and Gysin identifications, [Lefschetz $(1,1)$](https://www.claymath.org/wp-content/uploads/2022/06/hodge.pdf#page=2) for these maps and construction of detecting divisors remain outside this formalization. No identification with the full divisor-support kernel is used. For the scope of the universal problem see [Thomas, Theorem 1.1](https://arxiv.org/pdf/math/0212216#page=1) and [Brosnan–Fang–Nie–Pearlstein, §6](https://www.math.umd.edu/~pbrosnan/Papers/gg-current.pdf#page=16).
 
+## §8 · Algebraic detection of vanishing homology
+
+Here $e=\varepsilon_r:E\to K^*$ uses the actual singular evaluation, $D=\ker e$ and $C$ is a subspace of $E$. The geometric application uses the preimage of $\operatorname{im}\mathrm{cl}$ under $E\hookrightarrow H^{2q}$.
+
+| Manuscript | Lean declaration | Hypotheses and conclusion |
+|---|---|---|
+| (10) | [`CollapseObstruction.includeKernel` · `evalQuot` · `shortExact`](../HodgeConjecture/LinearAlgebra/CollapseObstruction.lean) | For any rational linear $e$ and $C$, inclusion on $D/(D\cap C)$ is injective, its image is the kernel of evaluation on $E/C$, and the latter surjects onto $e(E)/e(C)$. No dimension bound or splitting. |
+| Independence | [`evalQuot_eq_zero_iff` · `includeKernel_remainder` · `remainder_eq` · `remainder_eq_zero_iff`](../HodgeConjecture/LinearAlgebra/CollapseObstruction.lean) | Given $c\in C$ with $e(c)=e(\alpha)$, the class of $\alpha-c$ is independent of $c$ and vanishes iff $\alpha\in C$. |
+| Collapse | [`Collapse.evaluate` · `ker_evaluate` · `obstruction_sequence` · `GH.at_iff_collapse`](../HodgeConjecture/Realization/CollapseEvaluation.lean) | For a continuous map of the actual point space, $D=E\cap\operatorname{im}r^*$. For any cycle map, `At` iff $D\subseteq C$ and $e(C)=e(E)$ by `CollapseObstruction.coverage_iff`. |
+| (11) | [`PairingCorrection.mulVec_iff` · `exists_mulVec_iff` · `all_ones_counterexample`](../HodgeConjecture/LinearAlgebra/PairingCorrection.lean) | The rows span $K$ and the columns form a finite family. The equations hold iff the explicit remainder is in $D$. Solvability iff the requested evaluation is in the column span. |
+| Recovery | [`GH.Fourfold.transport` · `chosen` · `reconstruct`](../HodgeConjecture/Realization/FourfoldReconstruction.lean) | Under §7 comparisons, `chosen` needs one solution and an adjoint decomposition of its remainder upon descent. `reconstruct` uses column coverage at $\alpha$ and recovery for any descending solution. Both give the sum of correction and pushforward cycles. |
+| Product | [`ProductProjector.projector_idempotent` · `projector_smul` · `projector_neg` · `reflection_sq` · `projector_action`](../HodgeConjecture/LinearAlgebra/ProductProjector.lean) | Given a bilinear product $p$ in a rational algebra satisfying $p(a,b)p(c,d)=\deg(b,c)p(a,d)$ and $\deg(z,z)\ne0$, the normalized self-product is an idempotent invariant under nonzero rescaling. Realization uses the separate contraction law. |
+| Two actions | [`ProductProjector.square` · `complement_descends`](../HodgeConjecture/Realization/CorrespondenceSquare.lean) | Algebra actions compatible on products give both projectors of one square. If the product realizes evaluation on the generator of a cyclic kernel with matching degree, subtracting its action gives a topological pullback. |
+
+## §9 · A motive from the ruling exchange
+
+The [family proof](QUADRIC-FAMILY.md) uses a smooth projective surface, a smooth nonempty branch divisor, a section and a global exchange. It is a classical specialization. The entries below specify the verified parts.
+
+| Manuscript | Lean declaration | Hypotheses and conclusion |
+|---|---|---|
+| Fiber graph | [`QuadricProjector.graph_cycle` · `graph_projector` · `crossed_descends` · `separated` · `nonzero`](QUADRIC-PROJECTOR.md) | On the smooth split surface, the crossed projection distinguishes the two graph classes modulo rational equivalence. Their half-difference is a nonzero convolution idempotent in the graph algebra. |
+| Fiber action | [`graphActions` · `loop_action` · `normalized_tensor` · `projector_square` · `reconstruction`](QUADRIC-PROJECTOR.md) | The action on the graph span is multiplicative and compatible with divisor Chow, Betti and loop exchange. The tensor contraction agrees on Betti. The separate check at `cd3501fdf1a100e59eb57b2bb77d32f954801288` does not identify an exterior product in Chow. |
+| Coordinate contraction | [`QuadricContraction.q_path` · `path_one` · `path_fixed` · `path_smul`](../HodgeConjecture/Realization/QuadricContraction.lean) · [`norm_path_le` · `continuous_path`](../HodgeConjecture/Realization/QuadricContinuity.lean) | The path on complex triples is homogeneous and jointly continuous, scales the quadratic equation by $t\in[0,1]$ and fixes its zero locus. |
+| Kernel | [`Collapse.fixed_iff_anti`](../HodgeConjecture/Realization/CollapseInvolution.lean) | For an involution and a continuous collapse, the pullback image is the fixed space iff the homology kernel is the negative space. |
+| Transfer | [`BlowupTransfer.Splitting` · `transfer_sign` · `transfer_inverse` · `minusEquiv`](../HodgeConjecture/LinearAlgebra/BlowupTransfer.lean) | Equivariant retractions from a common space with fixed complements identify the negative eigenspaces. |
+| (12) | [`BlowupTransfer.reconstruct`](../HodgeConjecture/LinearAlgebra/TransferReconstruction.lean) | Given those splittings, the trace identity and two compatible cycle actions, witnesses for the two source classes give the displayed sum and the sign correction. |
+| Other extensions | [`BoundaryProjector.lift_of_nilpotent_defect` · `lift_of_nilpotent_ker`](../HodgeConjecture/LinearAlgebra/BoundaryProjector.lean) | For a ring map, a proposed lift with nilpotent defect can be corrected. A nilpotent restriction kernel suffices if a lift exists. The graph construction in §9 avoids both assumptions. |
+
+The formalization still needs the projective family, its graph and blowup correspondences, the projective contraction and homotopy, cycle comparisons and the two geometric source lifts. The exact sequence and transfer identities do not produce such a family for arbitrary varieties.
+
 ## Verification and limits
 
 [Challenge](../Challenge.lean) states the five [configured targets](../comparator.json) using Mathlib alone. [Solution](../Solution.lean) exports the proofs. The image and coverage statements unpack the square into two idempotents and their commuting equation.

@@ -1,5 +1,11 @@
 module
 
+public import HodgeConjecture.LinearAlgebra.BoundaryProjector
+public import HodgeConjecture.LinearAlgebra.TransferReconstruction
+public import HodgeConjecture.Realization.CollapseInvolution
+public import HodgeConjecture.Realization.CorrespondenceSquare
+public import HodgeConjecture.Realization.FourfoldReconstruction
+public import HodgeConjecture.Realization.QuadricContinuity
 public import HodgeConjecture.LinearAlgebra.RelationSequence
 public import HodgeConjecture.Realization.FourfoldSupport
 public import HodgeConjecture.Realization.GeometricAboveDimension

@@ -67,6 +67,18 @@ import all HodgeConjecture.LinearAlgebra.RelationSequence
 import all HodgeConjecture.LinearAlgebra.SeparatorReflection
 import all HodgeConjecture.Realization.FourfoldDetection
 import all HodgeConjecture.Realization.FourfoldSupport
+import all HodgeConjecture.LinearAlgebra.CollapseObstruction
+import all HodgeConjecture.LinearAlgebra.PairingCorrection
+import all HodgeConjecture.LinearAlgebra.ProductProjector
+import all HodgeConjecture.LinearAlgebra.BoundaryProjector
+import all HodgeConjecture.LinearAlgebra.BlowupTransfer
+import all HodgeConjecture.LinearAlgebra.TransferReconstruction
+import all HodgeConjecture.Realization.CollapseEvaluation
+import all HodgeConjecture.Realization.CollapseInvolution
+import all HodgeConjecture.Realization.CorrespondenceSquare
+import all HodgeConjecture.Realization.FourfoldReconstruction
+import all HodgeConjecture.Realization.QuadricContraction
+import all HodgeConjecture.Realization.QuadricContinuity
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 
@@ -75,6 +87,8 @@ geometric specialization in the proof environment. -/
 
 open Lean Elab Command
 
+-- The dependency audit now visits over 300 names in one command.
+set_option maxRecDepth 4096 in
 run_cmd do
   let challenge ← liftIO <| importModules #[{ module := `Challenge }] {}
   let solution ← getEnv
@@ -325,6 +339,63 @@ run_cmd do
   let fourAmbientGenerator := `HodgeConjecture.GeometricHodge.Fourfold.Ambient.generator
   let fourSectionAllows := `HodgeConjecture.GeometricHodge.Fourfold.Section.allows
   let fourWitnessedDifference := `HodgeConjecture.GeometricHodge.Fourfold.witnessed_difference
+  let gtIncludeKernel := `HodgeConjecture.CollapseObstruction.includeKernel
+  let gtEvalQuot := `HodgeConjecture.CollapseObstruction.evalQuot
+  let gtIncludeKernelInjective := `HodgeConjecture.CollapseObstruction.includeKernel_injective
+  let gtRangeIncludeKernel := `HodgeConjecture.CollapseObstruction.range_includeKernel
+  let gtEvalQuotSurjective := `HodgeConjecture.CollapseObstruction.evalQuot_surjective
+  let gtShortExact := `HodgeConjecture.CollapseObstruction.shortExact
+  let gtEvalQuotEqZeroIff := `HodgeConjecture.CollapseObstruction.evalQuot_eq_zero_iff
+  let gtRemainder := `HodgeConjecture.CollapseObstruction.remainder
+  let gtIncludeKernelRemainder := `HodgeConjecture.CollapseObstruction.includeKernel_remainder
+  let gtRemainderEq := `HodgeConjecture.CollapseObstruction.remainder_eq
+  let gtRemainderEqZeroIff := `HodgeConjecture.CollapseObstruction.remainder_eq_zero_iff
+  let gtCoverageIff := `HodgeConjecture.CollapseObstruction.coverage_iff
+  let gtMulVecIff := `HodgeConjecture.PairingCorrection.mulVec_iff
+  let gtExistsMulVecIff := `HodgeConjecture.PairingCorrection.exists_mulVec_iff
+  let gtAllOnesCounterexample := `HodgeConjecture.PairingCorrection.all_ones_counterexample
+  let gtEvaluate := `HodgeConjecture.Collapse.evaluate
+  let gtKerEvaluate := `HodgeConjecture.Collapse.ker_evaluate
+  let gtObstructionSequence := `HodgeConjecture.Collapse.obstruction_sequence
+  let gtFixedIffAnti := `HodgeConjecture.Collapse.fixed_iff_anti
+  let gtAtIffCollapse := `HodgeConjecture.GeometricHodge.at_iff_collapse
+  let gtTransport := `HodgeConjecture.GeometricHodge.Fourfold.transport
+  let gtChosen := `HodgeConjecture.GeometricHodge.Fourfold.chosen
+  let gtReconstruct := `HodgeConjecture.GeometricHodge.Fourfold.reconstruct
+  let gtProjector := `HodgeConjecture.ProductProjector.projector
+  let gtProjectorSmul := `HodgeConjecture.ProductProjector.projector_smul
+  let gtProjectorNeg := `HodgeConjecture.ProductProjector.projector_neg
+  let gtProjectorIdempotent := `HodgeConjecture.ProductProjector.projector_idempotent
+  let gtReflectionSq := `HodgeConjecture.ProductProjector.reflection_sq
+  let gtProjectorAction := `HodgeConjecture.ProductProjector.projector_action
+  let gtSquare := `HodgeConjecture.ProductProjector.square
+  let gtComplementDescends := `HodgeConjecture.ProductProjector.complement_descends
+  let gtLiftOfNilpotentDefect := `HodgeConjecture.BoundaryProjector.lift_of_nilpotent_defect
+  let gtLiftOfNilpotentKer := `HodgeConjecture.BoundaryProjector.lift_of_nilpotent_ker
+  let gtSplitting := `HodgeConjecture.BlowupTransfer.Splitting
+  let gtInclSignProj := `HodgeConjecture.BlowupTransfer.incl_sign_proj
+  let gtTransferSign := `HodgeConjecture.BlowupTransfer.transfer_sign
+  let gtTransferNeg := `HodgeConjecture.BlowupTransfer.transfer_neg
+  let gtTransferInverse := `HodgeConjecture.BlowupTransfer.transfer_inverse
+  let gtNegOfMem := `HodgeConjecture.BlowupTransfer.neg_of_mem
+  let gtMinusEquiv := `HodgeConjecture.BlowupTransfer.minusEquiv
+  let gtMinusEquivApply := `HodgeConjecture.BlowupTransfer.minusEquiv_apply
+  let gtMinusEquivSymmApply := `HodgeConjecture.BlowupTransfer.minusEquiv_symm_apply
+  let gtTransferReconstruct := `HodgeConjecture.BlowupTransfer.reconstruct
+  let gtQ := `HodgeConjecture.QuadricContraction.q
+  let gtA := `HodgeConjecture.QuadricContraction.A
+  let gtC := `HodgeConjecture.QuadricContraction.c
+  let gtPath := `HodgeConjecture.QuadricContraction.path
+  let gtPathOne := `HodgeConjecture.QuadricContraction.path_one
+  let gtPathFixed := `HodgeConjecture.QuadricContraction.path_fixed
+  let gtNormQLe := `HodgeConjecture.QuadricContraction.norm_q_le
+  let gtScalarIdentity := `HodgeConjecture.QuadricContraction.scalar_identity
+  let gtQPath := `HodgeConjecture.QuadricContraction.q_path
+  let gtQSmul := `HodgeConjecture.QuadricContraction.q_smul
+  let gtASmul := `HodgeConjecture.QuadricContraction.A_smul
+  let gtPathSmul := `HodgeConjecture.QuadricContraction.path_smul
+  let gtNormPathLe := `HodgeConjecture.QuadricContraction.norm_path_le
+  let gtContinuousPath := `HodgeConjecture.QuadricContraction.continuous_path
   let imageStatement := `HodgeConjecture.RealizationSquare.map_range_of_commutes
   let coverageStatement := `HodgeConjecture.RealizationSquare.coverage_iff_of_commutes
   let targets := [offDiagonal, imageStatement, coverageStatement, projectorLift, criterion]
@@ -451,6 +522,28 @@ run_cmd do
   checkUses fourAmbientGenerator [kernelMap, squareKernel]
   checkUses fourWitnessedDifference [fourComparisonExtract, fourAmbientGenerator,
     fourExistsSeparatorReflection]
+  checkUses gtShortExact [gtIncludeKernelInjective, gtRangeIncludeKernel, gtEvalQuotSurjective]
+  checkUses gtRemainderEq [gtIncludeKernelInjective, gtIncludeKernelRemainder]
+  checkUses gtRemainderEqZeroIff [gtIncludeKernelInjective, gtIncludeKernelRemainder]
+  checkUses gtKerEvaluate [collapseDescent]
+  checkUses gtObstructionSequence [gtShortExact]
+  checkUses gtAtIffCollapse [gtCoverageIff, gtKerEvaluate]
+  checkUses gtFixedIffAnti [collapseDescent]
+  checkUses gtExistsMulVecIff [gtMulVecIff]
+  checkUses gtTransport [fourComparisonSquare,
+    `HodgeConjecture.GeometricHodge.Fourfold.Comparison.lefschetz]
+  checkUses gtChosen [gtMulVecIff, gtKerEvaluate, gtTransport]
+  checkUses gtReconstruct [gtExistsMulVecIff, gtChosen]
+  checkUses gtReflectionSq [gtProjectorIdempotent]
+  checkUses gtSquare [gtProjectorIdempotent]
+  checkUses gtComplementDescends [gtProjectorAction, correction]
+  checkUses gtLiftOfNilpotentKer [gtLiftOfNilpotentDefect]
+  checkUses gtTransferSign [gtInclSignProj]
+  checkUses gtTransferInverse [gtTransferSign, gtTransferNeg]
+  checkUses gtMinusEquiv [gtTransferInverse]
+  checkUses gtTransferReconstruct [gtTransferSign]
+  checkUses gtQPath [gtScalarIdentity]
+  checkUses gtContinuousPath [gtNormPathLe]
   checkUses assemble [chosenSquare, squareKernel, periods]
   checkUses geometric [assemble, positive, connected]
   checkUses geometricPiece [geometric, transfer]
@@ -569,6 +662,25 @@ run_cmd do
       fourComparisonSquare, fourComparisonAnnihilator, fourComparisonExtract,
       fourLiftModIff, fourLift, fourAmbientSquare,
       fourAmbientGenerator, fourSectionAllows, fourWitnessedDifference,
+      gtIncludeKernel, gtEvalQuot, gtIncludeKernelInjective,
+      gtRangeIncludeKernel, gtEvalQuotSurjective, gtShortExact,
+      gtEvalQuotEqZeroIff, gtRemainder, gtIncludeKernelRemainder,
+      gtRemainderEq, gtRemainderEqZeroIff, gtCoverageIff,
+      gtMulVecIff, gtExistsMulVecIff, gtAllOnesCounterexample,
+      gtEvaluate, gtKerEvaluate, gtObstructionSequence,
+      gtFixedIffAnti, gtAtIffCollapse, gtTransport,
+      gtChosen, gtReconstruct, gtProjector,
+      gtProjectorSmul, gtProjectorNeg, gtProjectorIdempotent,
+      gtReflectionSq, gtProjectorAction, gtSquare,
+      gtComplementDescends, gtLiftOfNilpotentDefect, gtLiftOfNilpotentKer,
+      gtSplitting, gtInclSignProj, gtTransferSign,
+      gtTransferNeg, gtTransferInverse, gtNegOfMem,
+      gtMinusEquiv, gtMinusEquivApply, gtMinusEquivSymmApply,
+      gtTransferReconstruct, gtQ, gtA,
+      gtC, gtPath, gtPathOne,
+      gtPathFixed, gtNormQLe, gtScalarIdentity,
+      gtQPath, gtQSmul, gtASmul,
+      gtPathSmul, gtNormPathLe, gtContinuousPath,
       residualDetect, residualGrow, residualLift, selectedLift, correctLift,
       otherSquare, projectedImage, fullImage, part, obstruction, obsLift, obs,
       splitCoverage, signedProjector, signIdem, signRange, testSplit,

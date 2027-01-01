@@ -480,6 +480,31 @@ the relation space and the existence of detecting sections remain
 geometric inputs. The [two rulings](paper/RULINGS.md) show on a surface
 why taking the total degree can lose the information on each component.
 
+## Algebraic detection of vanishing homology
+
+For a collapse $r$, put $K=\ker r_*$, $C=E\cap\operatorname{im}\mathrm{cl}$
+and $\varepsilon:E\to K^*$ for evaluation. Its kernel $D$ consists of the
+classes descending topologically. The [exact sequence](HodgeConjecture/LinearAlgebra/CollapseObstruction.lean)
+
+$$
+0\to D/(D\cap C)\to E/C\to\varepsilon(E)/\varepsilon(C)\to0
+$$
+
+separates matching the evaluations from recovering the remainder. After a
+successful correction the remaining obstruction is independent of the
+choice of correction. [Simultaneous correction](HodgeConjecture/LinearAlgebra/PairingCorrection.lean)
+and [fourfold reconstruction](HodgeConjecture/Realization/FourfoldReconstruction.lean)
+give a Chow formula when the corrected class comes from the threefolds
+of §7.
+
+The [smooth quadric check](paper/QUADRIC-PROJECTOR.md) constructs a
+nonzero projector in the convolution algebra of Chow graph classes. The
+[quadric bundle argument](paper/QUADRIC-FAMILY.md) starts from a global
+graph and gives the two source cycles in a family with ruling exchange.
+It is a written geometric argument with [specific steps checked in Lean](paper/PARITY.md#9--a-motive-from-the-ruling-exchange).
+The global graph, blowup formulas and construction of the family are
+still outside the Lean proof.
+
 ## What remains open
 
 - Compare the intrinsic point normalization with the classical

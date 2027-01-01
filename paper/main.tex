@@ -456,4 +456,138 @@ reading for this $\beta$. Nearby monodromy acts on $H^3$, whereas $T$ acts on
 $H^4(X)$. See the \href{https://github.com/what-social-construct/HodgeConjecture-Formalization/blob/main/paper/RULINGS.md}{two rulings}
 for cancellation between components.
 
+\chapterline{8}{Algebraic detection of vanishing homology}
+For the collapse of Section 6, set $C=E\cap\im\cl$ and $K=\ker r_*$ in
+degree $2q$. Restrict singular evaluation to obtain
+\[
+ \varepsilon:E\longrightarrow K^\vee,\qquad
+ \varepsilon(\alpha)(\gamma)=\langle\alpha,\gamma\rangle,\qquad
+ D=\ker\varepsilon=E\cap\im r^* .
+\]
+We can replace $C$ throughout the sequence by any witnessed $B\subseteq C$.
+
+\topic{Two obstructions}
+Inclusion and evaluation induce a short exact sequence
+\[
+ \boxed{\quad 0\longrightarrow D/(D\cap C)\longrightarrow E/C
+ \xrightarrow{\ \bar\varepsilon\ }
+ \varepsilon(E)/\varepsilon(C)\longrightarrow 0 .\quad} \tag{10}
+\]
+Indeed, $\bar\varepsilon[\alpha]=0$ exactly when some $c\in C$ has the same
+evaluations as $\alpha$. Then $\alpha-c\in D$, and changing the correction
+changes this difference by an element of $D\cap C$. The remaining class
+$[\alpha-c]$ is canonical and vanishes exactly when $\alpha\in C$.
+Surjectivity on the right follows from the definition of the target.
+Thus coverage is equivalent to
+$\varepsilon(C)=\varepsilon(E)$ and $D\subseteq C$.
+Even with $K\ne0$ it can happen that $\varepsilon(E)=0$.
+
+\topic{Simultaneous correction}
+Let $\gamma_i$ span $K$ and choose finitely many Chow classes $Z_j$
+with $\delta_j=\cl(Z_j)\in E$. Then
+\[
+ M_{ij}=\langle\delta_j,\gamma_i\rangle,\qquad
+ b_i=\langle\alpha,\gamma_i\rangle,\qquad
+ Mc=b\ \Longleftrightarrow\
+ \beta=\alpha-\cl\Big(\sum_j c_j Z_j\Big)\in D . \tag{11}
+\]
+The columns need only span the requested vector. Nonzero diagonal entries
+do not suffice. The two-by-two matrix of ones misses $(1,0)$.
+
+\topic{A cycle for the chosen class}
+On a fourfold in codimension two, suppose one solution of (11) admits
+$\beta=\sum_\ell (g_\ell^*)^\dagger\eta_\ell$ for the threefolds of
+Section 7. Take divisors $w_\ell$ realizing the $\eta_\ell$. The commuting
+squares give the explicit representative
+\[
+ z_\alpha=\sum_j c_j Z_j+\sum_\ell g_{\ell *}w_\ell,\qquad
+ \cl_X(z_\alpha)=\alpha .
+\]
+The decomposition of $\beta$ is an additional geometric input. A preimage
+under $r^*$ alone gives no algebraic transport from the central fiber.
+
+\topic{From a cycle to a correspondence}
+In middle degree, suppose $Z$ has nonzero self-intersection $s$. Write
+$P=Z\times Z$. The product rule $P\circ P=sP$ makes $e=P/s$ idempotent.
+It is unchanged by rescaling $Z$. Under the product realization formula,
+\[
+ e_* x=\frac{\int_X x\smile \cl(Z)}{s}\,\cl(Z),\qquad (1-2e)^2=1.
+\]
+When $\cl(Z)$ is dual to a generator of $K$, this is the correction in (8).
+The correspondence supplies both actions in the realization square.
+
+\topic{Three geometric challenges}
+First construct a degeneration for the chosen class and compute the global
+kernel. Then match its evaluations by compatible algebraic cycles. Finally
+recover this corrected class from witnessed sources. A dimension induction
+must decrease the dimension at this last step. Section 9 gives a family in
+which the two sources can be specified before choosing $\alpha$.
+
+\chapterline{9}{A motive from the ruling exchange}
+Here is a classical test of both steps in (10). The
+\href{https://github.com/what-social-construct/HodgeConjecture-Formalization/blob/main/paper/QUADRIC-FAMILY.md}{family proof}
+gives the maps and separates the geometric arguments from the Lean checks.
+
+\topic{A cycle before realization}
+Let $S$ be a smooth connected projective complex surface, $L$ a line bundle
+and $f\in H^0(S,L^2)$ cut out a nonempty smooth divisor. Inside the bundle
+of lines in $\mathcal O^3\oplus L^{-1}$ consider
+\[
+ X_\lambda:\quad x_2^2-x_0x_1=\lambda f x_3^2,\qquad X=X_1,\quad Y=X_0.
+\]
+The fourfold $X$ is smooth. On $X\to S$ the lines $x_0=0,\ x_2=\pm\sqrt f\,x_3$
+exchange around the discriminant. The involution $\sigma:x_2\mapsto-x_2$
+extends across the cone fibers. Since its graph squares to the diagonal,
+\[
+ e_\pm=\tfrac12(\Delta_X\pm\Gamma_\sigma)\in\CH^4(X\times X)_\Q
+\]
+are complementary projectors defining \href{https://stacks.math.columbia.edu/tag/0FG9}{Chow motives}.
+On a smooth quadric surface the sign projector is $-(a-b)\times(a-b)/2$.
+The separate \href{https://github.com/what-social-construct/HodgeConjecture-Formalization/blob/main/paper/QUADRIC-PROJECTOR.md}{Lean calculation}
+distinguishes the two graph classes in Chow by a crossed projection.
+
+\topic{Two sources}
+Forgetting $x_2$ gives a double cover $\pi:X\to P$ of a plane bundle.
+Thus $\pi^*\pi_*=2e_+$. Projection from $[0:1:0:0]$ gives a second diagram
+with $T=\{v^2=f\}\subset L$ and another plane bundle $P'$.
+\[
+\begin{tikzcd}[column sep=2.4em,row sep=1.1em]
+ T & J \arrow[l,"p"']\arrow[r,hook,"j"] &
+ W=\mathrm{Bl}_S X=\mathrm{Bl}_T P' \arrow[dl,"b"']\arrow[dr] &\\
+ & X && P'
+\end{tikzcd}
+\qquad
+\begin{aligned}
+ F&=b_* j_* p^*,\\
+ G&=-p_* j^* b^* .
+\end{aligned}
+\]
+Here $J$ is exceptional over $T$. In the two
+\href{https://arxiv.org/pdf/1203.2650\#page=14}{blowup splittings}
+the section and $P'$ contribute only fixed classes. Therefore
+$F e_T^- G=e_-$ for the sign projector of the deck involution of $T$.
+In particular $h(X)\simeq h(P)\oplus h(T)^-\otimes\mathbb L$.
+
+\topic{Collapse and reconstruction}
+Write $w=(x_2,(x_0-x_1)/2,\mathrm i(x_0+x_1)/2)$,
+$Q=\sum w_k^2$ and $A=\sum |w_k|^2$. Keep $x_3$ fixed and set
+\[
+ w_t=w-\frac{(1-t)Q}{A+\sqrt{A^2-(1-t)|Q|^2}}\,\overline w
+ \quad(w\ne0),\qquad 0_t=0,\qquad 0\le t\le1 .
+\]
+Lean verifies continuity, homogeneity and $\sum (w_t)_k^2=tQ$.
+On the projective family this contracts to $Y$ as $t$ decreases to zero.
+The endpoint $r$ commutes with $\sigma$, which is homotopic to the identity
+on $Y$. Projection to $P$ along the path gives $r^*\pi_0^*=\pi^*$, hence
+$\im r^*=H^4(X)^+$ and $K=H_4(X)^-$.
+For $\alpha\in\mathrm{Hdg}^2(X)$ take a divisor $A_T$ representing
+$e_T^-G\alpha$ by Lefschetz $(1,1)$. Represent $\pi_*\alpha$ by $A_P$
+using the projective bundle formula over $S$. Then
+\[
+ \boxed{\quad\cl_X\big(F A_T+\tfrac12\pi^* A_P\big)
+     =e_-\alpha+e_+\alpha=\alpha.\quad} \tag{12}
+\]
+The first term matches evaluation on $K$. The second lifts the remainder.
+The construction uses the section and involution of this particular family.
+
 \end{document}
