@@ -246,28 +246,33 @@ The other two follow from (6). In particular, solving
 $\alpha=\sum_i a_i u_i$ for $\alpha\in E$ gives the witness
 $z_\alpha=\sum_i a_i[W_i]$ with $c(z_\alpha)=\alpha$.\proofend
 
-\topic{A witnessed difference}
-Let $\ell:V\to\Q$ satisfy $\ell(\alpha)\ne0$ for some $\alpha\in E$.
-By (7) it must detect one summand. By (6) and the formula for $Q_{W_i}$
-there are $i,x$ and $z\in\im P_{W_i}$ with
+\topic{Recovering a chosen class}
+Fix $\alpha\in E$, a known subspace $B\subseteq E\cap\im c$, and any family
+of support squares from Section 3. Put
+$D_i=E\cap\im(T_i-1)$ and $L_i=\im P_i\cap c^{-1}(E)$.
+By (6), $c(L_i)=D_i$. Without assuming the period test, we have
 \[
- c(z)=\av(1,T_i)x\in E,\qquad \ell(c(z))\ne0.
+\begin{aligned}
+ &\exists z\in\textstyle\sum_i L_i,\quad c(z)-\alpha\in B\\
+ &\quad\Longleftrightarrow\quad
+ \forall\ell\in V^\vee,\quad \ell(B)=0,\ \ell(\alpha)\ne0
+ \ \Longrightarrow\ \exists i,\ \ell(D_i)\ne0 .
+\end{aligned}
 \]
-If $\ell$ kills a known subspace $B$, this witness enlarges $B$. The argument
-uses the period test. It does not construct the required supports in advance.
+Indeed, either condition says $\alpha\in M=B+\sum_i D_i$. If $\alpha$
+lies outside $M$, a functional separating it from $M$ defeats detection.
+Equivalently, whenever $B\subseteq C\subseteq M$ still misses $\alpha$,
+some $D_i$ supplies a vector outside $C$. The converse takes $C=M$.
+A lift of $c(z)-\alpha$ corrects $z$ to an exact witness.
 
 \topic{Dual detection}
-The proof of the geometric statement uses the squares in the linear
-criterion \texttt{Specialization.descent}. Let $\varphi$ be any rational linear
-functional vanishing on $\im c$. For each $i$, the difference
-$T_i v-v$ lies in $\ker\rho_{W_i}$, which lifts by (6). Thus
-$\varphi T_i=\varphi$. Since $T_i u_i=-u_i$, this forces $\varphi(u_i)=0$.
-The period test gives $\varphi(E)=0$. Dual separation yields
-$E\subseteq\im c$.
-
-The abstract criterion allows a known subspace $B\subseteq\im c$ and
-arbitrary specialization maps. This application takes $B=0$. Its
-restriction kernels and its period test use the same supports.
+Under (7) every such $\ell$ detects some $c(z_i)=\av(1,T_i)x\in E$.
+The support can depend on $\ell$. A single test can see both $(1,1)$
+and $(1,0)$ while the first axis still misses $(1,1)$.
+In \texttt{Specialization.descent} we take $B=0$. A functional killing
+$\im c$ kills every difference by (6), hence all of $E$ by (7).
+The equivalence isolates the detection required of a proposed family.
+It does not construct a degeneration.
 
 \chapterline{5}{The conditional statement and its inputs}
 

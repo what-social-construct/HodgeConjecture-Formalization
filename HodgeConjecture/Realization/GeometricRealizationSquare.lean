@@ -1,6 +1,7 @@
 module
 
 public import HodgeConjecture.LinearAlgebra.RealizationSquare
+public import HodgeConjecture.LinearAlgebra.ResidualDetection
 public import HodgeConjecture.LinearAlgebra.ProjectedLift
 public import HodgeConjecture.LinearAlgebra.ReflectionProjector
 public import HodgeConjecture.Realization.GeometricCycleFamily
@@ -104,7 +105,7 @@ theorem hodgeClasses_eq_iSup_projected [SmoothOfRelativeDimension d f]
 
 /-- A functional detecting a tested class detects a witnessed signed difference
 on one selected support. If the functional kills a known subspace, the
-resulting class lies outside it. The period test is essential here. -/
+resulting class lies outside it. Here the period test supplies detection. -/
 theorem exists_witnessed_difference [SmoothOfRelativeDimension d f]
     (t : PeriodTest f d p a.traces) (φ : Module.Dual ℚ (Betti f (p + 1)))
     (α : Betti f (p + 1)) (hα : α ∈ hodgeClasses f d (p + 1)) (hne : φ α ≠ 0) :
@@ -136,4 +137,55 @@ theorem exists_witnessed_difference [SmoothOfRelativeDimension d f]
   exact mem_ker.mp (hle hα)
 
 end LocalData
+
+namespace LocalData
+
+variable (a : LocalData f d p) (hp : p < d) {ι : Type*}
+  (W : ι → IntegralClosedSubscheme X)
+  (hw : ∀ i, supportDegree (grading f) (W i) = (d : ℤ) - (p + 1 : ℕ))
+
+/-- Fix the supports before testing a chosen class. Recovering its coset
+by projected Chow lifts of Hodge type is equivalent to detecting every
+separator by a signed difference of Hodge type on one of these supports.
+The support can depend on the separator. No period test is assumed. -/
+theorem lift_mod_iff_detected [SmoothOfRelativeDimension d f]
+    (B : Submodule ℚ (Betti f (p + 1))) (α : Betti f (p + 1)) :
+    let E := hodgeClasses f d (p + 1)
+    let s := fun i ↦ a.supportSquare hp (W i) (hw i)
+    (∃ z ∈ ⨆ i, range (s i).diagram.alg ⊓ E.comap (a.cycleMap hp),
+      a.cycleMap hp z - α ∈ B) ↔
+      ∀ φ : Module.Dual ℚ (Betti f (p + 1)), (∀ b ∈ B, φ b = 0) → φ α ≠ 0 →
+        ∃ i x, aVanishingCycle LinearMap.id (s i).T x ∈ E ∧
+          φ (aVanishingCycle LinearMap.id (s i).T x) ≠ 0 := by
+  intro E s
+  let D := fun i ↦ range (aVanishingCycle LinearMap.id (s i).T) ⊓ E
+  have compat (i) :
+      (range (s i).diagram.alg ⊓ E.comap (a.cycleMap hp)).map (a.cycleMap hp) = D i := by
+    rw [← Submodule.map_inf_eq_map_inf_comap, ← (s i).coverage, (s i).sign, range_signProjector]
+  rw [← Residual.mem_iff_lift_mod B D α (a.cycleMap hp) _ compat,
+    Residual.mem_iff_detected]
+  constructor
+  · intro detect φ hB hα
+    obtain ⟨i, _, ⟨⟨x, rfl⟩, hx⟩, hne⟩ := detect φ hB hα
+    exact ⟨i, x, hx, hne⟩
+  · intro detect φ hB hα
+    obtain ⟨i, x, hx, hne⟩ := detect φ hB hα
+    exact ⟨i, _, ⟨⟨x, rfl⟩, hx⟩, hne⟩
+
+/-- A known representative of the error term corrects the projected
+sum to an exact representative of the chosen class. -/
+theorem lift_of_detection [SmoothOfRelativeDimension d f]
+    (B : Submodule ℚ (Betti f (p + 1))) (known : B ≤ range (a.cycleMap hp))
+    (α : Betti f (p + 1))
+    (detect : ∀ φ : Module.Dual ℚ (Betti f (p + 1)), (∀ b ∈ B, φ b = 0) → φ α ≠ 0 →
+      ∃ i x, let s := a.supportSquare hp (W i) (hw i)
+        aVanishingCycle LinearMap.id s.T x ∈ hodgeClasses f d (p + 1) ∧
+          φ (aVanishingCycle LinearMap.id s.T x) ≠ 0) :
+    ∃ z, a.cycleMap hp z = α := by
+  obtain ⟨z, _, hz⟩ := (a.lift_mod_iff_detected hp W hw B α).mpr detect
+  obtain ⟨b, hb⟩ := known hz
+  exact ⟨z - b, by rw [map_sub, hb, sub_sub_cancel]⟩
+
+end LocalData
+
 end HodgeConjecture.GeometricHodge

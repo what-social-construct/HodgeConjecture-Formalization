@@ -54,6 +54,7 @@ import all HodgeConjecture.Geometry.Connected.Factors
 import all HodgeConjecture.Geometry.Connected.PolynomialGrowth
 import all HodgeConjecture.Realization.GeometricConnected
 import all HodgeConjecture.LinearAlgebra.RealizationSquare
+import all HodgeConjecture.LinearAlgebra.ResidualDetection
 import all HodgeConjecture.LinearAlgebra.ProjectedLift
 import all HodgeConjecture.LinearAlgebra.ReflectionProjector
 import all HodgeConjecture.Realization.GeometricRealizationSquare
@@ -262,6 +263,11 @@ run_cmd do
   let squareZero := `HodgeConjecture.GeometricHodge.LocalData.SupportSquare.obstruction_vanishes
   let squareSpan := `HodgeConjecture.GeometricHodge.LocalData.hodgeClasses_eq_iSup_projected
   let witnessed := `HodgeConjecture.GeometricHodge.LocalData.exists_witnessed_difference
+  let residualDetect := `HodgeConjecture.Residual.mem_iff_detected
+  let residualGrow := `HodgeConjecture.Residual.mem_iff_enlarge
+  let residualLift := `HodgeConjecture.Residual.mem_iff_lift_mod
+  let selectedLift := `HodgeConjecture.GeometricHodge.LocalData.lift_mod_iff_detected
+  let correctLift := `HodgeConjecture.GeometricHodge.LocalData.lift_of_detection
   let imageStatement := `HodgeConjecture.RealizationSquare.map_range_of_commutes
   let coverageStatement := `HodgeConjecture.RealizationSquare.coverage_iff_of_commutes
   let targets := [offDiagonal, imageStatement, coverageStatement, projectorLift, criterion]
@@ -357,6 +363,10 @@ run_cmd do
   checkUses squareZero [obsLift, squareCoverage]
   checkUses squareSpan [span, squareKernel]
   checkUses witnessed [squareSpan, squareCoverage, signRange]
+  checkUses residualDetect [`Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff]
+  checkUses residualLift [`Submodule.map_iSup]
+  checkUses selectedLift [residualLift, residualDetect, squareCoverage, signRange]
+  checkUses correctLift [selectedLift]
   checkUses assemble [chosenSquare, squareKernel, periods]
   checkUses geometric [assemble, positive, connected]
   checkUses geometricPiece [geometric, transfer]
@@ -461,6 +471,7 @@ run_cmd do
       primeThrough, factorThrough, evalChart, chooseRoots, standardLocal, localizeTest,
       smoothTest, gluePaths, smoothPaths, componentConnected, vanishOnComponent, bijectiveZero,
       atZero, comparisonZero, supportCharts, supportStatement,
+      residualDetect, residualGrow, residualLift, selectedLift, correctLift,
       otherSquare, projectedImage, fullImage, part, obstruction, obsLift, obs,
       splitCoverage, signedProjector, signIdem, signRange, testSplit,
       buildSquare, chosenSquare, squareCoverage, squareKernel, squareZero, squareSpan, witnessed,
@@ -494,5 +505,35 @@ example : ¬ Subsingleton (blind.Obstruction ⊤) := by
 example : Subsingleton (blind.Obstruction ⊥) := by
   rw [blind.obstruction_iff]
   exact le_trans inf_le_right bot_le
+
+end
+
+/- A test can see both (1,1) and the first axis while the second
+   coordinate still obstructs recovery. Together the two axes suffice. -/
+section
+
+open HodgeConjecture LinearMap
+
+private abbrev axis₁ : Submodule ℚ (ℚ × ℚ) := ker (snd ℚ ℚ ℚ)
+private abbrev axis₂ : Submodule ℚ (ℚ × ℚ) := ker (fst ℚ ℚ ℚ)
+
+example : (∃ φ : Module.Dual ℚ (ℚ × ℚ), φ (1, 1) ≠ 0 ∧ ∃ v ∈ axis₁, φ v ≠ 0) ∧
+    (1, 1) ∉ (⊥ : Submodule ℚ (ℚ × ℚ)) ⊔ ⨆ _ : Unit, axis₁ := by
+  refine ⟨⟨fst ℚ ℚ ℚ, one_ne_zero, (1, 0), rfl, one_ne_zero⟩, ?_⟩
+  intro h
+  obtain ⟨_, v, hv, hne⟩ := (Residual.mem_iff_detected ⊥ (fun _ : Unit ↦ axis₁) (1, 1)).mp
+    h (snd ℚ ℚ ℚ) (by simp) one_ne_zero
+  exact hne (mem_ker.mp hv)
+
+example : (1, 1) ∈ (⊥ : Submodule ℚ (ℚ × ℚ)) ⊔
+    ⨆ b : Bool, (if b then axis₁ else axis₂) := by
+  apply (Residual.mem_iff_detected _ _ _).mpr
+  intro φ _ h
+  by_cases h₁ : φ (1, 0) = 0
+  · refine ⟨false, (0, 1), rfl, ?_⟩
+    intro h₂
+    apply h
+    rw [show ((1, 1) : ℚ × ℚ) = (1, 0) + (0, 1) by simp, map_add, h₁, h₂, zero_add]
+  · exact ⟨true, (1, 0), rfl, h₁⟩
 
 end

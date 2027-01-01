@@ -412,6 +412,26 @@ hence $E$. Together with lifting, this supplies the hypotheses of
 `Specialization.descent` with known subspace zero. The general linear
 criterion allows arbitrary known subspaces and infinite-dimensional spaces.
 
+## Recovering one chosen class
+
+Fix $\alpha\in E$, a known subspace $B\subseteq E\cap\operatorname{im}c$
+and a family of support squares. Put $D_i=E\cap\operatorname{im}(T_i-1)$
+and $L_i=\operatorname{im}P_i\cap c^{-1}(E)$. The support calculation
+gives $c(L_i)=D_i$. The following tests are [equivalent](HodgeConjecture/LinearAlgebra/ResidualDetection.lean).
+
+- Some $z\in\sum_i L_i$ satisfies $c(z)-\alpha\in B$.
+- Every rational functional that kills $B$ and detects $\alpha$ detects a
+  signed difference in some $D_i$.
+- Every intermediate $B\subseteq C\subseteq B+\sum_iD_i$ missing $\alpha$
+  can be enlarged by a vector from some $D_i$.
+
+[LocalData.lift_of_detection](HodgeConjecture/Realization/GeometricRealizationSquare.lean)
+subtracts a known lift of the error to recover $\alpha$ exactly. The
+equivalence needs neither finite dimension nor a period test. Proving
+detection for all Hodge classes remains open. To use a geometric
+degeneration one must also relate its differences to the available Chow
+lifts. The support reflections alone give no such degeneration.
+
 ## What remains open
 
 - Compare the intrinsic point normalization with the classical
