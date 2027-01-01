@@ -516,6 +516,17 @@ with the graph formula of §9 in relative Chow. The
 [parity table](paper/PARITY.md#10--extending-the-ruling-projector)
 records the remaining geometric inputs.
 
+The [split surface calculation](paper/INCIDENCE.md) constructs both
+projection degrees on rational divisor Chow and uses them to compute
+the incidence pairing. Over the complex numbers the realized image of
+the resulting projector equals the kernel of the collapse on singular
+homology. The [separate Lean check](paper/rulings/RulingKernel.lean)
+uses the full pinned research library, outside the default build.
+Run `python3 paper/rulings/check.py /path/to/research-checkout` with
+the [research revision](https://github.com/what-social-construct/HodgeConjecture/tree/cd3501fdf1a100e59eb57b2bb77d32f954801288)
+checked out. The [parity table](paper/PARITY.md#11--from-projection-degrees-to-the-collapse)
+separates this example from the open family comparison.
+
 ## What remains open
 
 - Compare the intrinsic point normalization with the classical

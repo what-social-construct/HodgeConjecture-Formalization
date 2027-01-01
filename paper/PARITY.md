@@ -157,6 +157,24 @@ For (13) let $S$ be Noetherian and locally of finite type over a field $k$, with
 
 The [written proof](FINITE-COVER.md) uses refined diagonal composition, the maximal-plane scheme, the intersection numbers and the geometric action on boundary cycles. Lean still needs these constructions, their restriction laws and the Betti comparison for the family. The motive in the formal argument is a summand of the supplied category. A general realization functor and the existence of detecting families for arbitrary residual classes remain open.
 
+## §11 · From projection degrees to the collapse
+
+[Derivation and reproduction command](INCIDENCE.md) · [Audit](rulings/VerifyRulings.lean)
+
+All entries use the namespace `HodgeConjecture.RulingDegree`. The [separate runner](rulings/check.py) uses the public research library at `cd3501fdf1a100e59eb57b2bb77d32f954801288`. The algebraic calculation uses rational coefficients over a field $k$, with $k$ in Lean's `Type` for the two Boolean labels. The homology comparison is over $\mathbf C$.
+
+| Step | Checked Lean declarations | Hypotheses and scope |
+|---|---|---|
+| Descent | [`killsPrincipal_fst` · `killsPrincipal_snd` · `d₁_class` · `d₂_class`](rulings/RulingPairing.lean) | Both projection degrees on arbitrary divisor cycles descend through the actual span of principal relations. The first uses the weighted degree over the generic residue field, the second uses symmetry. |
+| Pairing | [`fst_first` · `fst_second` · `snd_first` · `snd_second` · `reconstruct` · `degrees` · `pairing_unique` · `pairing_nondegenerate` · `signed_square`](rulings/RulingPairing.lean) | The projections contract opposite fibers. Affine localization gives generation. The two readings give a linear equivalence with $\mathbf Q^2$ and determine the pairing with signed square $-2$. |
+| Mixed classes | [`mixed_square` · `mixedIso` · `pack_eq` · `signed_trace`](rulings/RulingIncidence.lean) | The coproduct is a model of the fiber product with the split pair of points. Sum of closed pushforwards gives the columns. Their signed class has zero finite pushforward. |
+| (15) | [`composite` · `unsigned_gram` · `signed_gram` · `composite_action` · `retraction_forward` · `forward_retraction`](rulings/RulingIncidence.lean) | Assemble the four pairing degrees into a Chow class on the sheet square. The two Gram classes are $F$ and $-4p^-$. The action of every such composite is the composite of the two maps. |
+| Correction | [`correction_eq` · `correction_signed` · `correction_hyperplane` · `correction_idem`](rulings/RulingIncidence.lean) | The normalized fold fixes the signed class, kills the ruling sum and is idempotent on divisor Chow. |
+| Comparison | [`pairing_evaluation` · `graph_pairing` · `correction_is_sign` · `correction_formula` · `correction_remainder`](rulings/RulingKernel.lean) | Over $\mathbf C$ the pairing agrees with singular evaluation under the ruling identification. The correction equals half the difference between identity and scheme exchange pushforward. The remainder evaluates to zero on the conjugation graph. |
+| (16) | [`projector_apply` · `projector_idempotent` · `realize_signed` · `commutes` · `kernel_eq_projected` · `projected_images`](rulings/RulingKernel.lean) | The kernel of homological specialization to the cone equals both the monodromy sign image and the realized image of this Chow projector. Every kernel element lifts by the signed ruling difference. |
+
+The [classical projection formula](https://stacks.math.columbia.edu/tag/0AYA) identifies the pairing with ordinary intersection degree in the written proof. A general refined-intersection construction in Lean, the identification of its composite with these four degrees, and the passage from a split surface to an arbitrary family remain separate.
+
 ## Verification and limits
 
 [Challenge](../Challenge.lean) states the five [configured targets](../comparator.json) using Mathlib alone. [Solution](../Solution.lean) exports the proofs. The image and coverage statements unpack the square into two idempotents and their commuting equation.

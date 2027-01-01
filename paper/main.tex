@@ -654,4 +654,70 @@ The \href{https://github.com/what-social-construct/HodgeConjecture-Formalization
 separate the Lean checks of (13) and the projector algebra from the
 geometric composition, incidence and comparison arguments.
 
+\chapterline{11}{From projection degrees to the collapse}
+On the split quadric $Q=\mathbf P^1_k\times\mathbf P^1_k$ let
+$D_i=\pi_i^{-1}(0)$ be the two ruling divisors. Here we can recover
+the entire pairing in (14) from the two projections. The
+\href{https://github.com/what-social-construct/HodgeConjecture-Formalization/blob/main/paper/INCIDENCE.md}{separate Lean check}
+starts with rational Chow groups over a field $k$.
+
+\topic{Two degrees}
+For an integral curve $C$ define $d_i(C)$ as the generic residue
+degree of $\pi_i|_C$ if dominant, and zero otherwise. A principal
+relation restricts over the generic point of the line to a principal
+divisor on a curve in $\mathbf P^1_{k(\mathbf P^1)}$. The weighted
+degree formula kills it. Thus both readings descend to $\CH_1(Q)_\Q$.
+Each zero fiber contracts under one projection and maps isomorphically
+under the other. Localization on the complementary affine plane
+gives generation. Hence for every divisor class $c$,
+\[
+\begin{array}{c|cc}
+ &D_1&D_2\\ \hline
+ d_1&0&1\\
+ d_2&1&0
+\end{array}
+\qquad
+ c=d_2(c)D_1+d_1(c)D_2 .
+\]
+The unique bilinear form with $B(D_i,c)=d_i(c)$ is
+$B(c,d)=d_2(c)d_1(d)+d_1(c)d_2(d)$.
+Classically this is $\deg(c\cdot d)$ by the
+\href{https://stacks.math.columbia.edu/tag/0AYA}{projection formula}
+for $\pi_i^*\mathcal O(1)$. This last identification is a written step.
+
+\topic{An incidence class}
+Let $T$ be the split pair of points. Put $z=D_2-D_1$, so $B(z,z)=-2$.
+On $Q\times T\simeq Q\sqcup Q$ take $I=(D_1,D_2)$ and $A=(z,-z)$
+by pushforward from the two components. This orders the sheets so
+$z$ realizes the oriented cycle of \S6. For mixed classes $U,V$ put the
+coefficient $B(U_i,V_j)$ on each pair $(i,j)$ to obtain $V^tU$ on
+$T\times T$. With $F$ the exchange graph and $p^-=(1-F)/2$,
+\[
+  I^t I=F,\qquad A^t A=-4p^-,\qquad
+  P(c)=-\tfrac14 A A^t(c)=-\tfrac12 B(z,c)\,z .              \tag{15}
+\]
+The fold sends $A$ to $z+(-z)=0$. In the composite it sums the
+\emph{weighted} divisors $B(z,c)z$ and $B(-z,c)(-z)$, which agree.
+This explains the factor of two. The normalized action fixes $z$
+and kills the hyperplane class $D_1+D_2$.
+
+\topic{The kernel}
+Over $\C$ write $\rho$ for the divisor realization followed by the
+ruling identification with $H_2(Q,\Q)$. Then $\rho(z)$ is the conjugation
+graph $\gamma$ and $B(c,z)=\langle\cl(c),\gamma\rangle$.
+For the cone collapse of §6, let $\mathrm{sp}$ be its homology map and
+$M$ the monodromy operator. Lean verifies
+\[
+ \begin{tikzcd}[column sep=3.3em,row sep=1.4em]
+ \CH_1(Q)_\Q \arrow[r,"\rho"] \arrow[d,"P"'] &
+ H_2(Q,\Q) \arrow[d,"(1-M)/2"] \\
+ \CH_1(Q)_\Q \arrow[r,"\rho"'] & H_2(Q,\Q)
+ \end{tikzcd}
+ \qquad
+ \ker\mathrm{sp}=\im\tfrac{1-M}{2}=\rho(\im P).             \tag{16}
+\]
+Every element of this kernel is $r\gamma$ and lifts to $rz$.
+In particular $c-Pc$ evaluates to zero on $\gamma$.
+The family in~\S10 still needs the relative intersection comparison in Lean.
+
 \end{document}

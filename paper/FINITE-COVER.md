@@ -91,7 +91,7 @@ $$
  P=Ap^-B=\frac{2}{s}\,I p^-J.
 $$
 
-Indeed the columns of $A$ on a split fiber are $z,-z$. The transpose pairs with these columns by intersection. The two sheets contribute $z\times z+(-z)\times(-z)$, giving $P_u=z\times z/s$. For a quadric surface $a=0$, $b=1$, $s=-2$, $JI=\tau$ and $P=-I p^-J$. The [split calculation](INCIDENCE.md) explains the role of the intersection form when expressing the transpose in the ruling basis.
+Indeed the columns of $A$ on a split fiber are $z,-z$. The transpose pairs with these columns by intersection. The two sheets contribute $z\times z+(-z)\times(-z)$, giving $P_u=z\times z/s$. For a quadric surface $a=0$, $b=1$, $s=-2$, $JI=\tau$ and $P=-I p^-J$. The [split calculation](INCIDENCE.md) now derives the pairing from projection degrees on the entire divisor Chow group. Its specialized composition is compared with singular evaluation.
 
 ## Relative comparison for the family of §9
 
@@ -123,4 +123,4 @@ For other families the output across the discriminant is a summand of the smooth
 
 ## Verification record
 
-The [parity table, §10](PARITY.md#10--extending-the-ruling-projector) links to the audited declarations. Lean proves the boundary vanishing and restriction isomorphism for rational Chow groups, and constructs the projector and isomorphism of summands given compatible composition. It derives the signed normalization from the sheet pairing and proves the comparison criterion from equivariance, agreement over the open and fixed boundary action. The geometric operations supplying those hypotheses, the plane family and its intersection calculation, the cone action on Chow, and the Betti identification above are written arguments. The [separate split test](INCIDENCE.md) uses the pinned research checkout.
+The [parity table, §10](PARITY.md#10--extending-the-ruling-projector) links to the audited declarations. Lean proves the boundary vanishing and restriction isomorphism for rational Chow groups, and constructs the projector and isomorphism of summands given compatible composition. It derives the signed normalization from the sheet pairing and proves the comparison criterion from equivariance, agreement over the open and fixed boundary action. The geometric operations supplying those hypotheses, the plane family and its intersection calculation, the cone action on Chow, and the Betti identification above are written arguments. The [separate split proof](INCIDENCE.md) verifies the mixed classes, their geometric degrees and the kernel comparison for a single split surface against the pinned research checkout. It leaves the relative diagonal operation as a geometric input.
