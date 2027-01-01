@@ -60,7 +60,7 @@ import all HodgeConjecture.Realization.GeometricRealizationSquare
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 
-/-! Audit the general criterion in independent environments and check the
+/-! Audit the compared theorems in independent environments and check the
 geometric specialization in the proof environment. -/
 
 open Lean Elab Command
@@ -262,14 +262,29 @@ run_cmd do
   let squareZero := `HodgeConjecture.GeometricHodge.LocalData.SupportSquare.obstruction_vanishes
   let squareSpan := `HodgeConjecture.GeometricHodge.LocalData.hodgeClasses_eq_iSup_projected
   let witnessed := `HodgeConjecture.GeometricHodge.LocalData.exists_witnessed_difference
-  let some expected := challenge.find? criterion
-    | throwError "Missing Challenge theorem"
-  let some actual := solution.find? criterion
-    | throwError "Missing Solution theorem"
-  unless expected.levelParams == actual.levelParams do
-    throwError "Universe mismatch"
-  unless ← liftTermElabM (Meta.isDefEq expected.type actual.type) do
-    throwError "The statement differs from the proof type"
+  let imageStatement := `HodgeConjecture.RealizationSquare.map_range_of_commutes
+  let coverageStatement := `HodgeConjecture.RealizationSquare.coverage_iff_of_commutes
+  let targets := [offDiagonal, imageStatement, coverageStatement, projectorLift, criterion]
+  let raw ← liftIO <| IO.FS.readFile "comparator.json"
+  let config ← liftIO <| IO.ofExcept (Json.parse raw)
+  let names ← liftIO <| IO.ofExcept (config.getObjValAs? (List String) "theorem_names")
+  unless names == targets.map Name.toString do
+    throwError "Comparator theorem list differs from the audited statements"
+  let ch ← liftIO <| IO.ofExcept (config.getObjValAs? String "challenge_module")
+  let sol ← liftIO <| IO.ofExcept (config.getObjValAs? String "solution_module")
+  unless ch == "Challenge" && sol == "Solution" do
+    throwError "Comparator modules differ from the audited modules"
+  -- Import only the public Solution here. The full project environment
+  -- used below for proof dependencies could otherwise mask a missing export.
+  let proofs ← liftIO <| importModules #[{ module := `Solution }] {}
+  for decl in targets do
+    let some (.thmInfo expected) := challenge.find? decl
+      | throwError "Missing Challenge theorem {decl}"
+    let some (.thmInfo actual) := proofs.find? decl
+      | throwError "Missing Solution theorem {decl}"
+    unless expected.toConstantVal == actual.toConstantVal do
+      throwError "The name, universes or type differ for {decl}"
+    logInfo m!"PASS statement {decl}"
   -- Inspect the proof terms as well as the types. Both branches must
   -- occur in the bounded proof, and the original theorem must use it.
   let checkUses (decl : Name) (required : List Name) : CommandElabM Unit := do
@@ -328,6 +343,8 @@ run_cmd do
   checkUses comparison [reflection, kernel, kernelMap]
   checkUses periods [`HodgeConjecture.PeriodDetection.detect, `HodgeConjecture.GeometricHodge.ker_period]
   checkUses span [kernel, `HodgeConjecture.PeriodDetection.ker_eq_span]
+  checkUses imageStatement [projectedImage]
+  checkUses coverageStatement [splitCoverage]
   checkUses fullImage [projectedImage]
   checkUses obs [obsLift, projectedImage]
   checkUses splitCoverage [otherSquare, obs]
@@ -419,7 +436,7 @@ run_cmd do
   checkUses comparisonZero [compareZero, smoothPaths]
   checkUses supportCharts [degreeCharts, componentConnected, degreeAll]
   checkUses supportStatement [positiveSupports, componentConnected]
-  for decl in [criterion, signed, localCriterion, vanishing, above, bounded, endpoint,
+  for decl in targets ++ [signed, localCriterion, vanishing, above, bounded, endpoint,
       injective, bijective, filtered, middle, transfer, diagonal, normalized, reading,
       zeroMap, leftInverse, rightInverse, degreeZero, signedZero, image, paths, dimZero,
       compareZero, positive, positivePiece, connected, reflection, pieces, boundary, weighted,
@@ -444,8 +461,8 @@ run_cmd do
       primeThrough, factorThrough, evalChart, chooseRoots, standardLocal, localizeTest,
       smoothTest, gluePaths, smoothPaths, componentConnected, vanishOnComponent, bijectiveZero,
       atZero, comparisonZero, supportCharts, supportStatement,
-      offDiagonal, otherSquare, projectedImage, fullImage, part, obstruction, obsLift, obs,
-      splitCoverage, projectorLift, signedProjector, signIdem, signRange, testSplit,
+      otherSquare, projectedImage, fullImage, part, obstruction, obsLift, obs,
+      splitCoverage, signedProjector, signIdem, signRange, testSplit,
       buildSquare, chosenSquare, squareCoverage, squareKernel, squareZero, squareSpan, witnessed,
       `HodgeConjecture.RealizationSquare, `HodgeConjecture.Specialization.aVanishingCycle,
       `HodgeConjecture.GeometricHodge.hodgeClasses, `HodgeConjecture.GeometricHodge.At,

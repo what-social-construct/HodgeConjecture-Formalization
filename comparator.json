@@ -2,6 +2,10 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
+    "HodgeConjecture.RealizationSquare.commutes_iff_offDiagonal",
+    "HodgeConjecture.RealizationSquare.map_range_of_commutes",
+    "HodgeConjecture.RealizationSquare.coverage_iff_of_commutes",
+    "HodgeConjecture.RealizationSquare.exists_projected_lift",
     "HodgeConjecture.Specialization.descent"
   ],
   "definition_names": [],

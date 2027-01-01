@@ -51,7 +51,7 @@ The two rulings in §2 illustrate the difference between (1) and full coverage. 
 | Independent test | [`GH.ker_period`](../HodgeConjecture/Realization/GeometricPeriodTests.lean) · [`GH.PeriodTest`](../HodgeConjecture/Realization/GeometricPeriodTests.lean) | Finite Betti dimension, independent zero-period supports, rationally independent measured periods and $b_{2q}\le r+s$. |
 | (7) Theorem 3 | [`GH.PeriodTest.hodgeClasses_eq_iSup_ker_away`](../HodgeConjecture/Realization/GeometricPeriodTests.lean) · [`LD.hodgeClasses_eq_iSup_projected`](../HodgeConjecture/Realization/GeometricRealizationSquare.lean) | The period test proves spanning by restriction kernels. Local data turn them into projected Chow images. |
 | Witnessed difference | [`LD.exists_witnessed_difference`](../HodgeConjecture/Realization/GeometricRealizationSquare.lean) | Given these data and $\alpha\in E$ with $\ell(\alpha)\ne0$, produce $i,x,z$ with $z\in\operatorname{im}P_i$, $c(z)=T_ix-x\in E$ and $\ell(c(z))\ne0$. |
-| Dual detection | [`GH.detect_by_periods`](../HodgeConjecture/Realization/GeometricPeriodTests.lean) · [`LD.specialization`](../HodgeConjecture.lean) · [`Specialization.descent`](../Solution.lean) | The application uses (6) for lifting and periods for detection. The comparator checks only the abstract linear implication. |
+| Dual detection | [`GH.detect_by_periods`](../HodgeConjecture/Realization/GeometricPeriodTests.lean) · [`LD.specialization`](../HodgeConjecture.lean) · [`Specialization.descent`](../Solution.lean) | The application uses (6) for lifting and periods for detection. |
 
 ## §5 · All codimensions
 
@@ -66,7 +66,17 @@ The two rulings in §2 illustrate the difference between (1) and full coverage. 
 
 ## Verification and limits
 
-The route from `LD.specialization` through `LD.SupportSquare.ker_eq_map` to `RS.map_range` is checked by proof-dependency tests. The independent Challenge statement has its deliberate placeholder. The proof audit permits only `propext`, `Classical.choice` and `Quot.sound`. Independent kernel replay is pending.
+[Challenge](../Challenge.lean) states the five [configured targets](../comparator.json) using Mathlib alone. [Solution](../Solution.lean) exports the proofs. The image and coverage statements unpack the square into two idempotents and their commuting equation.
+
+| Compared declaration | Manuscript | Proof |
+|---|---|---|
+| `RS.commutes_iff_offDiagonal` | (2) | [Off-diagonal blocks](../HodgeConjecture/LinearAlgebra/RealizationSquare.lean) |
+| `RS.map_range_of_commutes` | (1) | [Application of `RS.map_range`](../Solution.lean) |
+| `RS.coverage_iff_of_commutes` | (3)–(4), Theorem 1 | [Application of `RS.coverage_iff`](../Solution.lean) |
+| `RS.exists_projected_lift` | Linear lift in Theorem 2 | [Choice of section](../HodgeConjecture/LinearAlgebra/ProjectedLift.lean) |
+| `Specialization.descent` | Dual argument in §4 | [Invariant tests](../Solution.lean) |
+
+Only the five Challenge statements contain deliberate proof placeholders. The audit checks their exact types in separate environments and permits only `propext`, `Classical.choice` and `Quot.sound` in the proofs. It separately checks the geometric application, including the route from `LD.specialization` through `LD.SupportSquare.ker_eq_map` to `RS.map_range`. The five exported linear proofs passed local kernel replay. The sandboxed Linux Comparator run remains pending.
 
 Constructing the missing local and period data, verifying classical normalization and supplying the pure comparison remain open in general. No step assumes a geometric monodromy action or constructs a correspondence inducing the chosen linear section.
 

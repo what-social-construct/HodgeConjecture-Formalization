@@ -1,6 +1,6 @@
 module
 
-public import Solution
+public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # Lifting a projector inside a prescribed subspace

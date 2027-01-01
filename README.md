@@ -59,9 +59,10 @@ a dependency of the final theorem.
    index `p` represents codimension `p + 1`. The construction
    `chartsOfSupports` supplies the point data from the connectedness
    and degree theorems.
-3. [The linear argument](Solution.lean) proves `Specialization.descent`.
-   [Challenge.lean](Challenge.lean) states the same implication independently
-   using Mathlib alone.
+3. [Challenge.lean](Challenge.lean) states the five linear results using
+   Mathlib alone. [Solution.lean](Solution.lean) exports their proofs.
+   The [parity table](paper/PARITY.md#verification-and-limits) identifies
+   the corresponding steps in the manuscript.
 4. [The filtered comparison](HodgeConjecture/Realization/GeometricFilteredComparison.lean)
    identifies the test with the rational diagonal of a supplied pure
    Hodge structure when its middle filtration step agrees.
@@ -440,11 +441,19 @@ three codimension ranges, analytic connectedness, point traces, path
 invariance, finite projection, the norm and degree formulas, vanishing,
 residue descent, kernel lifting, period detection, the filtered comparison
 and the application to the rational diagonal.
-Only the statement in Challenge has a deliberate placeholder.
-The [Comparator configuration](comparator.json) selects
-`Specialization.descent` alone. On Linux with working Bubblewrap, use
-`lake comparator --paranoid` for independent replay. Registration and
-independent replay are pending.
+
+The [Comparator configuration](comparator.json) selects the off-diagonal
+criterion, the image formula, the two-quotient criterion, the projector
+lift and descent. The audit checks the configured names, universes and
+types against the public exports of Solution. Only the five independent
+Challenge statements have deliberate proof placeholders. The geometric
+application `GeometricHodge.statement_of_supports` is audited separately
+and remains conditional.
+
+The five exported proofs passed local replay with Lean, Lean paranoid,
+Lean4Lean, NanoDa, con-leche and con-ron. This check covers the linear
+targets only. The sandboxed Linux run (`lake comparator --paranoid` with
+Bubblewrap) and registry review remain pending.
 
 The project includes proof adaptations from
 [Axiom/Stacks](third_party/axiom-stacks/README.md) and

@@ -2,34 +2,24 @@
 version: "v0.4"
 
 project:
-  name: "Specialization and the rational Hodge target"
+  name: "Realization squares and descent over the rationals"
   description: >-
-    A conditional lifting criterion for rational vector spaces. If a known
-    subspace and all specialization kernels lift along a linear map, the
-    remaining test is whether common invariant functionals annihilating
-    the known classes vanish on the target subspace. The geometric application
-    specializes the criterion to rational Chow groups, singular Betti
-    cohomology and a filtration test on smooth projective complex varieties.
-    In codimension zero, the image of the component map is the common
-    kernel of the signed evaluation differences within each component.
-    A clopen choice of simple roots on an irreducible equation is
-    constant by polynomial growth and divisibility. Smooth charts give
-    component paths, so all these signed differences vanish and the
-    component map is bijective.
-    In positive codimension, local traces and residues with vanishing
-    on crossings give Chow maps. Excision in étale charts computes
-    top-degree point traces and vanishing below the top degree. Analytic
-    changes of coordinates preserve the traces. The absolute point class
-    is constant along paths. Finite projection to the projective line and
-    the function-field norm prove the principal degree formula on every
-    integral carrier curve. Vanishing on finite sets handles crossings
-    for curves. A realization square compares linear idempotents on
-    Chow and Betti groups. For a support its restriction kernel is the
-    image of the signed Betti projector and the cycle image of the
-    projected Chow summand. Independent period tests give detection.
-    Above the dimension, the filtration test admits only the zero class.
-    Matching the middle filtration step identifies the rational diagonal
-    of an independently supplied pure Hodge structure.
+    The five compared theorems concern a linear map between rational
+    vector spaces. The off-diagonal blocks detect commutativity with
+    projectors. The projected image is the intersection of the target
+    summand with the represented classes. For a stable subspace, coverage
+    is equivalent to vanishing of the two complementary obstruction
+    quotients. A section lifts a projector when its image has representatives
+    in a prescribed subspace. The descent theorem gives coverage from
+    specialization kernels, known classes and detection by invariant
+    functionals.
+    The separate geometric application constructs Chow-to-Betti maps
+    from local data on smooth projective complex varieties. Analytic
+    connectedness yields the codimension-zero comparison and, with the
+    principal degree formula on curves, the point residue equations.
+    The conditional Hodge statement requires chart data for
+    positive-dimensional supports and independent period tests. Classical
+    normalization and filtration comparison remain open here.
   authors: ["Chloe van der Vlugt"]
   responsible_maintainers: ["Chloe van der Vlugt"]
   license: "MIT"
@@ -51,6 +41,7 @@ sources:
       a functional to the difference between a vector and its transform.
       The full geometric target is retained with the cycle maps as inputs.
   - title: "Galois Obstruction Theory, section 4"
+    id: "Galois-square"
     location: "https://github.com/what-social-construct/galois-obstruction-theory/blob/3f2cc89352b78e6843ae6d16a0036519621944ff/manuscript/04-realization-comparisons/section.tex"
     relationship: "adapts"
     note: >-
@@ -58,6 +49,7 @@ sources:
       off-diagonal tests. The square is proved here without importing
       the Galois project or assuming a group action.
   - title: "Realized images of projected summands"
+    id: "Projected-images"
     location: "https://github.com/what-social-construct/HodgeConjecture/blob/cd3501fdf1a100e59eb57b2bb77d32f954801288/HodgeConjecture/LinearAlgebra/ResidualTransport.lean"
     relationship: "adapts"
     note: >-
@@ -99,9 +91,10 @@ related_formalizations:
 
 status:
   scope: >-
-    The compared theorem is the general linear implication. Its geometric
-    application builds the map from relative units and residue equations
-    with vanishing on crossings. It constructs traces at points, extends
+    The five compared statements concern compatibility, the projected
+    image, the two obstruction quotients, projector lifting and descent.
+    The geometric application uses relative units, residue equations and
+    vanishing on crossings. It constructs traces at points, extends
     curve traces over finitely many points and proves crossing vanishing
     for support dimensions zero and one. The degree theorem applies to
     singular carrier curves as well. The proof of analytic connectedness
@@ -114,6 +107,26 @@ status:
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
+    - declaration: "HodgeConjecture.RealizationSquare.commutes_iff_offDiagonal"
+      file: "HodgeConjecture/LinearAlgebra/RealizationSquare.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "HodgeConjecture.RealizationSquare.map_range_of_commutes"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "HodgeConjecture.RealizationSquare.coverage_iff_of_commutes"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "HodgeConjecture.RealizationSquare.exists_projected_lift"
+      file: "HodgeConjecture/LinearAlgebra/ProjectedLift.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
     - declaration: "HodgeConjecture.Specialization.descent"
       file: "Solution.lean"
       sorry_count: 0
@@ -131,12 +144,12 @@ automation:
       prompting_notes: >-
         The author requested the shortest geometric route to a conditional
         Hodge statement. The proof and its geometric application were
-        separated to keep the compared statement independent of local definitions.
+        separated to keep the compared statements independent of local definitions.
   notes: "AI assistance was material. Historical model usage and cost data are incomplete."
 
 fidelity:
   divergences: >-
-    The compared statement quantifies over linear maps. The geometric
+    The compared statements quantify over linear maps. The geometric
     application proves invariance of the point traces under holomorphic
     coordinate changes. Comparison with the classical orientation, traces
     and residue equations for positive-dimensional supports, crossing
@@ -151,13 +164,42 @@ review:
   status: "agent-reviewed"
   notes: >-
     Internal Codex review checked the implications and the risk of circular
-    choices of test data. Local Lean checks cover both the criterion and
-    the application. Independent kernel replay, human review and registry
-    acceptance are pending.
+    choices of test data. Local Lean checks cover the five statements and
+    the application. Local replay of the five exported linear proofs
+    passed with Lean and its five bundled external checkers. Sandboxed
+    Linux verification, human review and registry acceptance are pending.
 
 alignment:
-  namespace: "HodgeConjecture.Specialization"
+  namespace: "HodgeConjecture"
   statements:
+    - source: "Galois-square"
+      lean: "HodgeConjecture.RealizationSquare.commutes_iff_offDiagonal"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        The off-diagonal criterion needs idempotence of the target operator
+        only.
+    - source: "Projected-images"
+      lean: "HodgeConjecture.RealizationSquare.map_range_of_commutes"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        The image of the projected source equals the intersection with the
+        represented classes.
+    - source: "Projected-images"
+      lean: "HodgeConjecture.RealizationSquare.coverage_iff_of_commutes"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        For a stable target the two complementary quotients detect coverage.
+        Both denominators are restricted along the inclusion of the numerator.
+    - source: "Projected-images"
+      lean: "HodgeConjecture.RealizationSquare.exists_projected_lift"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Lifting uses a chosen section after coverage in the prescribed
+        subspace has been established.
     - source: "Hodge-specialization"
       lean: "HodgeConjecture.Specialization.descent"
       module: "Challenge"
