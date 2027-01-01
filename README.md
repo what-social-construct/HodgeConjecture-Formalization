@@ -2,6 +2,10 @@
 
 [Manuscript](paper/realization-square.pdf) · [LaTeX source](paper/main.tex) · [Theorem parity table](paper/PARITY.md)
 
+**Review status.** The five [Challenge statements](Challenge.lean) are linear algebra.
+The geometric application is conditional. [Section 7](paper/PARITY.md#7--which-section-detects-a-separator)
+isolates the open detection question on a fourfold.
+
 For a prescribed rational class $\alpha$ in the filtration test space $E$,
 seek a rational Chow class $z$ with $\mathrm{cl}(z)=\alpha$. The
 [realization square](HodgeConjecture/LinearAlgebra/RealizationSquare.lean)
@@ -448,6 +452,33 @@ pairing with its Chow class. The [quadric check](paper/QUADRIC.md) computes
 the signed correction and the descended part on a specific degeneration.
 For general varieties one still needs suitable collapses, compatible
 algebraic witnesses of Hodge type and a proof that the descended part lifts.
+
+## Which section detects a separator?
+
+On a smooth projective fourfold, fix a class $\alpha\in E$ of codimension
+two and a subspace $B\subseteq E$ with known representatives. Choose proper
+maps $g_i:Y_i\to X$ from smooth projective threefolds. The intended family
+resolves components of possibly singular, reducible hyperplane sections.
+For a separator of $\alpha$ modulo $B$, take its dual Hodge class $\beta$
+on $E$. The [geometric question](paper/PARITY.md#7--which-section-detects-a-separator)
+is whether some $g_i^*\beta$ is nonzero for **each** such separator.
+
+[FourfoldDetection](HodgeConjecture/Realization/FourfoldDetection.lean)
+uses actual singular pullback. Given local cycle data, Hodge type, duality,
+Lefschetz $(1,1)$ upstairs and proper pushforward with its generator and
+pairing rules, detection is equivalent to recovery from the sum of the
+pushforward images modulo $B$. A nonzero restriction selects an integral
+surface $W$. [FourfoldSupport](HodgeConjecture/Realization/FourfoldSupport.lean)
+places $[W]$ in the existing projector range and constructs a reflection
+fixing $B$. Its `aVanishingCycle` at $\alpha$ has reading
+$-2\varphi(\alpha)$ for the chosen separator $\varphi$.
+
+[RelationSequence](HodgeConjecture/LinearAlgebra/RelationSequence.lean)
+proves what exactness of a vanishing-cycle sequence supplies over the
+rationals. The sequence, comparison with resolutions, the Hodge part of
+the relation space and the existence of detecting sections remain
+geometric inputs. The [two rulings](paper/RULINGS.md) show on a surface
+why taking the total degree can lose the information on each component.
 
 ## What remains open
 

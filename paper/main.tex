@@ -388,4 +388,72 @@ evaluation on $[\Gamma]$. The remainder is a multiple of the ruling sum.
 The separate \href{https://github.com/what-social-construct/HodgeConjecture-Formalization/blob/main/paper/QUADRIC.md}{Lean check} uses both rulings. Existence of suitable
 collapses and algebraic witnesses for general $X$ remains open.
 
+\chapterline{7}{Which section detects a separator?}
+For $1\le q\le d$ fix $\alpha\in E=\mathrm{Hdg}^q(X)$ and a witnessed $B\subseteq E$.
+Represent a separator on $E$ by $\beta\in\mathrm{Hdg}^{d-q}(X)$ via the
+perfect pairing $\varphi(v)=\int_X v\smile\beta$. For an ambient functional,
+represent only its restriction to $E$. Fix the divisors in advance, for
+example members of $|L^m|$ for all $m>0$ with $L$ very ample. Allow singular
+and reducible members. Index resolutions of their components by
+$g_i:Y_i\to X$.
+
+\topic{Open problem}
+Prove geometric separator detection for this family.
+\[
+ \boxed{\quad\beta\in B^\perp,\quad\varphi(\alpha)\ne0
+       \quad\Longrightarrow\quad \exists i,\ g_i^*\beta\ne0.\quad} \tag{GD}
+\]
+Equivalently $K=B^\perp\cap\bigcap_i\ker g_i^*\subseteq\alpha^\perp$.
+Simultaneous recovery requires $K=0$. For the universal middle-degree
+problem see \href{https://arxiv.org/pdf/math/0212216\#page=1}{Thomas} and the equivalence with the Hodge conjecture in
+\href{https://www.math.umd.edu/~pbrosnan/Papers/gg-current.pdf\#page=16}{Brosnan--Fang--Nie--Pearlstein, Theorem 6.5}.
+
+\topic{Conditional extraction on a fourfold}
+Take $d=4$, $q=2$. Assume local cycle data and Hodge type on both sides,
+the perfect ambient pairing and a pairing upstairs separating the pullbacks.
+Supply proper Chow pushforward with its generator rule and projection formula.
+\[
+\begin{tikzcd}[column sep=4em,row sep=1.6em]
+ \CH^1(Y_i)_{\Q} \arrow[r,"g_{i*}"] \arrow[d,"\cl_i"'] &
+ \CH^2(X)_{\Q} \arrow[d,"\cl_X"]\\
+ \mathrm{Hdg}^1(Y_i) \arrow[r,"(g_i^*)^\dagger"'] & E
+\end{tikzcd}
+\qquad
+\varphi(\cl_X g_{i*}z)=
+ \langle g_i^*\beta,\cl_i z\rangle_{Y_i}.
+\]
+The formula on integral divisors implies the square by linearity and duality.
+Surjectivity on the left is classical
+\href{https://www.claymath.org/wp-content/uploads/2022/06/hodge.pdf\#page=2}{Lefschetz $(1,1)$},
+an input for the chosen Lean map. Thus $g_i^*\beta=0$ exactly when
+$\varphi$ kills $M_i=\cl_X(\im g_{i*})$. Section 4 gives
+\[
+ \alpha\in B+\sum_i M_i \quad\Longleftrightarrow\quad
+ \text{(GD)}. \tag{9}
+\]
+A witness for the error in $B$ corrects the finite sum to an exact lift.
+No identification of $M_i$ with the entire divisor support kernel is needed.
+
+\topic{The same integral surface}
+A nonzero reading survives on an integral divisor upstairs. Its pushforward
+is a nonzero multiple of a surface $W$. Allow all such images. Then $[W]$
+belongs to the pushforward range and the projector range of Section 3.
+Put $u=\cl_X[W]$ and extend $\varphi$ to $V$. The reflection
+$T(v)=v-2\varphi(v)u/\varphi(u)$ fixes $B$ and preserves restriction off $W$.
+\[
+ \av(1,T)(\alpha)=\cl_X\!\left(-2\frac{\varphi(\alpha)}{\varphi(u)}[W]\right),
+ \qquad \varphi(\av(1,T)(\alpha))=-2\varphi(\alpha)\ne0 .
+\]
+
+\topic{Where to look}
+Given an exact sequence
+$H^3_{\rm lim}\xrightarrow{s}\bigoplus V_p\xrightarrow{\delta}H^4(Z)\xrightarrow{\rm sp} H^4_{\rm lim}$,
+the readings $u(v)$ for $u\in\ker s^\vee$ depend only on $\delta v$ and
+separate $\ker\mathrm{sp}$. For primitive $\beta$ and isolated singularities,
+\href{https://arxiv.org/pdf/0806.1461\#page=3}{Saito, Theorem 1} uses type $(0,0)$ relations
+in weight zero of the unipotent part. A splitting still needs a nonzero
+reading for this $\beta$. Nearby monodromy acts on $H^3$, whereas $T$ acts on
+$H^4(X)$. See the \href{https://github.com/what-social-construct/HodgeConjecture-Formalization/blob/main/paper/RULINGS.md}{two rulings}
+for cancellation between components.
+
 \end{document}

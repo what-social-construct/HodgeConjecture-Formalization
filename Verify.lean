@@ -61,6 +61,12 @@ import all HodgeConjecture.Realization.GeometricRealizationSquare
 import all HodgeConjecture.Realization.Betti.SingularHomologyEvaluation
 import all HodgeConjecture.Realization.Betti.Collapse
 import all HodgeConjecture.Realization.GeometricCollapse
+import all HodgeConjecture.LinearAlgebra.SeparatorDetection
+import all HodgeConjecture.LinearAlgebra.RelationDetection
+import all HodgeConjecture.LinearAlgebra.RelationSequence
+import all HodgeConjecture.LinearAlgebra.SeparatorReflection
+import all HodgeConjecture.Realization.FourfoldDetection
+import all HodgeConjecture.Realization.FourfoldSupport
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 
@@ -284,6 +290,41 @@ run_cmd do
   let pairWitness := `HodgeConjecture.GeometricHodge.LocalData.pairing_ne_zero_of_homotopy
   let geomCollapse := `HodgeConjecture.GeometricHodge.LocalData.at_of_collapse_and_homotopy
   let vanishingLift := `HodgeConjecture.GeometricHodge.LocalData.lift_mod_iff_vanishing
+  let fourUndetected := `HodgeConjecture.Separator.undetected
+  let fourMemUndetected := `HodgeConjecture.Separator.mem_undetected
+  let fourDetects := `HodgeConjecture.Separator.Detects
+  let fourDetectsIff := `HodgeConjecture.Separator.detects_iff
+  let fourAllIff := `HodgeConjecture.Separator.all_iff
+  let fourRecoveryIff := `HodgeConjecture.Separator.recovery_iff
+  let fourRawRelations := `HodgeConjecture.Separator.rawRelations
+  let fourMemRawRelationsIff := `HodgeConjecture.Separator.mem_rawRelations_iff
+  let fourDetectsIffSplitRelations := `HodgeConjecture.Separator.detects_iff_split_relations
+  let fourExistsSeparatorReflection := `HodgeConjecture.Specialization.exists_separatorReflection
+  let fourE := `HodgeConjecture.GeometricHodge.Fourfold.E
+  let rawReading := `HodgeConjecture.Separator.exists_reading
+  let resolvedReading := `HodgeConjecture.Separator.exists_restriction_reading
+  let fourSection := `HodgeConjecture.GeometricHodge.Fourfold.Section
+  let fourSectionRestrict := `HodgeConjecture.GeometricHodge.Fourfold.Section.restrict
+  let fourAmbient := `HodgeConjecture.GeometricHodge.Fourfold.Ambient
+  let fourAmbientCl := `HodgeConjecture.GeometricHodge.Fourfold.Ambient.cl
+  let fourAmbientClH := `HodgeConjecture.GeometricHodge.Fourfold.Ambient.clH
+  let fourSectionH := `HodgeConjecture.GeometricHodge.Fourfold.Section.H
+  let fourSectionDivisor := `HodgeConjecture.GeometricHodge.Fourfold.Section.Divisor
+  let fourSurface := `HodgeConjecture.GeometricHodge.Fourfold.Surface
+  let fourComparison := `HodgeConjecture.GeometricHodge.Fourfold.Comparison
+  let fourComparisonClH := `HodgeConjecture.GeometricHodge.Fourfold.Comparison.clH
+  let fourComparisonAdjoint := `HodgeConjecture.GeometricHodge.Fourfold.Comparison.adjoint
+  let fourComparisonAdjointApply := `HodgeConjecture.GeometricHodge.Fourfold.Comparison.adjoint_apply
+  let fourComparisonFormula := `HodgeConjecture.GeometricHodge.Fourfold.Comparison.formula
+  let fourComparisonSquare := `HodgeConjecture.GeometricHodge.Fourfold.Comparison.square
+  let fourComparisonAnnihilator := `HodgeConjecture.GeometricHodge.Fourfold.Comparison.annihilator
+  let fourComparisonExtract := `HodgeConjecture.GeometricHodge.Fourfold.Comparison.extract
+  let fourLiftModIff := `HodgeConjecture.GeometricHodge.Fourfold.lift_mod_iff
+  let fourLift := `HodgeConjecture.GeometricHodge.Fourfold.lift
+  let fourAmbientSquare := `HodgeConjecture.GeometricHodge.Fourfold.Ambient.square
+  let fourAmbientGenerator := `HodgeConjecture.GeometricHodge.Fourfold.Ambient.generator
+  let fourSectionAllows := `HodgeConjecture.GeometricHodge.Fourfold.Section.allows
+  let fourWitnessedDifference := `HodgeConjecture.GeometricHodge.Fourfold.witnessed_difference
   let imageStatement := `HodgeConjecture.RealizationSquare.map_range_of_commutes
   let coverageStatement := `HodgeConjecture.RealizationSquare.coverage_iff_of_commutes
   let targets := [offDiagonal, imageStatement, coverageStatement, projectorLift, criterion]
@@ -392,6 +433,24 @@ run_cmd do
   checkUses pairWitness [diffAway, squareKernel, evalNatural, evalExt]
   checkUses geomCollapse [collapseAt, pairWitness]
   checkUses vanishingLift [selectedLift, separator]
+  checkUses fourDetectsIff [fourMemUndetected]
+  checkUses fourAllIff [fourDetectsIff]
+  checkUses fourRecoveryIff [residualDetect]
+  checkUses rawReading [fourMemRawRelationsIff]
+  checkUses resolvedReading [rawReading]
+  checkUses fourSectionRestrict [`HodgeConjecture.SchemeBetti.pullback]
+  checkUses fourComparisonFormula [`HodgeConjecture.OpenCycleClass.ext,
+    `HodgeConjecture.GeometricHodge.Fourfold.Comparison.projection]
+  checkUses fourComparisonSquare [fourComparisonFormula, fourComparisonAdjointApply]
+  checkUses fourComparisonAnnihilator [fourComparisonFormula,
+    `HodgeConjecture.GeometricHodge.Fourfold.Comparison.lefschetz]
+  checkUses fourComparisonExtract [fourComparisonAnnihilator, `HodgeConjecture.OpenCycleClass.ext,
+    `HodgeConjecture.GeometricHodge.Fourfold.Comparison.image]
+  checkUses fourLiftModIff [residualLift, fourRecoveryIff, fourComparisonAnnihilator]
+  checkUses fourLift [fourLiftModIff]
+  checkUses fourAmbientGenerator [kernelMap, squareKernel]
+  checkUses fourWitnessedDifference [fourComparisonExtract, fourAmbientGenerator,
+    fourExistsSeparatorReflection]
   checkUses assemble [chosenSquare, squareKernel, periods]
   checkUses geometric [assemble, positive, connected]
   checkUses geometricPiece [geometric, transfer]
@@ -498,6 +557,18 @@ run_cmd do
       atZero, comparisonZero, supportCharts, supportStatement,
       evalPair, evalNatural, evalExt, evalRep, pushVanish, collapseDescent, separator, correction,
       collapseAt, diffAway, pairWitness, geomCollapse, vanishingLift,
+      rawReading, resolvedReading,
+      fourUndetected, fourMemUndetected, fourDetects,
+      fourDetectsIff, fourAllIff, fourRecoveryIff,
+      fourRawRelations, fourMemRawRelationsIff, fourDetectsIffSplitRelations,
+      fourExistsSeparatorReflection, fourE, fourSection,
+      fourSectionRestrict, fourAmbient, fourAmbientCl,
+      fourAmbientClH, fourSectionH, fourSectionDivisor,
+      fourSurface, fourComparison, fourComparisonClH,
+      fourComparisonAdjoint, fourComparisonAdjointApply, fourComparisonFormula,
+      fourComparisonSquare, fourComparisonAnnihilator, fourComparisonExtract,
+      fourLiftModIff, fourLift, fourAmbientSquare,
+      fourAmbientGenerator, fourSectionAllows, fourWitnessedDifference,
       residualDetect, residualGrow, residualLift, selectedLift, correctLift,
       otherSquare, projectedImage, fullImage, part, obstruction, obsLift, obs,
       splitCoverage, signedProjector, signIdem, signRange, testSplit,

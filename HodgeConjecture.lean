@@ -1,5 +1,7 @@
 module
 
+public import HodgeConjecture.LinearAlgebra.RelationSequence
+public import HodgeConjecture.Realization.FourfoldSupport
 public import HodgeConjecture.Realization.GeometricAboveDimension
 public import HodgeConjecture.Realization.GeometricConnected
 public import HodgeConjecture.Realization.GeometricCollapse

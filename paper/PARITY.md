@@ -79,6 +79,34 @@ Here $r$ is an actual continuous map on complex points, $K=\ker r_*$ in homology
 | Support test | [`LD.difference_mem_ker_away` · `LD.pairing_ne_zero_of_homotopy` · `LD.at_of_collapse_and_homotopy`](../HodgeConjecture/Realization/GeometricCollapse.lean) | Maps homotopic off $W$ with different pushforwards of $\gamma$ force a nonzero pairing with $c([W])$ under local data. Its Hodge type, the collapsed kernel and the descended lifts are separate inputs. |
 | Quadric cone | [`Collapse.quadric_correction_iff` · `quadric_correction_detected` · `quadric_lift`](QUADRIC.md) | Separate check against the pinned research modules. Uses the signed ruling pair and the ruling sum. No research imports in the default build. |
 
+## §7 · Which section detects a separator?
+
+Write `F` for `GH.Fourfold` and `R` for `HodgeConjecture.Separator` in this table. In §7, $B$ is any subspace of $E$, independent of the image in §6. For the exact lift it must have Chow witnesses. The index set may be empty or infinite.
+
+| Manuscript | Lean declaration | Hypotheses and conclusion |
+|---|---|---|
+| (GD) | [`R.Detects` · `undetected` · `mem_undetected` · `detects_iff` · `all_iff`](../HodgeConjecture/LinearAlgebra/SeparatorDetection.lean) | For a perfect pairing $D\simeq E^*$ and linear tests $r_i$ on $D$, detection for $\alpha$ iff $K=B^\perp\cap\bigcap_i\ker r_i\subseteq\alpha^\perp$. Detection for all classes iff $K=0$. |
+| (9), linear form | [`R.recovery_iff`](../HodgeConjecture/LinearAlgebra/SeparatorDetection.lean) | Given $\ker r_i=M_i^\perp$ for each $i$, (GD) iff $\alpha\in B+\sum_i M_i$. Algebraic sums need only finitely many terms per class. |
+| Fourfold restriction | [`F.Section.restrict` · `Ambient` · `Comparison`](../HodgeConjecture/Realization/FourfoldDetection.lean) | $X,Y_i$ are smooth projective complex schemes of dimensions four and three. Each $g_i:Y_i\to X$ is proper over $\mathbf C$. The test is the actual degree-four `SchemeBetti.pullback` on $E$. Selecting resolutions of a specified linear system is external. |
+| Pushforward square | [`F.Comparison.adjoint` · `adjoint_apply` · `formula` · `square`](../HodgeConjecture/Realization/FourfoldDetection.lean) | Use `LocalData` in codimensions two and one, Hodge type for both maps, a symmetric perfect pairing on $E$, the upstairs pairing and a Chow map $p_i$ with the projection formula on integral divisors. Then $\mathrm{cl}_X p_i=(g_i^*)^\dagger\mathrm{cl}_i$ on the Chow quotient. |
+| (9), Chow form | [`F.Comparison.annihilator` · `F.lift_mod_iff` · `F.lift`](../HodgeConjecture/Realization/FourfoldDetection.lean) | Assume the upstairs pairing separates pullbacks and `At` in codimension one for the upstairs map. Then $M_i=\mathrm{cl}_X(\operatorname{im}p_i)$ has annihilator $\ker g_i^*$. Detection iff some $z\in\sum_i\operatorname{im}p_i$ satisfies $\mathrm{cl}_Xz-\alpha\in B$. If $B\subseteq\operatorname{im}\mathrm{cl}_X$, detection gives an exact lift. |
+| Surface selection | [`F.Comparison.extract`](../HodgeConjecture/Realization/FourfoldDetection.lean) · [`F.Section.allows` · `F.Ambient.generator`](../HodgeConjecture/Realization/FourfoldSupport.lean) | Assume each integral divisor maps to zero or a rational multiple of its integral surface image. A nonzero pullback detects such an image $W$. Its generator lies in both $\operatorname{im}p_i$ and the fixed support projector range. Include these images in any restricted family. |
+| Signed lift | [`Specialization.exists_separatorReflection`](../HodgeConjecture/LinearAlgebra/SeparatorReflection.lean) · [`F.witnessed_difference`](../HodgeConjecture/Realization/FourfoldSupport.lean) | For each ambient separator $\varphi$, represent $\varphi\vert_E$ by $\beta$. Under (GD) the reflection fixes $B$, preserves $E$ and restriction away from $W$, and gives the lift $-2\varphi(\alpha)[W]/\varphi(\mathrm{cl}_X[W])$. The two reflections need not coincide. |
+| Raw relations | [`R.rawRelations` · `mem_rawRelations_iff`](../HodgeConjecture/LinearAlgebra/RelationDetection.lean) · [`R.exists_reading` · `exists_restriction_reading`](../HodgeConjecture/LinearAlgebra/RelationSequence.lean) | Exactness at the two middle terms gives a map to $(\ker s^\vee)^*$ sending $\delta v$ to $u\mapsto u(v)$. This is canonical and injective on $\ker\mathrm{sp}$. Its extension outside that kernel is arbitrary. |
+| Splitting | [`R.detects_iff_split_relations`](../HodgeConjecture/LinearAlgebra/RelationDetection.lean) | Given the comparison of zero tests on separators, detection iff for each separator some relation has nonzero reading on its $P$ or $1-P$ component. Only the sum identity is needed. |
+| Two rulings | [`TwoRulings.component_readings` · `graph_zero` · `separator` · `chow_witness` · `detects_vertical`](RULINGS.md) | Separate Lean check at research revision `cd3501fdf1a100e59eb57b2bb77d32f954801288`. Component readings $1,-1$, total zero and Chow witness $H-2[Z_a]$. The family itself is a classical illustration. |
+
+**The next geometric input.** For primitive separators, take an isolated-singularity section $Z$ and a smoothing. With twists understood, the proposed sequence is
+
+$$
+H^3_{\mathrm{lim}}\xrightarrow{s}\bigoplus_p V_p
+ \xrightarrow{\delta} H^4(Z)\xrightarrow{\mathrm{sp}}H^4_{\mathrm{lim}} .
+$$
+
+Supply exactness, $\mathrm{sp}(\beta\vert_Z)=0$ and agreement of vanishing before and after resolution. For a reducible $Z$ take all components together in the latter comparison. Lean then constructs the raw rational reading. [Saito, Proposition 1 and Theorem 1](https://arxiv.org/pdf/0806.1461#page=2) identify the relevant Hodge test using $\mathrm{Hom}_{\mathrm{HS}}(\mathbf Q,\mathrm{Gr}^W_0 R_{Z,1})$, where $R_{Z,1}$ is the unipotent part of $\ker s^\vee$. This additional comparison, an action on that space, and a nonzero pairing for each separator still need geometric proofs. Existence of a nonzero relation alone does not imply (GD).
+
+The presentation assumes the proper Chow map and its generator law. It does not derive a pushforward for resolutions from the finite case. Classical normalization, the cup and Gysin identifications, [Lefschetz $(1,1)$](https://www.claymath.org/wp-content/uploads/2022/06/hodge.pdf#page=2) for these maps and construction of detecting divisors remain outside this formalization. No identification with the full divisor-support kernel is used. For the scope of the universal problem see [Thomas, Theorem 1.1](https://arxiv.org/pdf/math/0212216#page=1) and [Brosnan–Fang–Nie–Pearlstein, §6](https://www.math.umd.edu/~pbrosnan/Papers/gg-current.pdf#page=16).
+
 ## Verification and limits
 
 [Challenge](../Challenge.lean) states the five [configured targets](../comparator.json) using Mathlib alone. [Solution](../Solution.lean) exports the proofs. The image and coverage statements unpack the square into two idempotents and their commuting equation.
