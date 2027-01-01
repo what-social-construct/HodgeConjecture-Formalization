@@ -137,6 +137,26 @@ The [family proof](QUADRIC-FAMILY.md) uses a smooth projective surface, a smooth
 
 The formalization still needs the projective family, its graph and blowup correspondences, the projective contraction and homotopy, cycle comparisons and the two geometric source lifts. The exact sequence and transfer identities do not produce such a family for arbitrary varieties.
 
+## §10 · Extending the ruling projector
+
+[Geometric proof, construction and comparison](FINITE-COVER.md) · [Separate two-sheet calculation](INCIDENCE.md)
+
+For (13) let $S$ be Noetherian and locally of finite type over a field $k$, with the field dimension function bounded by $m$. Take a dense open $U$, any closed immersion $D\to S$ supported outside $U$, a finite $T\to S$ and $W=T\times_S T$. In the next table `FB` stands for `SchemeCycles.FiniteBoundary`. Correspondence declarations are in `Incidence`. Lean writes $BA$ as `A ≫ B`.
+
+| Step | Checked Lean declarations | Hypotheses and scope |
+|---|---|---|
+| Open Chow restriction | [`SchemeCycles.rationalChowOpenRestriction` · `rationalChowOpenRestriction_surjective`](../HodgeConjecture/Cycles/RationalChowOpenRestriction.lean) · [`rationalPrincipalRelations_map_openRestriction`](../HodgeConjecture/Cycles/PrincipalRelationLifting.lean) | Restriction descends to rational equivalence. Principal relations over the open lift by closure of the support and transport of the function. |
+| (13), vanishing | [`FB.boundary_lt` · `generic_mem` · `boundary_cycles` · `boundary_chow` · `selfProduct_boundary_chow`](../HodgeConjecture/Cycles/FiniteBoundary.lean) | The degree-$m$ rational Chow group of $W_D$ is a subsingleton. No smoothness, étaleness, surjectivity or irreducibility is required. |
+| (13), isomorphism | [`SchemeCycles.gradedOpenRestriction_injective` · `rationalChowOpenRestriction_bijective` · `rationalChowOpenEquiv` · `FB.product_restriction_bijective`](../HodgeConjecture/Cycles/TopRestriction.lean) | It suffices that the generic point of every support of degree $m$ belongs to the open. Finite pullback gives this for $W$. The proof lifts relations directly. |
+| Summands | [`Factor.projector_idem` · `Factor.summandIso` · `Factor.map_projector` · `ofLifts` · `extend` · `compare`](../HodgeConjecture/Correspondence/IncidenceExtension.lean) | From $p^2=pBAp=p$, the arrows $Ap,pB$ give an isomorphism in the Karoubi envelope. Functors preserve the formula. Two lifts through the same $p$ give isomorphic summands. |
+| Relative groups | [`Composition` · `Composition.Compatible`](../HodgeConjecture/Correspondence/Composition.lean) · [`PairOver.restrict` · `cover_bijective` · `restrict_surjective` · `extend_factor`](../HodgeConjecture/Correspondence/FiniteCover.lean) | Also take $X\to S$ quasi-compact and locally of finite type. On actual rational Chow groups in dimensions $m,m+q,m+2q$, supply unital associative bilinear compositions that commute with restriction and an open factor. The lift of $p$ is unique. |
+| (14), normalization | [`single` · `sign_idem` · `signed` · `signed_pairing` · `ofRulings` · `surface_projector`](../HodgeConjecture/Correspondence/RulingNormalization.lean) | Given an involution and $JI=a\Delta+b\tau$ with $a\ne b$, derive $A^t A=2s p^-$ for the signed arrows, $s=2(a-b)$. For a single cycle the degree pairing is an input. |
+| Surface extension | [`PairOver.surface_extension`](../HodgeConjecture/Correspondence/FiniteCover.lean) | For $q=1$ and chosen $I,J,\tau$, require $JI=\tau$ and $\tau^2=1$ only over $U$. Compatible composition gives the global formula $-I p^-J$, idempotence, restriction and the summand isomorphism. |
+| Relative equality | [`sign_ext` · `surface_eq_sign`](../HodgeConjecture/Correspondence/SignComparison.lean) | Agreement on the open implies equality for negative outputs if target exchange fixes the kernel. For the surface formula the forward incidence must intertwine the involutions. |
+| Separate split test | [`RulingIncidence.gram` · `normalized` · `columns` · `of_pairing` · `surface_pairing` · `surface_action`](INCIDENCE.md) | Checks the two-point Chow algebra, ruling columns and singular evaluations in the research environment at `cd3501fdf1a100e59eb57b2bb77d32f954801288`. The pairing matrix on the split model is supplied explicitly. |
+
+The [written proof](FINITE-COVER.md) uses refined diagonal composition, the maximal-plane scheme, the intersection numbers and the geometric action on boundary cycles. Lean still needs these constructions, their restriction laws and the Betti comparison for the family. The motive in the formal argument is a summand of the supplied category. A general realization functor and the existence of detecting families for arbitrary residual classes remain open.
+
 ## Verification and limits
 
 [Challenge](../Challenge.lean) states the five [configured targets](../comparator.json) using Mathlib alone. [Solution](../Solution.lean) exports the proofs. The image and coverage statements unpack the square into two idempotents and their commuting equation.

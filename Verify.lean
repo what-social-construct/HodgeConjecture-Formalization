@@ -79,6 +79,22 @@ import all HodgeConjecture.Realization.CorrespondenceSquare
 import all HodgeConjecture.Realization.FourfoldReconstruction
 import all HodgeConjecture.Realization.QuadricContraction
 import all HodgeConjecture.Realization.QuadricContinuity
+import all HodgeConjecture.Cycles.OpenGrading
+import all HodgeConjecture.Cycles.OpenRestrictionSurjectivity
+import all HodgeConjecture.Cycles.CoefficientRestriction
+import all HodgeConjecture.Cycles.OpenClosedBaseChange
+import all HodgeConjecture.Cycles.PrincipalDivisorRestriction
+import all HodgeConjecture.Cycles.PrincipalRelationRestriction
+import all HodgeConjecture.Cycles.ChowOpenRestriction
+import all HodgeConjecture.Cycles.RationalChowOpenRestriction
+import all HodgeConjecture.Cycles.PrincipalRelationLifting
+import all HodgeConjecture.Cycles.FiniteBoundary
+import all HodgeConjecture.Cycles.TopRestriction
+import all HodgeConjecture.Correspondence.IncidenceExtension
+import all HodgeConjecture.Correspondence.RulingNormalization
+import all HodgeConjecture.Correspondence.Composition
+import all HodgeConjecture.Correspondence.FiniteCover
+import all HodgeConjecture.Correspondence.SignComparison
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 
@@ -396,6 +412,64 @@ run_cmd do
   let gtPathSmul := `HodgeConjecture.QuadricContraction.path_smul
   let gtNormPathLe := `HodgeConjecture.QuadricContraction.norm_path_le
   let gtContinuousPath := `HodgeConjecture.QuadricContraction.continuous_path
+  let mnGradedOpenRestrictionSurjective := `HodgeConjecture.SchemeCycles.gradedOpenRestriction_surjective
+  let mnRationalChowOpenRestriction := `HodgeConjecture.SchemeCycles.rationalChowOpenRestriction
+  let mnRationalChowOpenRestrictionSurjective := `HodgeConjecture.SchemeCycles.rationalChowOpenRestriction_surjective
+  let mnExistsPrincipalRelationOpenLift := `HodgeConjecture.SchemeCycles.exists_principalRelation_openLift
+  let mnPrincipalRelationsMapOpenRestriction := `HodgeConjecture.SchemeCycles.principalRelations_map_openRestriction
+  let mnRationalPrincipalRelationsMapOpenRestriction := `HodgeConjecture.SchemeCycles.rationalPrincipalRelations_map_openRestriction
+  let mnGradedOpenRestrictionInjective := `HodgeConjecture.SchemeCycles.gradedOpenRestriction_injective
+  let mnRationalChowOpenRestrictionBijective := `HodgeConjecture.SchemeCycles.rationalChowOpenRestriction_bijective
+  let mnRationalChowOpenEquiv := `HodgeConjecture.SchemeCycles.rationalChowOpenEquiv
+  let mnBoundaryLt := `HodgeConjecture.SchemeCycles.FiniteBoundary.boundary_lt
+  let mnDegreeLe := `HodgeConjecture.SchemeCycles.FiniteBoundary.degree_le
+  let mnGenericMem := `HodgeConjecture.SchemeCycles.FiniteBoundary.generic_mem
+  let mnBoundaryCycles := `HodgeConjecture.SchemeCycles.FiniteBoundary.boundary_cycles
+  let mnBoundaryChow := `HodgeConjecture.SchemeCycles.FiniteBoundary.boundary_chow
+  let mnNoetherianOfFinite := `HodgeConjecture.SchemeCycles.FiniteBoundary.noetherian_of_finite
+  let mnSelfProductBoundaryChow := `HodgeConjecture.SchemeCycles.FiniteBoundary.selfProduct_boundary_chow
+  let mnRestrictionBijective := `HodgeConjecture.SchemeCycles.FiniteBoundary.restriction_bijective
+  let mnRestrictionBijectiveOfDense := `HodgeConjecture.SchemeCycles.FiniteBoundary.restriction_bijective_of_dense
+  let mnProductRestrictionBijective := `HodgeConjecture.SchemeCycles.FiniteBoundary.product_restriction_bijective
+  let mnFactor := `HodgeConjecture.Incidence.Factor
+  let mnFactorProjector := `HodgeConjecture.Incidence.Factor.projector
+  let mnFactorNormAssoc := `HodgeConjecture.Incidence.Factor.norm_assoc
+  let mnFactorProjectorIdem := `HodgeConjecture.Incidence.Factor.projector_idem
+  let mnFactorSource := `HodgeConjecture.Incidence.Factor.source
+  let mnFactorTarget := `HodgeConjecture.Incidence.Factor.target
+  let mnFactorSummandIso := `HodgeConjecture.Incidence.Factor.summandIso
+  let mnFactorMap := `HodgeConjecture.Incidence.Factor.map
+  let mnFactorMapProjector := `HodgeConjecture.Incidence.Factor.map_projector
+  let mnOfLifts := `HodgeConjecture.Incidence.ofLifts
+  let mnExtend := `HodgeConjecture.Incidence.extend
+  let mnCompare := `HodgeConjecture.Incidence.compare
+  let mnSign := `HodgeConjecture.Incidence.sign
+  let mnSignIdem := `HodgeConjecture.Incidence.sign_idem
+  let mnSingle := `HodgeConjecture.Incidence.single
+  let mnSigned := `HodgeConjecture.Incidence.signed
+  let mnSignedPairing := `HodgeConjecture.Incidence.signed_pairing
+  let mnOfRulings := `HodgeConjecture.Incidence.ofRulings
+  let mnSurface := `HodgeConjecture.Incidence.surface
+  let mnSurfaceProjector := `HodgeConjecture.Incidence.surface_projector
+  let mnComposition := `HodgeConjecture.Incidence.Composition
+  let mnCompositionObject := `HodgeConjecture.Incidence.Composition.Object
+  let mnCompositionCompatible := `HodgeConjecture.Incidence.Composition.Compatible
+  let mnCompositionRestrict := `HodgeConjecture.Incidence.Composition.restrict
+  let mnSide := `HodgeConjecture.Incidence.Side
+  let mnPairOver := `HodgeConjecture.Incidence.PairOver
+  let mnProjection := `HodgeConjecture.Incidence.PairOver.projection
+  let mnDegree := `HodgeConjecture.Incidence.PairOver.degree
+  let mnGrading := `HodgeConjecture.Incidence.PairOver.grading
+  let mnInclusion := `HodgeConjecture.Incidence.PairOver.inclusion
+  let mnGlobal := `HodgeConjecture.Incidence.PairOver.Global
+  let mnOverOpen := `HodgeConjecture.Incidence.PairOver.OverOpen
+  let mnRestrict := `HodgeConjecture.Incidence.PairOver.restrict
+  let mnCoverBijective := `HodgeConjecture.Incidence.PairOver.cover_bijective
+  let mnRestrictSurjective := `HodgeConjecture.Incidence.PairOver.restrict_surjective
+  let mnExtendFactor := `HodgeConjecture.Incidence.PairOver.extend_factor
+  let mnSurfaceExtension := `HodgeConjecture.Incidence.PairOver.surface_extension
+  let mnSignExt := `HodgeConjecture.Incidence.sign_ext
+  let mnSurfaceEqSign := `HodgeConjecture.Incidence.surface_eq_sign
   let imageStatement := `HodgeConjecture.RealizationSquare.map_range_of_commutes
   let coverageStatement := `HodgeConjecture.RealizationSquare.coverage_iff_of_commutes
   let targets := [offDiagonal, imageStatement, coverageStatement, projectorLift, criterion]
@@ -544,6 +618,23 @@ run_cmd do
   checkUses gtTransferReconstruct [gtTransferSign]
   checkUses gtQPath [gtScalarIdentity]
   checkUses gtContinuousPath [gtNormPathLe]
+  checkUses mnRationalChowOpenRestrictionSurjective [mnGradedOpenRestrictionSurjective]
+  checkUses mnRationalChowOpenRestrictionBijective [mnGradedOpenRestrictionInjective, mnRationalChowOpenRestrictionSurjective, mnRationalPrincipalRelationsMapOpenRestriction]
+  checkUses mnBoundaryChow [mnBoundaryCycles]
+  checkUses mnSelfProductBoundaryChow [mnBoundaryChow, mnBoundaryLt]
+  checkUses mnRestrictionBijective [mnRationalChowOpenRestrictionBijective, mnGenericMem]
+  checkUses mnRestrictionBijectiveOfDense [mnRestrictionBijective, mnBoundaryLt]
+  checkUses mnProductRestrictionBijective [mnRestrictionBijectiveOfDense]
+  checkUses mnFactorProjectorIdem [mnFactorNormAssoc]
+  checkUses mnExtend [mnOfLifts, mnFactorSummandIso]
+  checkUses mnCompare [mnFactorSummandIso]
+  checkUses mnOfRulings [mnSigned, mnSignedPairing]
+  checkUses mnSurface [mnOfRulings]
+  checkUses mnCoverBijective [mnProductRestrictionBijective]
+  checkUses mnRestrictSurjective [mnRationalChowOpenRestrictionSurjective]
+  checkUses mnExtendFactor [mnExtend, mnCoverBijective, mnRestrictSurjective]
+  checkUses mnSurfaceExtension [mnCoverBijective, mnSurfaceProjector, mnFactorProjectorIdem, mnFactorSummandIso]
+  checkUses mnSurfaceEqSign [mnSignExt, mnSignIdem]
   checkUses assemble [chosenSquare, squareKernel, periods]
   checkUses geometric [assemble, positive, connected]
   checkUses geometricPiece [geometric, transfer]
@@ -681,6 +772,26 @@ run_cmd do
       gtPathFixed, gtNormQLe, gtScalarIdentity,
       gtQPath, gtQSmul, gtASmul,
       gtPathSmul, gtNormPathLe, gtContinuousPath,
+      mnGradedOpenRestrictionSurjective, mnRationalChowOpenRestriction, mnRationalChowOpenRestrictionSurjective,
+      mnExistsPrincipalRelationOpenLift, mnPrincipalRelationsMapOpenRestriction, mnRationalPrincipalRelationsMapOpenRestriction,
+      mnGradedOpenRestrictionInjective, mnRationalChowOpenRestrictionBijective, mnRationalChowOpenEquiv,
+      mnBoundaryLt, mnDegreeLe, mnGenericMem,
+      mnBoundaryCycles, mnBoundaryChow, mnNoetherianOfFinite,
+      mnSelfProductBoundaryChow, mnRestrictionBijective, mnRestrictionBijectiveOfDense,
+      mnProductRestrictionBijective, mnFactor, mnFactorProjector,
+      mnFactorNormAssoc, mnFactorProjectorIdem, mnFactorSource,
+      mnFactorTarget, mnFactorSummandIso, mnFactorMap,
+      mnFactorMapProjector, mnOfLifts, mnExtend,
+      mnCompare, mnSign, mnSignIdem,
+      mnSingle, mnSigned, mnSignedPairing,
+      mnOfRulings, mnSurface, mnSurfaceProjector,
+      mnComposition, mnCompositionObject, mnCompositionCompatible,
+      mnCompositionRestrict, mnSide, mnPairOver,
+      mnProjection, mnDegree, mnGrading,
+      mnInclusion, mnGlobal, mnOverOpen,
+      mnRestrict, mnCoverBijective, mnRestrictSurjective,
+      mnExtendFactor, mnSurfaceExtension,
+      mnSignExt, mnSurfaceEqSign,
       residualDetect, residualGrow, residualLift, selectedLift, correctLift,
       otherSquare, projectedImage, fullImage, part, obstruction, obsLift, obs,
       splitCoverage, signedProjector, signIdem, signRange, testSplit,

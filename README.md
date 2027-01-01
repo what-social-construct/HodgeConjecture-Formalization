@@ -505,6 +505,17 @@ It is a written geometric argument with [specific steps checked in Lean](paper/P
 The global graph, blowup formulas and construction of the family are
 still outside the Lean proof.
 
+The [extension theorem](paper/FINITE-COVER.md) starts from the ruling
+cover. Lean proves vanishing of the top rational Chow group over the
+boundary and [bijectivity of restriction](HodgeConjecture/Cycles/TopRestriction.lean).
+Given compatible composition and an open factorization, it
+[extends the projector](HodgeConjecture/Correspondence/FiniteCover.lean)
+and constructs inverse arrows of the summands. The geometric proof
+builds the incidence from maximal planes and identifies the projector
+with the graph formula of §9 in relative Chow. The
+[parity table](paper/PARITY.md#10--extending-the-ruling-projector)
+records the remaining geometric inputs.
+
 ## What remains open
 
 - Compare the intrinsic point normalization with the classical

@@ -590,4 +590,68 @@ using the projective bundle formula over $S$. Then
 The first term matches evaluation on $K$. The second lifts the remainder.
 The construction uses the section and involution of this particular family.
 
+\chapterline{10}{Extending the ruling projector}
+Let $S$ be smooth quasi-projective over $\C$ of pure dimension $m$.
+Let $X\to S$ be projective flat and smooth over a dense open $U$,
+with $X$ smooth of pure dimension $m+2q$. Let $T\to S$ be finite surjective with $T$
+smooth of pure dimension $m$. Use rational
+\href{https://www.ma.imperial.ac.uk/~acorti/download/md-ich.pdf\#page=6}{relative Chow correspondences}.
+Composition intersects along the diagonal of the smooth middle space.
+Write products in function order.
+
+\topic{Extension}
+Take $A_U$ on $T_U\times_U X_U$ and $B_U$ on $X_U\times_U T_U$,
+both of dimension $m+q$. Suppose $p_U$ on $T_U\times_U T_U$
+has dimension $m$ and $p_U^2=p_U B_U A_U p_U=p_U$.
+\[
+\begin{tikzcd}[column sep=4em]
+ (T_U,p_U)\otimes\mathbb L^{\otimes q}
+   \arrow[r,shift left=3pt,"A_U p_U"] &
+ (X_U,A_U p_U B_U) \arrow[l,shift left=3pt,"p_U B_U"]
+\end{tikzcd}
+\]
+Close representatives of $A_U,B_U$. Their composite $BA$ has dimension
+$2(m+q)-(m+2q)=m$. Put $W=T\times_S T$ and $D=S\setminus U$.
+Finiteness gives $\dim W_D<m$. By
+\href{https://stacks.math.columbia.edu/tag/02RX}{localization},
+\[
+ \CH_m(W_D)=0,\qquad
+ \CH_m(W)\xrightarrow{\ \sim\ }\CH_m(W_U).                 \tag{13}
+\]
+Thus $p_U$ extends uniquely to $p$ and $p^2=pBAp=p$.
+It follows that $P=ApB$ satisfies $P^2=P$. The arrows extend
+as inverse maps of summands. The choice of $P$ can depend on the lifts.
+
+\topic{Incidence}
+For even quadrics let $T_U$ label the rulings, with exchange $\tau$.
+On the parameter space of maximal planes take the Pl\"ucker class to the
+power of the fiber dimension. Pull it back to the universal plane,
+push to $T_U\times_U X_U$ and divide by the Pl\"ucker degree.
+The resulting incidence $I$ gives one plane class per sheet.
+Write $z$ for their difference, $s=\deg z^2=2(-1)^q$,
+$p^-=(1-\tau)/2$ and $A=I(1-\tau)$. On the two sheets the columns
+$z,-z$ give
+\[
+ A^t A=2s\,p^-,\qquad B=\frac{A^t}{2s},\qquad
+ P_u=\frac{z_u\times z_u}{s}\quad(u\in U).                 \tag{14}
+\]
+Indeed $A^t A$ is the intersection matrix with diagonal $s$ and other
+entries $-s$. The geometric generic points detect every top coefficient
+in (13). Ramification over $D$ is allowed.
+
+\topic{Comparison in §9}
+Choose the lines $x_0=0,\ x_2=v x_3$ for $I$.
+Over $T_U$, the coordinate $v x_3$ makes the family constant.
+The split calculation and trace give equality of $-I p^- I^t$ and
+$(\Delta_X-\Gamma_\sigma)/2$ over $U$. Their difference is negative under
+target exchange since $\Gamma_\sigma I=I\tau$. On the cone fibers the
+$\mathbf G_m$-action $[x_0:t^2 x_1:t x_2:x_3]$ gives the identity at
+$1$ and exchange at $-1$. Thus every boundary class is fixed by rational
+equivalence. The difference vanishes in relative Chow. The common
+projector realizes the correction on $K$ in (12).
+
+The \href{https://github.com/what-social-construct/HodgeConjecture-Formalization/blob/main/paper/FINITE-COVER.md}{proof and verification record}
+separate the Lean checks of (13) and the projector algebra from the
+geometric composition, incidence and comparison arguments.
+
 \end{document}

@@ -102,6 +102,28 @@ sources:
       QUADRIC-PROJECTOR.md tests graph separation by crossed projection,
       the convolution idempotent and both actions in the research
       environment. The default build has no dependency on that checkout.
+  - title: "Open restriction of rational Chow classes and lifting of principal relations"
+    location: "https://github.com/what-social-construct/HodgeConjecture/tree/cd3501fdf1a100e59eb57b2bb77d32f954801288/HodgeConjecture/Cycles"
+    relationship: "adapts"
+    note: >-
+      Nine local modules supply restriction and lifting for the finite
+      self-product. The split incidence test in paper/INCIDENCE.md runs
+      separately against this research revision.
+  - title: "Motivic decomposition and intersection Chow groups II"
+    authors: ["Alessio Corti", "Masaki Hanamura"]
+    location: "https://www.ma.imperial.ac.uk/~acorti/download/md-ich.pdf#page=6"
+    relationship: "background"
+    note: >-
+      Section 3.1 gives the relative composition and grading conventions
+      used in the written extension theorem. Compatible composition on
+      the Chow groups remains an input to the Lean construction.
+  - title: "The Algebraic and Geometric Theory of Quadratic Forms"
+    authors: ["Richard Elman", "Nikita Karpenko", "Alexander Merkurjev"]
+    location: "https://www.math.ucla.edu/~rse/old_book/Kniga.pdf#page=308"
+    relationship: "background"
+    note: >-
+      Proposition 67.2 identifies the two middle plane classes on a
+      split even quadric and their sum.
   - title: "Local cycle classes, comparison and independent detection"
     location: "https://github.com/what-social-construct/HodgeConjecture/blob/cd3501fdf1a100e59eb57b2bb77d32f954801288/research/working/0100-geometric-criteria.md"
     relationship: "adapts"
