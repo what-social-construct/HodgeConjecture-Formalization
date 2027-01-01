@@ -56,6 +56,14 @@ sources:
       The range computation underlies the projected quotient. The
       support comparison also chooses a section in the span of the
       fundamental cycle after the geometric lift has been proved.
+  - title: "Singular homology evaluation and the quadric degeneration"
+    location: "https://github.com/what-social-construct/HodgeConjecture/tree/cd3501fdf1a100e59eb57b2bb77d32f954801288/HodgeConjecture/Realization/Betti"
+    relationship: "adapts"
+    note: >-
+      SingularHomologyEvaluation.lean is used unchanged. The separate
+      quadric example tests the correction formula on the contraction
+      to the cone. The five compared statements use neither example
+      nor singular evaluation.
   - title: "Local cycle classes, comparison and independent detection"
     location: "https://github.com/what-social-construct/HodgeConjecture/blob/cd3501fdf1a100e59eb57b2bb77d32f954801288/research/working/0100-geometric-criteria.md"
     relationship: "adapts"

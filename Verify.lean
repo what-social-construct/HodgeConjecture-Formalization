@@ -58,6 +58,9 @@ import all HodgeConjecture.LinearAlgebra.ResidualDetection
 import all HodgeConjecture.LinearAlgebra.ProjectedLift
 import all HodgeConjecture.LinearAlgebra.ReflectionProjector
 import all HodgeConjecture.Realization.GeometricRealizationSquare
+import all HodgeConjecture.Realization.Betti.SingularHomologyEvaluation
+import all HodgeConjecture.Realization.Betti.Collapse
+import all HodgeConjecture.Realization.GeometricCollapse
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 
@@ -268,6 +271,19 @@ run_cmd do
   let residualLift := `HodgeConjecture.Residual.mem_iff_lift_mod
   let selectedLift := `HodgeConjecture.GeometricHodge.LocalData.lift_mod_iff_detected
   let correctLift := `HodgeConjecture.GeometricHodge.LocalData.lift_of_detection
+  let evalPair := `HodgeConjecture.SingularHomologyEvaluation.evaluation
+  let evalNatural := `HodgeConjecture.SingularHomologyEvaluation.natural
+  let evalExt := `HodgeConjecture.SingularHomologyEvaluation.ext
+  let evalRep := `HodgeConjecture.SingularHomologyEvaluation.evaluation_represent
+  let pushVanish := `HodgeConjecture.Collapse.push_zero_iff
+  let collapseDescent := `HodgeConjecture.Collapse.descends_iff
+  let separator := `HodgeConjecture.Collapse.separator_iff
+  let correction := `HodgeConjecture.Collapse.correction_iff
+  let collapseAt := `HodgeConjecture.GeometricHodge.at_iff_cyclic_collapse
+  let diffAway := `HodgeConjecture.GeometricHodge.LocalData.difference_mem_ker_away
+  let pairWitness := `HodgeConjecture.GeometricHodge.LocalData.pairing_ne_zero_of_homotopy
+  let geomCollapse := `HodgeConjecture.GeometricHodge.LocalData.at_of_collapse_and_homotopy
+  let vanishingLift := `HodgeConjecture.GeometricHodge.LocalData.lift_mod_iff_vanishing
   let imageStatement := `HodgeConjecture.RealizationSquare.map_range_of_commutes
   let coverageStatement := `HodgeConjecture.RealizationSquare.coverage_iff_of_commutes
   let targets := [offDiagonal, imageStatement, coverageStatement, projectorLift, criterion]
@@ -367,6 +383,15 @@ run_cmd do
   checkUses residualLift [`Submodule.map_iSup]
   checkUses selectedLift [residualLift, residualDetect, squareCoverage, signRange]
   checkUses correctLift [selectedLift]
+  checkUses pushVanish [evalNatural, evalExt]
+  checkUses collapseDescent [pushVanish, evalNatural, `LinearMap.range_dualMap_eq_dualAnnihilator_ker]
+  checkUses separator [pushVanish, evalRep]
+  checkUses correction [collapseDescent]
+  checkUses collapseAt [collapseDescent, correction]
+  checkUses diffAway [`HodgeConjecture.SingularHomotopy.cohomologyPullback_eq_of_homotopy]
+  checkUses pairWitness [diffAway, squareKernel, evalNatural, evalExt]
+  checkUses geomCollapse [collapseAt, pairWitness]
+  checkUses vanishingLift [selectedLift, separator]
   checkUses assemble [chosenSquare, squareKernel, periods]
   checkUses geometric [assemble, positive, connected]
   checkUses geometricPiece [geometric, transfer]
@@ -471,6 +496,8 @@ run_cmd do
       primeThrough, factorThrough, evalChart, chooseRoots, standardLocal, localizeTest,
       smoothTest, gluePaths, smoothPaths, componentConnected, vanishOnComponent, bijectiveZero,
       atZero, comparisonZero, supportCharts, supportStatement,
+      evalPair, evalNatural, evalExt, evalRep, pushVanish, collapseDescent, separator, correction,
+      collapseAt, diffAway, pairWitness, geomCollapse, vanishingLift,
       residualDetect, residualGrow, residualLift, selectedLift, correctLift,
       otherSquare, projectedImage, fullImage, part, obstruction, obsLift, obs,
       splitCoverage, signedProjector, signIdem, signRange, testSplit,

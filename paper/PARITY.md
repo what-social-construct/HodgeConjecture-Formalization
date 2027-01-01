@@ -66,6 +66,19 @@ The two rulings in §2 illustrate the difference between (1) and full coverage. 
 | $q>d$ | [`GH.hodgeClasses_eq_bot_of_dim_lt`](../HodgeConjecture/Realization/GeometricAboveDimension.lean) · [`GH.at_of_dim_lt`](../HodgeConjecture/Realization/GeometricAboveDimension.lean) | The filtration test admits only zero. |
 | Theorem 4 | [`GH.statement_of_supports`](../HodgeConjecture.lean) | Conditional on chart data for $1\le q<d$ and period tests for $1\le q\le d$. |
 
+## §6 · Testing a class on a collapsing cycle
+
+Here $r$ is an actual continuous map on complex points, $K=\ker r_*$ in homology and $B=\operatorname{im}r^*$ in cohomology. The relevant known part in $E$ is $E\cap B$.
+
+| Manuscript | Lean declaration | Hypotheses and conclusion |
+|---|---|---|
+| Evaluation | [`SingularHomologyEvaluation.natural` · `evaluation_represent`](../HodgeConjecture/Realization/Betti/SingularHomologyEvaluation.lean) | Naturality is unconditional. Representing every dual test by a homology class uses finite Betti dimension. |
+| Descent | [`Collapse.push_zero_iff` · `Collapse.descends_iff`](../HodgeConjecture/Realization/Betti/Collapse.lean) | A cohomology class comes from the target iff it annihilates $K$. No dimension bound. |
+| Chosen class | [`Collapse.separator_iff`](../HodgeConjecture/Realization/Betti/Collapse.lean) · [`LD.lift_mod_iff_vanishing`](../HodgeConjecture/Realization/GeometricCollapse.lean) | With finite Betti dimension and local data, projected Chow recovery modulo $B$ is equivalent to detecting every vanishing homology class that sees the chosen class. |
+| (8) | [`Collapse.correction_iff`](../HodgeConjecture/Realization/Betti/Collapse.lean) · [`GH.at_iff_cyclic_collapse`](../HodgeConjecture/Realization/GeometricCollapse.lean) | For $K=\mathbf Q\gamma$, lift $E\cap B$. If $E$ pairs nontrivially with $\gamma$, also supply one realized Hodge class with nonzero pairing. Together these are necessary and sufficient for `At`. |
+| Support test | [`LD.difference_mem_ker_away` · `LD.pairing_ne_zero_of_homotopy` · `LD.at_of_collapse_and_homotopy`](../HodgeConjecture/Realization/GeometricCollapse.lean) | Maps homotopic off $W$ with different pushforwards of $\gamma$ force a nonzero pairing with $c([W])$ under local data. Its Hodge type, the collapsed kernel and the descended lifts are separate inputs. |
+| Quadric cone | [`Collapse.quadric_correction_iff` · `quadric_correction_detected` · `quadric_lift`](QUADRIC.md) | Separate check against the pinned research modules. Uses the signed ruling pair and the ruling sum. No research imports in the default build. |
+
 ## Verification and limits
 
 [Challenge](../Challenge.lean) states the five [configured targets](../comparator.json) using Mathlib alone. [Solution](../Solution.lean) exports the proofs. The image and coverage statements unpack the square into two idempotents and their commuting equation.

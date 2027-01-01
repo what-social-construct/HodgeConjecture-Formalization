@@ -432,6 +432,23 @@ detection for all Hodge classes remains open. To use a geometric
 degeneration one must also relate its differences to the available Chow
 lifts. The support reflections alone give no such degeneration.
 
+## When a degeneration supplies a collapse
+
+For a continuous collapse $r:X(\mathbf C)\to Y$, the homology classes
+killed by $r_*$ test exactly which cohomology classes come from $Y$.
+[The collapse calculation](HodgeConjecture/Realization/Betti/Collapse.lean)
+uses singular evaluation, keeping the two directions of functoriality
+distinct. When $\ker r_*=\mathbf Q\gamma$, one class $\delta=c(z)\in E$
+with $\langle\delta,\gamma\rangle\ne0$ suffices to compute the correction
+to any $\alpha\in E$. The remaining class lies in $E\cap\operatorname{im}r^*$.
+
+[The geometric criterion](HodgeConjecture/Realization/GeometricCollapse.lean)
+shows how a pair of maps homotopic off a support can certify a nonzero
+pairing with its Chow class. The [quadric check](paper/QUADRIC.md) computes
+the signed correction and the descended part on a specific degeneration.
+For general varieties one still needs suitable collapses, compatible
+algebraic witnesses of Hodge type and a proof that the descended part lifts.
+
 ## What remains open
 
 - Compare the intrinsic point normalization with the classical

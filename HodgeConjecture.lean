@@ -2,7 +2,7 @@ module
 
 public import HodgeConjecture.Realization.GeometricAboveDimension
 public import HodgeConjecture.Realization.GeometricConnected
-public import HodgeConjecture.Realization.GeometricRealizationSquare
+public import HodgeConjecture.Realization.GeometricCollapse
 public import HodgeConjecture.Realization.PointDegreeDescent
 public import HodgeConjecture.Realization.PrincipalDegrees
 

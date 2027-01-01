@@ -333,4 +333,59 @@ conjecture remains open.
 image formula, Theorem~1, the lift in Theorem~2 and descent. The parity
 table records the separate Lean checks for the geometric application.}
 
+\chapterline{6}{Testing a class on a collapsing cycle}
+
+Suppose a degeneration supplies a continuous collapse $r:X(\C)\to Y$
+to the special fiber. Set $n=2q$ and use rational coefficients. The two
+maps act in opposite directions.
+\[
+\begin{tikzcd}[column sep=4em, row sep=1.7em]
+ H^n(X(\C)) & H^n(Y) \arrow[l,"r^*"']\\
+ H_n(X(\C)) \arrow[r,"r_*"'] & H_n(Y)
+\end{tikzcd}
+\qquad
+\langle r^*w,\gamma\rangle=\langle w,r_*\gamma\rangle .
+\]
+Write $K=\ker r_*$ and $B=\im r^*$. A class belongs to $B$ exactly when
+it annihilates $K$. Indeed, a functional on homology zero on $K$ factors
+through $\im r_*$ and extends linearly to $H_n(Y)$. Rational singular
+duality realizes the extension by a class on $Y$.
+
+\topic{The chosen residual class}
+If $H^n(X(\C))$ is finite dimensional, the separators of Section 4
+annihilating $B$ are precisely evaluations on cycles $\gamma\in K$.
+For $\alpha\in E$ the residual space is $E/(E\cap B)$. To recover
+$\alpha$ modulo $B$, each $\gamma\in K$ with
+$\langle\alpha,\gamma\rangle\ne0$ must pair nontrivially with some
+$D_i$. By Section 4 this condition is also sufficient.
+
+\topic{A single vanishing line}
+Suppose $K=\Q\gamma$ and $\delta=c(z)\in E$ satisfies
+$\langle\delta,\gamma\rangle\ne0$. For each $\alpha\in E$,
+\[
+ \boxed{\quad\alpha-a\delta\in B
+ \quad\Longleftrightarrow\quad
+ a=\frac{\langle\alpha,\gamma\rangle}{\langle\delta,\gamma\rangle}.\quad}
+ \tag{8}
+\]
+The coefficient is unique. To lift $\alpha$, add $az$ to a lift of the
+remainder in $E\cap B$. If $E$ annihilates $\gamma$, only this latter
+lifting problem remains. Neither argument requires finite dimension.
+
+\topic{Finding a support}
+Assume the local inputs of Section 3. Let $g,h:X(\C)\to Z$ be homotopic on the complement of an integral
+support $W$ of codimension $q$. If $g_*\gamma\ne h_*\gamma$, a cohomology
+class $u$ on $Z$ separates them. Then $h^*u-g^*u$ pairs nontrivially
+with $\gamma$ and restricts to zero off $W$. By (5) it is a multiple of
+$c([W])$. This supplies the nonzero pairing in (8) when $c([W])\in E$.
+
+\topic{The quadric cone}
+In the \href{https://github.com/what-social-construct/HodgeConjecture/blob/cd3501fdf1a100e59eb57b2bb77d32f954801288/HodgeConjecture/Realization/Betti/QuadricVanishingCycle.lean}{quadric degeneration},
+the shrinking conjugation graph $\Gamma$ generates $K$ in degree two.
+The signed ruling difference has pairing $-2$ with $[\Gamma]$. Equation
+(8) gives the coefficient $-t_\Gamma(\alpha)/2$, where $t_\Gamma$ is
+evaluation on $[\Gamma]$. The remainder is a multiple of the ruling sum.
+The separate \href{https://github.com/what-social-construct/HodgeConjecture-Formalization/blob/main/paper/QUADRIC.md}{Lean check} uses both rulings. Existence of suitable
+collapses and algebraic witnesses for general $X$ remains open.
+
 \end{document}
