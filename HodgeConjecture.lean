@@ -1,6 +1,6 @@
 module
 
-public import HodgeConjecture.Correspondence.FiniteCover
+public import HodgeConjecture.Correspondence.GenericIncidence
 public import HodgeConjecture.Correspondence.SignComparison
 public import HodgeConjecture.LinearAlgebra.BoundaryProjector
 public import HodgeConjecture.LinearAlgebra.TransferReconstruction

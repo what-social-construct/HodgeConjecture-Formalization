@@ -93,6 +93,23 @@ $$
 
 Indeed the columns of $A$ on a split fiber are $z,-z$. The transpose pairs with these columns by intersection. The two sheets contribute $z\times z+(-z)\times(-z)$, giving $P_u=z\times z/s$. For a quadric surface $a=0$, $b=1$, $s=-2$, $JI=\tau$ and $P=-I p^-J$. The [split calculation](INCIDENCE.md) now derives the pairing from projection degrees on the entire divisor Chow group. Its specialized composition is compared with singular evaluation.
 
+## Generic tests on the cover square
+
+[Section 12](realization-square.pdf#page=12) separates three statements about $W$.
+
+1. **Descent of coefficients.** At every degree-$m$ point $s$ of $S$, choose a field extension and two distinct sections covering the points of the extended fiber of $T$. The four ordered pairs cover the points of the extended square. Write $w_{sij}$ for their images in $W$. A table $b_{sij}$ defines a unique rational top Chow class iff it is constant on pairs with the same image. Indeed, finiteness preserves the field dimension grading and the reduced closures of the degree-$m$ points form a basis. Equality of the legs as field-valued maps tests membership in the diagonal. In particular no diagonal pair and crossed pair can share an image. Invariance under $(i,j)\mapsto(1-i,1-j)$ is sufficient, and can be stronger than necessary on a split cover.
+2. **Composition on the finite square.** Let $\tau$ exchange the generic sheets. For the two residue-field maps $x,y$ of a top point, sample $C(x,x)D(x,y)+C(x,\tau x)D(\tau x,y)$. In diagram order this represents $D\circ C$. The product is defined on $W$ itself. It becomes a matrix product after evaluating on the chosen pairs. Its unit and exchange class are reduced graph cycles. If $\tau$ is a global involution, [finite pushforward by $\tau\times 1$](../HodgeConjecture/Correspondence/ExchangePushforward.lean) realizes the action of exchange in this product.
+3. **Composition through a surface family.** Suppose a bilinear associative unital composition is given on the four relative Chow groups of §10 with $q=1$. Let $F$ be the reduced graph of $\tau$. In function order the two tests in `PairOver.surface_of_generic` are
+
+$$
+ (CF)_{sij}=C_{s,1-i,j}\quad\text{for every }C,\qquad
+ (JI)_{sij}=\begin{cases}0&i=j,\\1&i\ne j.\end{cases}
+$$
+
+Apply the first test with $C$ the unit. Flipping a row of $F$ gives the diagonal, so the unit is $\Delta$. Apply it with $C=F$ to get $F^2=\Delta$. The second test identifies $JI$ with $F$ by (17). Consequently $p^- JI p^-=-p^-$ and $(-I p^-J)^2=-I p^-J$. The maps $I p^-$ and $-p^-J$ identify the two summands with the shift of §10.
+
+**Remaining geometric input.** The [graph formula on representatives](../HodgeConjecture/Correspondence/GenericIncidence.lean) suffices for the first test when $\tau$ is involutive. For the second, compare the generic coefficient of the relative composite with the intersection degree of the two restricted incidences on the split quadric. [The degree calculation](rulings/RulingFamily.lean) supplies the numerical answer over each splitting field. Constructing relative diagonal composition and proving these comparisons remain open in Lean. The top coefficient test reads reduced supports. For the smooth base and generically étale cover of §10, the extended generic points have multiplicity one. Mere coverage of points would allow nilpotents.
+
 ## Relative comparison for the family of §9
 
 Use the [specific coordinates of §9](QUADRIC-FAMILY.md), with $U=S\setminus V(f)$, $T=\{v^2=f\}$, $\tau(v)=-v$ and $\sigma(x_2)=-x_2$. Here choose the **explicit** incidence on $T\times_S X$ cut out by $x_0=0$, $x_2=v x_3$. It is a projective line bundle over $T$, hence the closure of its restriction over $U$. Put $E=(\Delta_X-\Gamma_\sigma)/2$ in $\mathrm{CH}_4(X\times_S X)$. We claim
@@ -123,4 +140,4 @@ For other families the output across the discriminant is a summand of the smooth
 
 ## Verification record
 
-The [parity table, §10](PARITY.md#10--extending-the-ruling-projector) links to the audited declarations. Lean proves the boundary vanishing and restriction isomorphism for rational Chow groups, and constructs the projector and isomorphism of summands given compatible composition. It derives the signed normalization from the sheet pairing and proves the comparison criterion from equivariance, agreement over the open and fixed boundary action. The geometric operations supplying those hypotheses, the plane family and its intersection calculation, the cone action on Chow, and the Betti identification above are written arguments. The [separate split proof](INCIDENCE.md) verifies the mixed classes, their geometric degrees and the kernel comparison for a single split surface against the pinned research checkout. It leaves the relative diagonal operation as a geometric input.
+The [parity table, §10](PARITY.md#10--extending-the-ruling-projector) and [§12](PARITY.md#12--descending-the-ruling-pairing) link to the audited declarations. Lean proves the boundary vanishing and restriction isomorphism for rational Chow groups, and constructs the projector and isomorphism of summands given compatible composition. It derives the signed normalization from the sheet pairing and proves the comparison criterion from equivariance, agreement over the open and fixed boundary action. The geometric operations supplying those hypotheses, the plane family and its intersection calculation, the cone action on Chow, and the Betti identification above are written arguments. The [separate split proof](INCIDENCE.md) verifies the mixed classes, their geometric degrees and the kernel comparison for a single split surface against the pinned research checkout. It leaves the relative diagonal operation as a geometric input.

@@ -95,6 +95,15 @@ import all HodgeConjecture.Correspondence.RulingNormalization
 import all HodgeConjecture.Correspondence.Composition
 import all HodgeConjecture.Correspondence.FiniteCover
 import all HodgeConjecture.Correspondence.SignComparison
+import all HodgeConjecture.Cycles.GeometricFiberPoints
+import all HodgeConjecture.Cycles.DoubleFiber
+import all HodgeConjecture.Cycles.GraphPoint
+import all HodgeConjecture.Cycles.TopCoordinates
+import all HodgeConjecture.Correspondence.GenericSheets
+import all HodgeConjecture.Correspondence.CoverConvolution
+import all HodgeConjecture.Correspondence.SheetDescent
+import all HodgeConjecture.Correspondence.ExchangePushforward
+import all HodgeConjecture.Correspondence.GenericIncidence
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 
@@ -470,6 +479,78 @@ run_cmd do
   let mnSurfaceExtension := `HodgeConjecture.Incidence.PairOver.surface_extension
   let mnSignExt := `HodgeConjecture.Incidence.sign_ext
   let mnSurfaceEqSign := `HodgeConjecture.Incidence.surface_eq_sign
+  let tpMemRangeIff := `HodgeConjecture.SchemeCycles.GeometricFiberPoints.mem_range_iff
+  let tpLiesOver := `HodgeConjecture.SchemeCycles.GeometricFiberPoints.lies_over
+  let tpCover := `HodgeConjecture.SchemeCycles.DoubleFiber.cover
+  let tpEmbedding := `HodgeConjecture.SchemeCycles.GraphPoint.embedding
+  let tpFst := `HodgeConjecture.SchemeCycles.GraphPoint.fst
+  let tpSnd := `HodgeConjecture.SchemeCycles.GraphPoint.snd
+  let tpMemIff := `HodgeConjecture.SchemeCycles.GraphPoint.mem_iff
+  let tpTopPointsFinite := `HodgeConjecture.SchemeCycles.TopChow.points_finite
+  let tpTopSupportsFinite := `HodgeConjecture.SchemeCycles.TopChow.supports_finite
+  let tpTopRelationsEqBot := `HodgeConjecture.SchemeCycles.TopChow.relations_eq_bot
+  let tpTopClassEquiv := `HodgeConjecture.SchemeCycles.TopChow.classEquiv
+  let tpTopCoordinates := `HodgeConjecture.SchemeCycles.TopChow.coordinates
+  let tpTopCoordinatesClass := `HodgeConjecture.SchemeCycles.TopChow.coordinates_class
+  let tpTopAtPoint := `HodgeConjecture.SchemeCycles.TopChow.atPoint
+  let tpTopAtPointClass := `HodgeConjecture.SchemeCycles.TopChow.atPoint_class
+  let tpTopExt := `HodgeConjecture.SchemeCycles.TopChow.ext
+  let tpTopReduced := `HodgeConjecture.SchemeCycles.TopChow.reduced
+  let tpTopAtPointReduced := `HodgeConjecture.SchemeCycles.TopChow.atPoint_reduced
+  let tpSheets := `HodgeConjecture.Incidence.Sheets
+  let tpSheetsPair := `HodgeConjecture.Incidence.Sheets.pair
+  let tpSheetsSquareMap := `HodgeConjecture.Incidence.Sheets.squareMap
+  let tpSheetsPairOver := `HodgeConjecture.Incidence.Sheets.pair_over
+  let tpSheetsExhaustive := `HodgeConjecture.Incidence.Sheets.exhaustive
+  let tpSheetsMemGraph := `HodgeConjecture.Incidence.Sheets.mem_graph
+  let tpRulingCover := `HodgeConjecture.Incidence.RulingCover
+  let tpGrading := `HodgeConjecture.Incidence.RulingCover.grading
+  let tpChow := `HodgeConjecture.Incidence.RulingCover.Chow
+  let tpTop := `HodgeConjecture.Incidence.RulingCover.top
+  let tpDegree := `HodgeConjecture.Incidence.RulingCover.degree
+  let tpEntry := `HodgeConjecture.Incidence.RulingCover.entry
+  let tpExt := `HodgeConjecture.Incidence.RulingCover.ext
+  let tpGraph := `HodgeConjecture.Incidence.RulingCover.graph
+  let tpDiagonal := `HodgeConjecture.Incidence.RulingCover.diagonal
+  let tpExchangeGraph := `HodgeConjecture.Incidence.RulingCover.exchangeGraph
+  let tpEntryGraph := `HodgeConjecture.Incidence.RulingCover.entry_graph
+  let tpEntryDiagonal := `HodgeConjecture.Incidence.RulingCover.entry_diagonal
+  let tpEntryExchange := `HodgeConjecture.Incidence.RulingCover.entry_exchange
+  let tpAssemble := `HodgeConjecture.Incidence.RulingCover.assemble
+  let tpEntryAssemble := `HodgeConjecture.Incidence.RulingCover.entry_assemble
+  let tpSample := `HodgeConjecture.Incidence.RulingCover.sample
+  let tpSamplePair := `HodgeConjecture.Incidence.RulingCover.sample_pair
+  let tpAlong := `HodgeConjecture.Incidence.RulingCover.along
+  let tpAlongOver := `HodgeConjecture.Incidence.RulingCover.along_over
+  let tpChangeFirst := `HodgeConjecture.Incidence.RulingCover.changeFirst
+  let tpChangeFirstOver := `HodgeConjecture.Incidence.RulingCover.changeFirst_over
+  let tpConvolution := `HodgeConjecture.Incidence.RulingCover.convolution
+  let tpEntryConvolution := `HodgeConjecture.Incidence.RulingCover.entry_convolution
+  let tpEntryExchangeLeft := `HodgeConjecture.Incidence.RulingCover.entry_exchange_left
+  let tpDiagonalLeft := `HodgeConjecture.Incidence.RulingCover.diagonal_left
+  let tpDiagonalRight := `HodgeConjecture.Incidence.RulingCover.diagonal_right
+  let tpAssociative := `HodgeConjecture.Incidence.RulingCover.associative
+  let tpProduct := `HodgeConjecture.Incidence.RulingCover.product
+  let tpExchangeSquare := `HodgeConjecture.Incidence.RulingCover.exchange_square
+  let tpNegative := `HodgeConjecture.Incidence.RulingCover.negative
+  let tpPositive := `HodgeConjecture.Incidence.RulingCover.positive
+  let tpComplementary := `HodgeConjecture.Incidence.RulingCover.complementary
+  let tpConvolutionEq := `HodgeConjecture.Incidence.RulingCover.convolution_eq
+  let tpCompatible := `HodgeConjecture.Incidence.RulingCover.Compatible
+  let tpRepresents := `HodgeConjecture.Incidence.RulingCover.Represents
+  let tpRepresentsCompatible := `HodgeConjecture.Incidence.RulingCover.represents_compatible
+  let tpDescentIff := `HodgeConjecture.Incidence.RulingCover.descent_iff
+  let tpCompatibleOfExchange := `HodgeConjecture.Incidence.RulingCover.compatible_of_exchange
+  let tpDescend := `HodgeConjecture.Incidence.RulingCover.descend
+  let tpEntryDescend := `HodgeConjecture.Incidence.RulingCover.entry_descend
+  let tpChangeFirstSquare := `HodgeConjecture.Incidence.RulingCover.changeFirst_square
+  let tpFirstIso := `HodgeConjecture.Incidence.RulingCover.firstIso
+  let tpPushFirst := `HodgeConjecture.Incidence.RulingCover.pushFirst
+  let tpExchangePush := `HodgeConjecture.Incidence.RulingCover.exchange_push
+  let tpExchangeAction := `HodgeConjecture.Incidence.PairOver.ExchangeAction
+  let tpExchangeOfPushforward := `HodgeConjecture.Incidence.PairOver.exchange_of_pushforward
+  let tpExchangeLaws := `HodgeConjecture.Incidence.PairOver.exchange_laws
+  let tpSurfaceOfGeneric := `HodgeConjecture.Incidence.PairOver.surface_of_generic
   let imageStatement := `HodgeConjecture.RealizationSquare.map_range_of_commutes
   let coverageStatement := `HodgeConjecture.RealizationSquare.coverage_iff_of_commutes
   let targets := [offDiagonal, imageStatement, coverageStatement, projectorLift, criterion]
@@ -500,13 +581,18 @@ run_cmd do
       | some (.thmInfo thm) => pure thm.value
       | some (.defnInfo defn) => pure defn.value
       | _ => throwError "Missing proof or definition of {decl}"
-    -- Lean can extract proofs from a definition into auxiliary theorems.
-    -- Inspect only the proof bodies named under and used by this declaration.
+    -- Lean can nest extracted proofs, for example the injectivity proof
+    -- inside the bijectivity proof for TopChow.classEquiv. Follow only
+    -- auxiliary theorems named under and used by this declaration.
     let mut used := body.getUsedConstants
-    for aux in body.getUsedConstants do
+    let mut next := 0
+    while next < used.size do
+      let aux := used[next]!
+      next := next + 1
       if decl.isPrefixOf aux then
         if let some (.thmInfo thm) := solution.checked.get.find? aux then
-          used := used ++ thm.value.getUsedConstants
+          for name in thm.value.getUsedConstants do
+            unless used.contains name do used := used.push name
     for dep in required do
       unless used.contains dep do
         throwError "Proof of {decl} no longer uses {dep}"
@@ -635,6 +721,30 @@ run_cmd do
   checkUses mnExtendFactor [mnExtend, mnCoverBijective, mnRestrictSurjective]
   checkUses mnSurfaceExtension [mnCoverBijective, mnSurfaceProjector, mnFactorProjectorIdem, mnFactorSummandIso]
   checkUses mnSurfaceEqSign [mnSignExt, mnSignIdem]
+  checkUses tpTopSupportsFinite [tpTopPointsFinite]
+  checkUses tpTopClassEquiv [tpTopRelationsEqBot]
+  checkUses tpTopCoordinates [tpTopSupportsFinite, tpTopClassEquiv]
+  checkUses tpSheetsExhaustive [tpMemRangeIff, tpCover]
+  checkUses tpSheetsMemGraph [tpMemIff]
+  checkUses tpExt [tpTopExt, tpSheetsExhaustive]
+  checkUses tpEntryGraph [tpTopAtPointReduced, tpSheetsMemGraph]
+  checkUses tpEntryExchange [tpEntryGraph]
+  checkUses tpEntryConvolution [tpEntryAssemble, tpSamplePair]
+  checkUses tpEntryExchangeLeft [tpEntryConvolution, tpEntryExchange]
+  checkUses tpAssociative [tpEntryConvolution, tpExt]
+  checkUses tpProduct [tpEntryConvolution, tpExt]
+  checkUses tpExchangeSquare [tpEntryConvolution, tpEntryDiagonal, tpEntryExchange]
+  checkUses tpComplementary [tpExchangeSquare, tpDiagonalLeft, tpDiagonalRight]
+  checkUses tpDescentIff [tpRepresentsCompatible, tpSheetsExhaustive, tpEntryAssemble, tpExt]
+  checkUses tpCompatibleOfExchange [tpSheetsMemGraph]
+  checkUses tpDescend [tpDescentIff, tpCompatibleOfExchange]
+  checkUses tpPushFirst [`HodgeConjecture.SchemeCycles.finitePushforward]
+  checkUses tpExchangePush [tpEntryExchangeLeft, tpTopAtPointClass,
+    `HodgeConjecture.SchemeCycles.closedImmersionPushforward_iso_apply]
+  checkUses tpExchangeOfPushforward [tpExchangePush, tpEntryExchangeLeft]
+  checkUses tpExchangeLaws [tpExt, tpEntryDiagonal, tpEntryExchange]
+  checkUses tpSurfaceOfGeneric [tpExchangeLaws, tpExt, mnSurfaceProjector,
+    mnFactorProjectorIdem, mnFactorSummandIso]
   checkUses assemble [chosenSquare, squareKernel, periods]
   checkUses geometric [assemble, positive, connected]
   checkUses geometricPiece [geometric, transfer]
@@ -792,6 +902,30 @@ run_cmd do
       mnRestrict, mnCoverBijective, mnRestrictSurjective,
       mnExtendFactor, mnSurfaceExtension,
       mnSignExt, mnSurfaceEqSign,
+      tpMemRangeIff, tpLiesOver, tpCover,
+      tpEmbedding, tpFst, tpSnd,
+      tpMemIff, tpTopPointsFinite, tpTopSupportsFinite,
+      tpTopRelationsEqBot, tpTopClassEquiv, tpTopCoordinates,
+      tpTopCoordinatesClass, tpTopAtPoint, tpTopAtPointClass,
+      tpTopExt, tpTopReduced, tpTopAtPointReduced,
+      tpSheets, tpSheetsPair, tpSheetsSquareMap,
+      tpSheetsPairOver, tpSheetsExhaustive, tpSheetsMemGraph,
+      tpRulingCover, tpGrading, tpChow,
+      tpTop, tpDegree, tpEntry,
+      tpExt, tpGraph, tpDiagonal,
+      tpExchangeGraph, tpEntryGraph, tpEntryDiagonal,
+      tpEntryExchange, tpAssemble, tpEntryAssemble,
+      tpSample, tpSamplePair, tpAlong,
+      tpAlongOver, tpChangeFirst, tpChangeFirstOver,
+      tpConvolution, tpEntryConvolution, tpEntryExchangeLeft,
+      tpDiagonalLeft, tpDiagonalRight, tpAssociative,
+      tpProduct, tpExchangeSquare, tpNegative,
+      tpPositive, tpComplementary, tpConvolutionEq,
+      tpCompatible, tpRepresents, tpRepresentsCompatible,
+      tpDescentIff, tpCompatibleOfExchange, tpDescend,
+      tpEntryDescend, tpChangeFirstSquare, tpFirstIso,
+      tpPushFirst, tpExchangePush, tpExchangeAction,
+      tpExchangeOfPushforward, tpExchangeLaws, tpSurfaceOfGeneric,
       residualDetect, residualGrow, residualLift, selectedLift, correctLift,
       otherSquare, projectedImage, fullImage, part, obstruction, obsLift, obs,
       splitCoverage, signedProjector, signIdem, signRange, testSplit,

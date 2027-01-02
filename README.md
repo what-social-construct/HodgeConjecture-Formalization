@@ -527,6 +527,16 @@ the [research revision](https://github.com/what-social-construct/HodgeConjecture
 checked out. The [parity table](paper/PARITY.md#11--from-projection-degrees-to-the-collapse)
 separates this example from the open family comparison.
 
+The [generic calculation](paper/PARITY.md#12--descending-the-ruling-pairing)
+now gives a unique top Chow class on the entire finite square for each
+compatible table of sheet coefficients. The two split degree tables give
+the reduced exchange graph and $-4p^-$. For a global involution, exchange
+acts by [finite pushforward](HodgeConjecture/Correspondence/ExchangePushforward.lean).
+The [family theorem](HodgeConjecture/Correspondence/GenericIncidence.lean)
+requires a relative composition law, its graph action and the generic
+degrees of the mixed composite. These comparisons still need a geometric
+construction in Lean.
+
 ## What remains open
 
 - Compare the intrinsic point normalization with the classical
@@ -555,7 +565,9 @@ realization square, projected obstruction, support lifts, signed differences,
 three codimension ranges, analytic connectedness, point traces, path
 invariance, finite projection, the norm and degree formulas, vanishing,
 residue descent, kernel lifting, period detection, the filtered comparison
-and the application to the rational diagonal.
+and the application to the rational diagonal. The audit also checks
+top Chow descent, convolution, finite pushforward and the conditional
+relative summand. The split quadric degrees use the separate runner above.
 
 The [Comparator configuration](comparator.json) selects the off-diagonal
 criterion, the image formula, the two-quotient criterion, the projector

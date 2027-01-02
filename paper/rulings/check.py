@@ -13,6 +13,43 @@ HERE = Path(__file__).resolve().parent
 PROOFS = ("RulingPairing", "RulingIncidence", "RulingKernel")
 
 
+# The two projects share the HodgeConjecture root. Use a private module
+# tree for this check. Imported research objects are read-only inputs.
+RELATIVE = (
+    "Cycles/GeometricFiberPoints",
+    "Cycles/DoubleFiber",
+    "Cycles/GraphPoint",
+    "Cycles/FiniteBoundary",
+    "Cycles/TopCoordinates",
+    "Correspondence/GenericSheets",
+    "Correspondence/CoverConvolution",
+    "Correspondence/SheetDescent",
+)
+
+
+def compile_relative(research, work, env):
+    src = research / ".lake/build/lib/lean/HodgeConjecture"
+    dest = Path(work) / "HodgeConjecture"
+    dest.mkdir()
+    for child in src.iterdir():
+        target = dest / child.name
+        if child.name in ("Cycles", "Correspondence"):
+            target.mkdir()
+            for item in child.iterdir():
+                if item.is_dir() or item.name.endswith((".olean", ".olean.private", ".olean.server", ".ir")):
+                    (target / item.name).symlink_to(item)
+        else:
+            target.symlink_to(child)
+    for name in RELATIVE:
+        if (src / f"{name}.olean").exists():
+            raise RuntimeError(f"Unexpected duplicate module {name}")
+        print(f"Checking {name}", flush=True)
+        subprocess.run(
+            ["lean", "-o", str(dest / f"{name}.olean"), f"HodgeConjecture/{name}.lean"],
+            cwd=HERE.parents[1], env=env, check=True
+        )
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit("Usage: python3 check.py /path/to/HodgeConjecture")
@@ -32,6 +69,8 @@ def main():
         for line in (HERE / f"{module}.lean").read_text().splitlines()
         if line.startswith("public import HodgeConjecture.")
     })
+    targets.extend(["HodgeConjecture.Cycles.FiniteGrading",
+                    "HodgeConjecture.Cycles.DimensionFunctionRestriction"])
     subprocess.run(["lake", "--no-cache", "build", *targets], cwd=research, check=True)
     path = subprocess.check_output(
         ["lake", "--no-cache", "env", "printenv", "LEAN_PATH"],
@@ -39,7 +78,8 @@ def main():
     ).strip()
     with tempfile.TemporaryDirectory(prefix="rulings-") as work:
         env = dict(os.environ, LEAN_PATH=work + os.pathsep + path)
-        for module in (*PROOFS, "VerifyRulings"):
+        compile_relative(research, work, env)
+        for module in (*PROOFS, "RulingFamily", "VerifyRulings"):
             print(f"Checking {module}", flush=True)
             subprocess.run(
                 ["lean", "-o", str(Path(work) / f"{module}.olean"), f"{module}.lean"],

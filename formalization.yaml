@@ -131,7 +131,9 @@ sources:
       The separate checks under paper/rulings use the generic fiber
       projection criterion, split double cover on Chow, two-point
       correspondence algebra, ruling realization and quadric cone
-      specialization of this research revision.
+      specialization of this research revision. The same check combines
+      the split pairing with the presentation's generic coefficients
+      on a finite cover in section 12.
   - title: "Intersecting with an invertible sheaf and push and pull"
     location: "https://stacks.math.columbia.edu/tag/0AYA"
     relationship: "background"

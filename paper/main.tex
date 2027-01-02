@@ -720,4 +720,66 @@ Every element of this kernel is $r\gamma$ and lifts to $rz$.
 In particular $c-Pc$ evaluates to zero on $\gamma$.
 The family in~\S10 still needs the relative intersection comparison in Lean.
 
+\chapterline{12}{Descending the ruling pairing}
+Can the four degrees in (15) determine a Chow class across the
+discriminant? The relevant space is the finite square $W=T\times_S T$.
+Write $H=\CH_m(W)_\Q$.
+
+\topic{Where the coefficients live}
+Let $S$ be Noetherian, locally of finite type over a field $k$,
+with $\delta(s)=\operatorname{trdeg}_k\kappa(s)\leq m$.
+Let $T\to S$ be finite. At each $s$ of degree $m$, choose a field
+extension $L_s/\kappa(s)$ and two distinct $L_s$-points $x_0,x_1$
+covering the underlying points of $T_{L_s}$. Suppose an $S$-morphism
+$\tau:T\to T$ exchanges them. No splitting is required in lower degree.
+
+Every degree-$m$ point of $W$ lies above such an $s$, by finiteness.
+After field extension its lifts are covered by the four pairs
+$(x_i,x_j)$. Write $w_{sij}$ for their images in $W$. The top supports
+are finite in number and there are no principal relations from degree
+$m+1$. Taking the coefficient of the reduced closure of $w_{sij}$ gives
+\[
+ H \ \xrightarrow{\ \sim\ }\
+ \Big\{(b_{sij})\in\prod_{\delta(s)=m}\Q^{2\times2}
+       \ \Big|\ w_{sij}=w_{srt}\ \Rightarrow\ b_{sij}=b_{srt}\Big\}. \tag{17}
+\]
+Indeed, assign the common coefficient to each closure. The diagonal
+test uses equality of field-valued maps, even when $x_0,x_1$ have
+the same image in $T$. It separates equal from unequal pairs.
+Thus invariance under simultaneous exchange suffices for descent.
+
+\topic{Product and graph}
+Use diagram order for $C*D$ (first $C$, then $D$).
+For $w$ of degree $m$ let $x,y:\operatorname{Spec}\kappa(w)\to T$
+be the two maps of the residue point. Define the coefficient at $w$ by
+\[
+ (C*D)(x,y)=C(x,x)D(x,y)+C(x,\tau x)D(\tau x,y).
+\]
+All four pairs come from morphisms on $W$. No global labeling
+of the sheets enters the formula. In (17) it becomes matrix
+multiplication with the source as row index. This proves associativity
+and the two unit laws for the reduced diagonal $\Delta$. For the reduced graph $F$ of $\tau$,
+\[
+ F*F=\Delta,\qquad p^\pm=(\Delta\pm F)/2,\qquad
+ G_I=F,\qquad G_A=-4p^- .                                  \tag{18}
+\]
+Here $G_I,G_A$ descend the unsigned and signed pairings of \S11
+over each $L_s$. Their diagonal and crossed entries are $(0,1)$ and
+$(-2,2)$ respectively. The two projectors are complementary.
+If $\tau^2=1$ globally, $F*C=(\tau\times 1)_*C$ by finite pushforward.
+
+\topic{The family comparison}
+Return to function order as in \S10. Given a relative composition law
+and incidences $I:T\to X$, $J:X\to T$, it suffices to check
+\[
+ (CF)_{sij}=C_{s,1-i,j}\quad(C\in H),\qquad
+ (JI)_{sij}=B_{L_s}(I_i,I_j),\quad (I_0,I_1)=(D_1,D_2).
+\]
+Apply the first test to the relative unit and to $F$ to recover
+the unit $\Delta$ and $F^2=\Delta$. The second gives $JI=F$.
+Thus $-I p^-J$ cuts out a summand isomorphic to the sign summand
+with the degree shift of \S10. The
+\href{https://github.com/what-social-construct/HodgeConjecture-Formalization/blob/main/paper/FINITE-COVER.md}{geometric comparison}
+still requires the graph and intersection formulas for this composition.
+Coefficient evaluation alone does not compute scheme multiplicities.
 \end{document}

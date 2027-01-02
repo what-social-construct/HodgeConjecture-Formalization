@@ -175,6 +175,25 @@ All entries use the namespace `HodgeConjecture.RulingDegree`. The [separate runn
 
 The [classical projection formula](https://stacks.math.columbia.edu/tag/0AYA) identifies the pairing with ordinary intersection degree in the written proof. A general refined-intersection construction in Lean, the identification of its composite with these four degrees, and the passage from a split surface to an arbitrary family remain separate.
 
+## §12 · Descending the ruling pairing
+
+[Manuscript](realization-square.pdf#page=12) · [Geometric comparison](FINITE-COVER.md#generic-tests-on-the-cover-square) · [Split model](INCIDENCE.md#descent-of-the-two-degree-tables)
+
+Let $S$ be Noetherian and locally of finite type over $k$, with $\delta(s)=\operatorname{trdeg}_k\kappa(s)\le m$. Let $T\to S$ be finite and $W=T\times_S T$. At each $s$ of degree $m$, choose a field over $\kappa(s)$ and two distinct points over this field whose sections cover the underlying points of the extended fiber. An $S$-endomorphism $\tau$ of $T$ must exchange these points. The hypotheses allow different splitting fields, coincident images in $T$, ramification in lower degree and an empty set of top points. Write $H=\mathrm{CH}_m(W)_{\mathbf Q}$. The declarations below use `SchemeCycles` for cycles and `Incidence` for correspondences.
+
+| Step | Checked Lean declarations | Hypotheses and scope |
+|---|---|---|
+| Top Chow | [`TopChow.relations_eq_bot` · `classEquiv` · `coordinates` · `atPoint_class` · `ext`](../HodgeConjecture/Cycles/TopCoordinates.lean) | On any Noetherian scheme with grading bounded by $m$, the cycle map in degree $m$ is an isomorphism. Coordinates on the finite set of degree-$m$ integral supports are unrestricted. |
+| Pairs | [`GeometricFiberPoints.mem_range_iff`](../HodgeConjecture/Cycles/GeometricFiberPoints.lean) · [`DoubleFiber.cover`](../HodgeConjecture/Cycles/DoubleFiber.lean) · [`Sheets.exhaustive` · `RulingCover.ext`](../HodgeConjecture/Correspondence/GenericSheets.lean) | Every point of $W$ of degree $m$ occurs as the image of an ordered pair. All four readings over every top point jointly detect equality in $H$. |
+| Graphs | [`GraphPoint.mem_iff`](../HodgeConjecture/Cycles/GraphPoint.lean) · [`Sheets.mem_graph` · `RulingCover.entry_diagonal` · `entry_exchange`](../HodgeConjecture/Correspondence/GenericSheets.lean) | Test the two field-valued morphisms. The reduced diagonal and exchange graph have entries $[i=j]$ and $[i\ne j]$. |
+| (17) | [`RulingCover.descent_iff` · `compatible_of_exchange` · `entry_descend`](../HodgeConjecture/Correspondence/SheetDescent.lean) | A table comes from a unique class in $H$ iff entries with the same image point in $W$ agree. Simultaneous exchange invariance suffices. |
+| (18), cover | [`RulingCover.entry_convolution` · `product` · `associative` · `exchange_square` · `complementary` · `convolution_eq`](../HodgeConjecture/Correspondence/CoverConvolution.lean) | Bilinear convolution on $H$ uses the two possible middle maps. The reduced diagonal is the unit. Both projectors are idempotent, both cross products vanish and their sum is the unit. The product is independent of the splitting for a fixed $\tau$. |
+| Graph action | [`RulingCover.pushFirst` · `exchange_push`](../HodgeConjecture/Correspondence/ExchangePushforward.lean) | Assuming $\tau^2=1$ on $T$, the actual finite pushforward by $\tau\times 1$ on homogeneous cycles gives left exchange convolution in diagram order. |
+| (18), degrees | [`RulingDegree.unsignedGram_eq` · `signedGram_eq` · `represents_unsigned_iff` · `represents_signed_iff` · `normalized`](rulings/RulingFamily.lean) | The separate §11 check applies both split degree rules over the chosen fields in Lean's `Type`. The unique classes on $W$ are $F$ and $-4p^-$. The normalized signed class is idempotent. |
+| Family summand | [`PairOver.exchange_of_pushforward` · `exchange_laws` · `surface_of_generic`](../HodgeConjecture/Correspondence/GenericIncidence.lean) | For $q=1$, supply a composition on the four relative Chow groups, $I,J$, the source flip for $CF$ and the unsigned entries of $JI$. Then the unit is $\Delta$, $F^2=\Delta$, $JI=F$, $p^-$ and $-I p^- J$ are idempotents and their Karoubi summands are isomorphic. |
+
+The coefficient construction uses **reduced** graph cycles. The identification with fundamental multiplicities and flat generic restriction needs geometric hypotheses such as the smooth base and generically étale cover of §10. For the family one still needs the relative composition, its graph formula and the generic intersection comparison for the chosen incidences. No detection or lifting theorem for arbitrary Hodge directions follows from this example.
+
 ## Verification and limits
 
 [Challenge](../Challenge.lean) states the five [configured targets](../comparator.json) using Mathlib alone. [Solution](../Solution.lean) exports the proofs. The image and coverage statements unpack the square into two idempotents and their commuting equation.

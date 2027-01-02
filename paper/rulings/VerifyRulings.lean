@@ -3,6 +3,7 @@ module
 import all RulingPairing
 import all RulingIncidence
 import all RulingKernel
+import all RulingFamily
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 
@@ -60,7 +61,22 @@ run_cmd do
   checkUses `kernel_eq_projected [`commutes, `realize_signed, `correction_signed,
     `HodgeConjecture.QuadricSpecialization.sp_kernel]
   checkUses `projected_images [`kernel_eq_projected]
+  checkUses `unsignedTable [`pairing, `sheet, `unsigned]
+  checkUses `signedTable [`pairing, `sheet, `signed]
+  checkUses `unsignedGram [`HodgeConjecture.Incidence.RulingCover.descend]
+  checkUses `signedGram [`HodgeConjecture.Incidence.RulingCover.descend]
+  checkUses `unsignedGram_eq [`unsignedTable_eq, `HodgeConjecture.Incidence.RulingCover.entry_descend,
+    `HodgeConjecture.Incidence.RulingCover.entry_exchange]
+  checkUses `signedGram_eq [`signedTable_eq, `HodgeConjecture.Incidence.RulingCover.entry_descend,
+    `HodgeConjecture.Incidence.RulingCover.entry_diagonal,
+    `HodgeConjecture.Incidence.RulingCover.entry_exchange]
+  checkUses `represents_unsigned_iff [`unsignedGram_eq]
+  checkUses `represents_signed_iff [`signedGram_eq]
+  checkUses `normalized [`signedGram_eq, `HodgeConjecture.Incidence.RulingCover.complementary]
   let names : List Name := [
+    `unsignedTable, `signedTable, `unsignedTable_eq, `signedTable_eq,
+    `unsignedGram, `signedGram, `unsignedGram_eq, `signedGram_eq,
+    `represents_unsigned_iff, `represents_signed_iff, `normalized,
     `killsPrincipal_fst, `fst_first, `fst_second, `snd_first,
     `snd_second, `Divisors, `killsPrincipal_snd, `d₁,
     `d₂, `d₁_class, `d₂_class, `d₁_first,
