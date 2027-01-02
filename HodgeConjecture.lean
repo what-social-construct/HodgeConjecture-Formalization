@@ -1,6 +1,6 @@
 module
 
-public import HodgeConjecture.Correspondence.MovedIncidence
+public import HodgeConjecture.Correspondence.RulingTranspose
 public import HodgeConjecture.Correspondence.SignComparison
 public import HodgeConjecture.LinearAlgebra.BoundaryProjector
 public import HodgeConjecture.LinearAlgebra.TransferReconstruction

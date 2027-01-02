@@ -796,14 +796,20 @@ Each is a $\mathbf P^1$-bundle over $T$. Regard $I$ as a correspondence
 from $T$ to $X$ and $J$ as one from $X$ to $T$.
 
 \topic{Why the move preserves the class}
-On $T\times_S X$ put $a=x_2-wx_3$ and $b=x_2+wx_3$. Then
-$ab=x_0x_1$. The sections $a$ and $x_1$ have the same twist. Write
-$K=\{x_1=a=0\}$. Their divisors are $I+K$ and $K+J$, respectively,
-after putting the cover first in both products. Each component occurs
-once on the smooth generic quadric. Both sections cut curves on every
-fiber, so neither has a vertical divisor. In particular, the doubled
-line over the branch divisor has codimension two in the total space. Thus
-$\operatorname{div}(a/x_1)=I-J$ in this ordering, so $J=I^t$ in Chow.
+On $X\times_S T$ put $x=x_0$, $y=x_1$, $a=x_2-wx_3$ and $b=x_2+wx_3$.
+Since $a,y$ have the same twist, $a/y$ is a rational function.
+The equation $ab=xy$ gives an identity of ideals
+\[
+ y\,\mathcal I_{I^t}=(ya,yx)=(ay,ab)=a\,\mathcal I_J.
+\]
+At each prime divisor take colengths in its local ring $R$. For
+$r\ne0$ we have $\ell(R/rH)=\ell(R/H)+\ell(R/(r))$ by multiplication
+by $r$. Thus at each prime divisor $D$, including those over the branch,
+\[
+ \operatorname{ord}_D(a/y)=\ell(R/\mathcal I_{I^t,D})-\ell(R/\mathcal I_{J,D})
+ =\mathbf 1_{D=I^t}-\mathbf 1_{D=J}.
+\]
+Hence $\operatorname{div}(a/y)=I^t-J$ and $J=I^t$ in Chow.
 
 \topic{The intersection}
 On $Z=I\times_X J$ we have $x_0=x_1=0$ and $x_2=v x_3$.
@@ -837,12 +843,11 @@ the maps $I p^-$ and $-p^-J$ compose to $p^-$ on the cover and
 to $P$ on the family.
 
 \topic{What Lean checks}
-The \repo{HodgeConjecture/Correspondence/MovedIncidence.lean}
-proves the affine calculation and glues supplied local charts.
-For reduced $T$, the generic stalk lengths and pushforward degrees
-are one. This proves $e_*[Z]=F$.
-The construction of the projective charts and the divisor identity
-remain written steps. Given the graph action and the proper-intersection
-rule for the chosen composition, Lean obtains the sign summand
-of \S12 without using $J=I^t$.
+The \href{https://github.com/what-social-construct/HodgeConjecture-Formalization/blob/main/HodgeConjecture/Correspondence/RulingTranspose.lean}{transpose theorem}
+proves $J=I^t$ for integral incidences with prime images on an integral
+return product, given the grading and compatible charts in codimension one.
+The \href{https://github.com/what-social-construct/HodgeConjecture-Formalization/blob/main/HodgeConjecture/Correspondence/MovedIncidence.lean}{intersection calculation}
+proves $e_*[Z]=F$ from the meeting charts and reducedness of $T$.
+Constructing the projective charts remains open in Lean. The sign summand
+also requires the graph and proper-intersection rules for composition.
 \end{document}

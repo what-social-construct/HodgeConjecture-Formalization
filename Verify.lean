@@ -112,6 +112,14 @@ import all HodgeConjecture.Correspondence.RulingCharts
 import all HodgeConjecture.Correspondence.TopMultiplicity
 import all HodgeConjecture.Correspondence.RulingImage
 import all HodgeConjecture.Correspondence.MovedIncidence
+import all HodgeConjecture.Correspondence.IdealOrder
+import all HodgeConjecture.Correspondence.PrincipalMove
+import all HodgeConjecture.Correspondence.PrimeGerm
+import all HodgeConjecture.Correspondence.PrimePush
+import all HodgeConjecture.Correspondence.PrimeLines
+import all HodgeConjecture.Correspondence.RulingRatio
+import all HodgeConjecture.Correspondence.RulingDivisor
+import all HodgeConjecture.Correspondence.RulingTranspose
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 
@@ -120,7 +128,8 @@ geometric specialization in the proof environment. -/
 
 open Lean Elab Command
 
--- The dependency audit now visits over 300 names in one command.
+-- The combined dependency and axiom audit visits over 600 declarations.
+set_option maxHeartbeats 400000 in
 set_option maxRecDepth 4096 in
 run_cmd do
   let challenge ← liftIO <| importModules #[{ module := `Challenge }] {}
@@ -663,6 +672,57 @@ run_cmd do
   let rmOutgoing := `HodgeConjecture.Incidence.PairOver.outgoing
   let rmReturning := `HodgeConjecture.Incidence.PairOver.returning
   let rmSurfaceOfMoved := `HodgeConjecture.Incidence.PairOver.surface_of_moved
+  let dvLengthQuotientPrincipalMul := `HodgeConjecture.SchemeCycles.length_quotient_principal_mul
+  let dvLocalOrderIdealRatio := `HodgeConjecture.SchemeCycles.localOrder_ideal_ratio
+  let dvPrimeGerm := `HodgeConjecture.SchemeCycles.primeGerm
+  let dvPrimeGermSelf := `HodgeConjecture.SchemeCycles.primeGerm_self
+  let dvPrimeGermEqTop := `HodgeConjecture.SchemeCycles.primeGerm_eq_top
+  let dvPrimeGermEq := `HodgeConjecture.SchemeCycles.primeGerm_eq
+  let dvPrimeGermLength := `HodgeConjecture.SchemeCycles.primeGerm_length
+  let dvPrimeClass := `HodgeConjecture.SchemeCycles.primeClass
+  let dvAmbientDivisorRelation := `HodgeConjecture.SchemeCycles.ambient_divisor_relation
+  let dvPrimeClassEqOfDivisor := `HodgeConjecture.SchemeCycles.primeClass_eq_of_divisor
+  let dvFundamentalIntegral := `HodgeConjecture.SchemeCycles.TopChow.fundamental_integral
+  let dvClosedClassEqPrimeClass := `HodgeConjecture.SchemeCycles.TopChow.closedClass_eq_primeClass
+  let dvA := `HodgeConjecture.Incidence.RulingEquations.a
+  let dvB := `HodgeConjecture.Incidence.RulingEquations.b
+  let dvAbEqXy := `HodgeConjecture.Incidence.RulingEquations.ab_eq_xy
+  let dvANeZero := `HodgeConjecture.Incidence.RulingEquations.a_ne_zero
+  let dvYNeZero := `HodgeConjecture.Incidence.RulingEquations.y_ne_zero
+  let dvAtRoot := `HodgeConjecture.Incidence.RulingEquations.atRoot
+  let dvAtRootApply := `HodgeConjecture.Incidence.RulingEquations.atRoot_apply
+  let dvAtRootSurjective := `HodgeConjecture.Incidence.RulingEquations.atRoot_surjective
+  let dvKerAtRoot := `HodgeConjecture.Incidence.RulingEquations.ker_atRoot
+  let dvRestrictLeft := `HodgeConjecture.Incidence.RulingEquations.restrictLeft
+  let dvRestrictRight := `HodgeConjecture.Incidence.RulingEquations.restrictRight
+  let dvRestrictLeftSurjective := `HodgeConjecture.Incidence.RulingEquations.restrictLeft_surjective
+  let dvRestrictRightSurjective := `HodgeConjecture.Incidence.RulingEquations.restrictRight_surjective
+  let dvRestrictLeftY := `HodgeConjecture.Incidence.RulingEquations.restrictLeft_y
+  let dvRestrictRightX := `HodgeConjecture.Incidence.RulingEquations.restrictRight_x
+  let dvKerRestrictLeft := `HodgeConjecture.Incidence.RulingEquations.ker_restrictLeft
+  let dvKerRestrictRight := `HodgeConjecture.Incidence.RulingEquations.ker_restrictRight
+  let dvYNotMemLeftLine := `HodgeConjecture.Incidence.RulingEquations.y_notMem_leftLine
+  let dvXNotMemRightLine := `HodgeConjecture.Incidence.RulingEquations.x_notMem_rightLine
+  let dvIsPrimeLeftLine := `HodgeConjecture.Incidence.RulingEquations.isPrime_leftLine
+  let dvIsPrimeRightLine := `HodgeConjecture.Incidence.RulingEquations.isPrime_rightLine
+  let dvIdealIdentity := `HodgeConjecture.Incidence.RulingMove.ideal_identity
+  let dvChart := `HodgeConjecture.Incidence.RulingMove.Chart
+  let dvChartOfLines := `HodgeConjecture.Incidence.RulingMove.Chart.ofLines
+  let dvChartAgree := `HodgeConjecture.Incidence.RulingMove.Chart.Agree
+  let dvChartBalanced := `HodgeConjecture.Incidence.RulingMove.Chart.balanced
+  let dvChartMemGeneric := `HodgeConjecture.Incidence.RulingMove.Chart.mem_generic
+  let dvChartGermNeZero := `HodgeConjecture.Incidence.RulingMove.Chart.germ_ne_zero
+  let dvChartRatio := `HodgeConjecture.Incidence.RulingMove.Chart.ratio
+  let dvChartRatioGerm := `HodgeConjecture.Incidence.RulingMove.Chart.ratio_germ
+  let dvChartRatioEq := `HodgeConjecture.Incidence.RulingMove.Chart.ratio_eq
+  let dvOrder := `HodgeConjecture.Incidence.RulingMove.order
+  let dvCovers := `HodgeConjecture.Incidence.RulingMove.Covers
+  let dvDivisor := `HodgeConjecture.Incidence.RulingMove.divisor
+  let dvChow := `HodgeConjecture.Incidence.RulingMove.chow
+  let dvClosedClassEq := `HodgeConjecture.Incidence.RulingMove.closedClass_eq
+  let dvTransposed := `HodgeConjecture.Incidence.PairOver.transposed
+  let dvTransposedBound := `HodgeConjecture.Incidence.PairOver.transposed_bound
+  let dvReturningEqTranspose := `HodgeConjecture.Incidence.PairOver.returning_eq_transpose
   let imageStatement := `HodgeConjecture.RealizationSquare.map_range_of_commutes
   let coverageStatement := `HodgeConjecture.RealizationSquare.coverage_iff_of_commutes
   let targets := [offDiagonal, imageStatement, coverageStatement, projectorLift, criterion]
@@ -903,6 +963,45 @@ run_cmd do
   checkUses rmOutgoing [rmClosedClass]
   checkUses rmReturning [rmClosedClass]
   checkUses rmSurfaceOfMoved [rmMovedProductEq, tpSurfaceOfGeneric, tpEntryExchange]
+  checkUses dvLengthQuotientPrincipalMul [`Module.length_eq_add_of_exact,
+    `Ideal.mulQuot_injective, `Ideal.exact_mulQuot_quotOfMul]
+  checkUses dvLocalOrderIdealRatio [dvLengthQuotientPrincipalMul,
+    `HodgeConjecture.SchemeCycles.localOrder_fraction,
+    `HodgeConjecture.SchemeCycles.principalQuotient_length_ne_top]
+  checkUses dvPrimeGermSelf [`IsLocalization.AtPrime.map_eq_maximalIdeal]
+  checkUses dvPrimeGermEqTop [`Ideal.eq_top_of_isUnit_mem]
+  checkUses dvPrimeGermEq [dvPrimeGermSelf, dvPrimeGermEqTop]
+  checkUses dvPrimeGermLength [dvPrimeGermEq, `Module.length_eq_one_iff]
+  checkUses dvAmbientDivisorRelation [`HodgeConjecture.SchemeCycles.principalDivisor_iso]
+  checkUses dvPrimeClassEqOfDivisor [dvAmbientDivisorRelation,
+    `HodgeConjecture.SchemeCycles.rationalClassMap_principalRelation,
+    `HodgeConjecture.SchemeCycles.cyclesOfDegreeRationalize_single]
+  checkUses dvFundamentalIntegral [rmFundamentalEq]
+  checkUses dvClosedClassEqPrimeClass [dvFundamentalIntegral,
+    `HodgeConjecture.SchemeCycles.finitePushforward_eq_closedImmersionPushforward,
+    `HodgeConjecture.SchemeCycles.closedImage_pointSupport]
+  checkUses dvAbEqXy [rmEqCoordinateEquations]
+  checkUses dvYNeZero [rmEqYRegular]
+  checkUses dvRestrictLeftSurjective [dvAtRootSurjective, rmEqLeftSurjective]
+  checkUses dvRestrictRightSurjective [dvAtRootSurjective, rmEqRightSurjective]
+  checkUses dvKerRestrictLeft [dvKerAtRoot, rmEqKerLeft]
+  checkUses dvKerRestrictRight [dvKerAtRoot, rmEqKerRight]
+  checkUses dvYNotMemLeftLine [dvKerRestrictLeft, dvRestrictLeftY]
+  checkUses dvXNotMemRightLine [dvKerRestrictRight, dvRestrictRightX]
+  checkUses dvIsPrimeLeftLine [dvKerRestrictLeft, `RingHom.ker_isPrime]
+  checkUses dvIsPrimeRightLine [dvKerRestrictRight, `RingHom.ker_isPrime]
+  checkUses dvChartOfLines [dvAbEqXy, dvANeZero, dvYNeZero,
+    dvKerRestrictLeft, dvKerRestrictRight]
+  checkUses dvChartBalanced [dvIdealIdentity, `Ideal.map_mul]
+  checkUses dvChartRatioGerm [`HodgeConjecture.SchemeCycles.sectionToFunctionField_through_stalk]
+  checkUses dvChartRatioEq [`TopCat.Presheaf.germ_res_apply, dvChartGermNeZero]
+  checkUses dvOrder [dvPrimeGermLength, dvLocalOrderIdealRatio, dvChartBalanced,
+    dvChartRatioGerm, `HodgeConjecture.SchemeCycles.divisorPoint_stalkKrullDimLE]
+  checkUses dvDivisor [dvOrder, dvChartRatioEq, `HodgeConjecture.SchemeCycles.principalDivisor_apply]
+  checkUses dvChow [dvPrimeClassEqOfDivisor, dvDivisor]
+  checkUses dvClosedClassEq [dvChow, dvClosedClassEqPrimeClass]
+  checkUses dvTransposed [`CategoryTheory.Limits.pullbackSymmetry]
+  checkUses dvReturningEqTranspose [dvClosedClassEq, dvTransposedBound]
   checkUses assemble [chosenSquare, squareKernel, periods]
   checkUses geometric [assemble, positive, connected]
   checkUses geometricPiece [geometric, transfer]
@@ -1119,6 +1218,23 @@ run_cmd do
       rmMiddleLeft, rmMiddleRight, rmMeeting,
       rmEndpoints, rmMovedProduct, rmMovedProductEq,
       rmOutgoing, rmReturning, rmSurfaceOfMoved,
+      dvLengthQuotientPrincipalMul, dvLocalOrderIdealRatio, dvPrimeGerm,
+      dvPrimeGermSelf, dvPrimeGermEqTop, dvPrimeGermEq,
+      dvPrimeGermLength, dvPrimeClass, dvAmbientDivisorRelation,
+      dvPrimeClassEqOfDivisor, dvFundamentalIntegral, dvClosedClassEqPrimeClass,
+      dvA, dvB, dvAbEqXy,
+      dvANeZero, dvYNeZero, dvAtRoot,
+      dvAtRootApply, dvAtRootSurjective, dvKerAtRoot,
+      dvRestrictLeft, dvRestrictRight, dvRestrictLeftSurjective,
+      dvRestrictRightSurjective, dvRestrictLeftY, dvRestrictRightX,
+      dvKerRestrictLeft, dvKerRestrictRight, dvYNotMemLeftLine,
+      dvXNotMemRightLine, dvIsPrimeLeftLine, dvIsPrimeRightLine,
+      dvIdealIdentity, dvChart, dvChartOfLines,
+      dvChartAgree, dvChartBalanced, dvChartMemGeneric,
+      dvChartGermNeZero, dvChartRatio, dvChartRatioGerm,
+      dvChartRatioEq, dvOrder, dvCovers,
+      dvDivisor, dvChow, dvClosedClassEq,
+      dvTransposed, dvTransposedBound, dvReturningEqTranspose,
       residualDetect, residualGrow, residualLift, selectedLift, correctLift,
       otherSquare, projectedImage, fullImage, part, obstruction, obsLift, obs,
       splitCoverage, signedProjector, signIdem, signRange, testSplit,

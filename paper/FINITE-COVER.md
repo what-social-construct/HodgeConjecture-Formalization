@@ -119,21 +119,45 @@ $$
  J_w=\{x_1=0,\ x_2=-w x_3\}.
 $$
 
-**Moving the transpose.** Put the cover first in both mixed products. On $T\times_S X$ write $a=x_2-wx_3$, $b=x_2+wx_3$ and $K=\{x_1=a=0\}$. Both $w x_3$ and $x_2$ have the same twist as $x_1$, so $a/x_1$ is a global rational function. On each component the identity $ab=x_0x_1$ gives
+**Moving the transpose.** Write both incidences on the return product $Y=X\times_S T$. In local frames put $x=x_0$, $y=x_1$, $z=x_2$, $t=x_3$, $a=z-wt$ and $b=z+wt$. The sections $a,y$ have the same twist. On an overlap their representatives change by a common unit, so $a_i y_j=a_j y_i$. This gives one rational function $a/y$ on $Y$.
+
+For the family of §9, $f$ has order one on the branch divisor, so it is nonsquare over the function field of $S$. The double cover is integral since its coordinate rings on trivializing affines are free over the base rings and inject into the generic quadratic field. Over an integral trivializing affine of $T$ with ring $R$, the homogeneous ring
 
 $$
- \operatorname{div}(a)=I+K,\qquad
- \operatorname{div}(x_1)=K+J,\qquad
- \operatorname{div}(a/x_1)=I-J .
+R[x,y,z,t]/(xy-(z-wt)(z+wt))
 $$
 
-The first two divisors are divisors of sections. The two lines in each are distinct with multiplicity one at the generic point of the cover. Every fiber of each divisor has dimension one. Consequently the loci over the branch divisor have codimension at least two in the total space, even where the fiber has a doubled line. There are no additional vertical terms. After transposition $J=I^t$ in Chow.
+embeds in $R[x,x^{-1},z,t]$ by eliminating $y$. Indeed reduction modulo $x$ takes the relation to a nonzero polynomial over a domain, so $x$ is regular in the quotient. These integral charts share a generic point. Thus $Y$ is integral of dimension $m+2$. The subschemes $I^t$ and $J$ are projective line bundles over $T$, hence prime divisors. The opens where $x$, $y$ or $t$ is nonzero cover the quadric by its equation. On $t=1$ the two restrictions to lines are $x=0,z=w$ and $y=0,z=-w$. On every chart the equation gives
+
+$$
+y\,\mathcal I_{I^t}=y(a,x)=(ya,yx)=(ay,ab)=a(y,b)=a\,\mathcal I_J .
+$$
+
+At the generic point of a prime divisor $D$, write $A=\mathcal O_{Y,D}$. For a nonzero $r$ and an ideal $H$ of finite colength, use
+
+$$
+0\longrightarrow A/H \xrightarrow{\ \cdot r\ } A/rH
+\longrightarrow A/(r)\longrightarrow 0.
+$$
+
+Apply this twice to the common ideal. For a prime divisor $E$ the stalk of its ideal at $D$ is maximal if $D=E$ and the unit ideal otherwise. Subtracting lengths gives
+
+$$
+\operatorname{ord}_D(a/y)
+=\ell(A/(a))-\ell(A/(y))
+=\ell(A/\mathcal I_{I^t,D})-\ell(A/\mathcal I_{J,D})
+=\mathbf 1_{D=I^t}-\mathbf 1_{D=J}.
+$$
+
+This computes every coefficient, including those over the branch. Therefore $\operatorname{div}_Y(a/y)=[I^t]-[J]$ as integral cycles and $J=I^t$ in rational Chow.
 
 **Computing the meeting.** The incidence spaces are smooth projective line bundles over $T$. On $Z=I\times_X J$, the two vanishing coordinates and $x_2=v x_3$ imply that $x_3$ locally generates the unit ideal. On this chart, trivializing $L$ over $\operatorname{Spec}R$, use $x=x_0/x_3$, $y=x_1/x_3$, $z=x_2/x_3$. The maps into the middle space become the two closed immersions defined by $x$ and $y$ in $B=R[x,y,z]/(z^2-f-xy)$. The free basis $1,z$ over $R[x,y]$ makes $y$ regular before and after setting $x=0$. Thus the two-term free resolution of $B/(y)$ stays exact in positive degree after tensoring with $B/(x)$, with quotient $R[z]/(z^2-f)$. The first label is $z$ and the return label is $-z$. These equations also hold when $f=0$. The first projection identifies $Z$ with $T$, so the outer map $e$ is the exchange graph under that identification.
 
 **Comparison to relative Chow.** In [relative composition](https://www.ma.imperial.ac.uk/~acorti/download/md-ich.pdf#page=6) take the refined pullback along the diagonal of the smooth middle space. Its support has the expected dimension $2(m+1)-(m+2)=m$. Near the intersection the two maps are Cartier immersions. The [proper intersection multiplicity formula](https://stacks.math.columbia.edu/tag/0B01) gives the fundamental cycle of the scheme intersection. The projection onto $W$ pushes it to the graph with degree one. This proves $JI=e_*[Z]=F$ and hence $-I p^-J=-I p^-I^t$. Only the last substitution uses the divisor argument.
 
-**Lean boundary.** The [local square](../HodgeConjecture/Correspondence/MovedRuling.lean) and [exact sequences](../HodgeConjecture/Correspondence/RulingIntersection.lean) work over an arbitrary commutative ring. The graph computation keeps the scheme structure. The [global gluing](../HodgeConjecture/Correspondence/RulingCharts.lean) takes the cartesian charts and label identifications on a cover as input. If $T$ is reduced then $Z$ is reduced and its degree-$m$ generic stalk lengths are one. [The computed product](../HodgeConjecture/Correspondence/MovedIncidence.lean) uses the finite push of that fundamental cycle. Its identification with the product of a given composition law is an explicit hypothesis in `surface_of_moved`. Constructing the projective family, realizing the charts and proving the divisor and refined composition formulas remain written steps.
+**Lean boundary.** The [local square](../HodgeConjecture/Correspondence/MovedRuling.lean) and [exact sequences](../HodgeConjecture/Correspondence/RulingIntersection.lean) work over an arbitrary commutative ring. The graph computation keeps the scheme structure. The [global gluing](../HodgeConjecture/Correspondence/RulingCharts.lean) takes the cartesian charts and label identifications on a cover as input. If $T$ is reduced then $Z$ is reduced and its degree-$m$ generic stalk lengths are one. [The computed product](../HodgeConjecture/Correspondence/MovedIncidence.lean) uses the finite push of that fundamental cycle. Its identification with the product of a given composition law is an explicit hypothesis in `surface_of_moved`.
+
+The [divisor calculation](../HodgeConjecture/Correspondence/RulingDivisor.lean) takes two prime supports on an integral Noetherian scheme with a dimension function, one reference chart and compatible charts at the generic points of all prime divisors. It derives the rational function and the integral relation. The [transpose theorem](../HodgeConjecture/Correspondence/RulingTranspose.lean) uses the actual pullback symmetry and the two closed immersions. It requires integral sources and return product, the dimensions and codimensions above, and the chart data for the two image supports. The [affine line quotients](../HodgeConjecture/Correspondence/PrimeLines.lean) supply the equations on $t=1$ via `Chart.ofLines` given a section-ring identification matching the two kernels. The global projective construction, its integrality and chart identifications, and the refined composition comparison remain written steps.
 
 ## Relative comparison for the family of §9
 

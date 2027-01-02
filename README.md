@@ -542,8 +542,13 @@ moving the return line gives an intersection isomorphic to the cover.
 The [checked calculation](paper/PARITY.md#13--moving-the-return-incidence)
 identifies the push of its fundamental cycle with the exchange graph,
 including over ramification, given the local chart data and a reduced
-cover. The geometric comparison with relative composition and the
-divisor argument for moving the transpose are written steps.
+cover. The [transpose theorem](HodgeConjecture/Correspondence/RulingTranspose.lean)
+proves that the moved return and the outgoing incidence with factors
+exchanged define the same rational Chow class. It uses integral
+incidence sources, an integral return product, prime image supports,
+the indicated degrees and [compatible charts in codimension one](paper/FINITE-COVER.md#moving-the-return-incidence).
+The projective construction of those charts and the comparison with
+relative composition remain open in Lean.
 
 ## What remains open
 
