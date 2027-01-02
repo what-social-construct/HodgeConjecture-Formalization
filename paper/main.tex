@@ -782,4 +782,67 @@ with the degree shift of \S10. The
 \href{https://github.com/what-social-construct/HodgeConjecture-Formalization/blob/main/paper/FINITE-COVER.md}{geometric comparison}
 still requires the graph and intersection formulas for this composition.
 Coefficient evaluation alone does not compute scheme multiplicities.
+\chapterline{13}{Moving the return incidence}
+For the bundle of \S9 we compute the mixed product on the total
+space by replacing the transpose with a different line in the same ruling.
+Write $m=\dim S$, $T=\{v^2=f\}$ and $F=\Gamma_{\tau}$ for the graph
+of $v\mapsto -v$. On the two copies of $T$ use coordinates $v,w$.
+Take the incidences
+\[
+ I_v:\ x_0=0,\quad x_2=v x_3,\qquad
+ J_w:\ x_1=0,\quad x_2=-w x_3.
+\]
+Each is a $\mathbf P^1$-bundle over $T$. Regard $I$ as a correspondence
+from $T$ to $X$ and $J$ as one from $X$ to $T$.
+
+\topic{Why the move preserves the class}
+On $T\times_S X$ put $a=x_2-wx_3$ and $b=x_2+wx_3$. Then
+$ab=x_0x_1$. The sections $a$ and $x_1$ have the same twist. Write
+$K=\{x_1=a=0\}$. Their divisors are $I+K$ and $K+J$, respectively,
+after putting the cover first in both products. Each component occurs
+once on the smooth generic quadric. Both sections cut curves on every
+fiber, so neither has a vertical divisor. In particular, the doubled
+line over the branch divisor has codimension two in the total space. Thus
+$\operatorname{div}(a/x_1)=I-J$ in this ordering, so $J=I^t$ in Chow.
+
+\topic{The intersection}
+On $Z=I\times_X J$ we have $x_0=x_1=0$ and $x_2=v x_3$.
+The coordinates generate the unit ideal locally, so $x_3$ is a unit. Trivialize the line bundle over
+$\operatorname{Spec} R$ and set $x_3=1$. Put $x=x_0$, $y=x_1$,
+$z=x_2$. The two maps to the middle chart cut out $x=0$ and $y=0$ in
+\[
+ B=R[x,y,z]/(z^2-f-xy),\qquad B/(x,y)=R[z]/(z^2-f).
+\]
+The ring $B$ is free of rank two over $R[x,y]$. Multiplication by $y$
+is injective both on $B$ and on $B/(x)$. Hence the resolution for
+$y=0$ stays exact on $x=0$. The outer labels are $z,-z$, including
+over $f=0$. The first label identifies $Z$ with $T$ globally.
+\[
+ \begin{tikzcd}[column sep=3.8em,row sep=1.3em]
+ Z=I\times_X J \arrow[r,"e"] \arrow[d,"\sim"'] &
+ T\times_S T\\
+ T \arrow[ur,"{(1,\tau)}"'] &
+ \end{tikzcd}
+ \qquad
+ JI=e_*[Z]=F,\qquad P=-I p^-J.                              \tag{19}
+\]
+
+\topic{From the intersection to the summand}
+The dimension of $Z$ is $m=2(m+1)-\dim X$, as required for
+\href{https://www.ma.imperial.ac.uk/~acorti/download/md-ich.pdf\#page=6}{relative composition}.
+Near $Z$ the incidences are Cartier divisors in the smooth middle
+space. Their \href{https://stacks.math.columbia.edu/tag/0B01}{proper intersection}
+therefore gives the first equality in (19). Since $F p^-=-p^-$,
+the maps $I p^-$ and $-p^-J$ compose to $p^-$ on the cover and
+to $P$ on the family.
+
+\topic{What Lean checks}
+The \repo{HodgeConjecture/Correspondence/MovedIncidence.lean}
+proves the affine calculation and glues supplied local charts.
+For reduced $T$, the generic stalk lengths and pushforward degrees
+are one. This proves $e_*[Z]=F$.
+The construction of the projective charts and the divisor identity
+remain written steps. Given the graph action and the proper-intersection
+rule for the chosen composition, Lean obtains the sign summand
+of \S12 without using $J=I^t$.
 \end{document}

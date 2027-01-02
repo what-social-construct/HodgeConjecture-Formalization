@@ -537,6 +537,14 @@ requires a relative composition law, its graph action and the generic
 degrees of the mixed composite. These comparisons still need a geometric
 construction in Lean.
 
+For the [quadric bundle in §9](paper/FINITE-COVER.md#moving-the-return-incidence),
+moving the return line gives an intersection isomorphic to the cover.
+The [checked calculation](paper/PARITY.md#13--moving-the-return-incidence)
+identifies the push of its fundamental cycle with the exchange graph,
+including over ramification, given the local chart data and a reduced
+cover. The geometric comparison with relative composition and the
+divisor argument for moving the transpose are written steps.
+
 ## What remains open
 
 - Compare the intrinsic point normalization with the classical

@@ -194,6 +194,24 @@ Let $S$ be Noetherian and locally of finite type over $k$, with $\delta(s)=\oper
 
 The coefficient construction uses **reduced** graph cycles. The identification with fundamental multiplicities and flat generic restriction needs geometric hypotheses such as the smooth base and generically étale cover of §10. For the family one still needs the relative composition, its graph formula and the generic intersection comparison for the chosen incidences. No detection or lifting theorem for arbitrary Hodge directions follows from this example.
 
+## §13 · Moving the return incidence
+
+[Manuscript](realization-square.pdf#page=13) · [Calculation on the total space](FINITE-COVER.md#moving-the-return-incidence)
+
+All rows are in the default build. Use `Incidence.RulingEquations`, `Incidence.MovedRuling`, `SchemeCycles.TopChow` and `Incidence.PairOver` under `HodgeConjecture`. Write $B=R[x,y,z]/(z^2-f-xy)$ and $C=R[v]/(v^2-f)$ over a commutative ring $R$.
+
+| Step | Checked Lean declarations | Hypotheses and scope |
+|---|---|---|
+| Equations | [`coordinate_equations` · `coordinate_labels` · `ker_left` · `ker_right` · `ker_zeroSection` · `x_regular` · `y_regular` · `left_y_regular`](../HodgeConjecture/Correspondence/RulingEquations.lean) | The two quotients of $B$ cut out $x=0$ and $y=0$. Both elements are regular and $y$ stays regular modulo $x$. |
+| Intersection | [`right_resolution` · `restrict_multiplication` · `restricted_resolution` · `ker_intersection` · `koszul_resolution`](../HodgeConjecture/Correspondence/RulingIntersection.lean) | The resolution for $y=0$ stays exact after restriction. The augmented Koszul sequence $0\to B\to B^2\to B\to C\to0$ is exact. |
+| Scheme square | [`ring_square` · `square` · `swap_square` · `outer_graph` · `outer_closed`](../HodgeConjecture/Correspondence/MovedRuling.lean) | The affine fiber product is $\operatorname{Spec} C$. The outer map is the graph of $v\mapsto -v$ as a scheme morphism, even with nilpotents. |
+| Gluing | [`last_unit` · `Chart` · `Chart.identify` · `first_iso` · `second_eq`](../HodgeConjecture/Correspondence/RulingCharts.lean) | The last homogeneous coordinate is a unit at a meeting. Given the two local maps, their cartesian square, the label equations and local deck action on a cover of $T$, the first projection $Z\to T$ is an isomorphism. The second is the first followed by exchange. |
+| Multiplicities | [`stalk_length` · `fundamental_eq` · `pushReduced_val`](../HodgeConjecture/Correspondence/TopMultiplicity.lean) · [`pushReduced_eq` · `pushReduced_exchange`](../HodgeConjecture/Correspondence/GraphImage.lean) | On a reduced Noetherian source with grading bounded by $m$, the degree-$m$ fundamental cycle has generic stalk lengths one. A closed immersion contributes residue degree one on each image component. |
+| (19), image | [`graph_factor` · `affine_image` · `imageClass_eq` · `image_representative` · `image_exchange`](../HodgeConjecture/Correspondence/RulingImage.lean) | For a finite cover over a Noetherian base locally of finite type over a field with grading bounded by $m$, the reduced image class is the reduced graph. This precedes the choice of generic sheets. Reducedness of $T$ identifies the pushed representative with the push of the fundamental cycle of $Z$. |
+| (19), product | [`closedClass` · `endpoints` · `movedProduct_eq` · `outgoing` · `returning` · `surface_of_moved`](../HodgeConjecture/Correspondence/MovedIncidence.lean) | With the §12 cover data, reduced $T$ and the charts on the fiber product of two incidences, the push of its fundamental cycle is $F$. For $I,J$ use reduced Noetherian sources embedded as closed subschemes in the mixed products with grading bounded by $m+1$. The summand theorem requires a composition law, its exchange action and the proper-intersection formula for this pair. |
+
+**Scope.** The computed product is attached to these representatives. Lean still needs the projective charts of §9 and the graph and proper-intersection rules for a relative composition descending through rational equivalence. The divisor argument identifying the moved return with the transpose is written separately. The checked summand theorem does not use that identity.
+
 ## Verification and limits
 
 [Challenge](../Challenge.lean) states the five [configured targets](../comparator.json) using Mathlib alone. [Solution](../Solution.lean) exports the proofs. The image and coverage statements unpack the square into two idempotents and their commuting equation.

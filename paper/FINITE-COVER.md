@@ -110,6 +110,31 @@ Apply the first test with $C$ the unit. Flipping a row of $F$ gives the diagonal
 
 **Remaining geometric input.** The [graph formula on representatives](../HodgeConjecture/Correspondence/GenericIncidence.lean) suffices for the first test when $\tau$ is involutive. For the second, compare the generic coefficient of the relative composite with the intersection degree of the two restricted incidences on the split quadric. [The degree calculation](rulings/RulingFamily.lean) supplies the numerical answer over each splitting field. Constructing relative diagonal composition and proving these comparisons remain open in Lean. The top coefficient test reads reduced supports. For the smooth base and generically étale cover of §10, the extended generic points have multiplicity one. Mere coverage of points would allow nilpotents.
 
+## Moving the return incidence
+
+[Section 13](realization-square.pdf#page=13) gives a direct calculation for the [family of §9](QUADRIC-FAMILY.md). Use function order, so $JI$ goes from $T$ through $X$ and back to $T$. Choose the two representatives
+
+$$
+ I_v=\{x_0=0,\ x_2=v x_3\},\qquad
+ J_w=\{x_1=0,\ x_2=-w x_3\}.
+$$
+
+**Moving the transpose.** Put the cover first in both mixed products. On $T\times_S X$ write $a=x_2-wx_3$, $b=x_2+wx_3$ and $K=\{x_1=a=0\}$. Both $w x_3$ and $x_2$ have the same twist as $x_1$, so $a/x_1$ is a global rational function. On each component the identity $ab=x_0x_1$ gives
+
+$$
+ \operatorname{div}(a)=I+K,\qquad
+ \operatorname{div}(x_1)=K+J,\qquad
+ \operatorname{div}(a/x_1)=I-J .
+$$
+
+The first two divisors are divisors of sections. The two lines in each are distinct with multiplicity one at the generic point of the cover. Every fiber of each divisor has dimension one. Consequently the loci over the branch divisor have codimension at least two in the total space, even where the fiber has a doubled line. There are no additional vertical terms. After transposition $J=I^t$ in Chow.
+
+**Computing the meeting.** The incidence spaces are smooth projective line bundles over $T$. On $Z=I\times_X J$, the two vanishing coordinates and $x_2=v x_3$ imply that $x_3$ locally generates the unit ideal. On this chart, trivializing $L$ over $\operatorname{Spec}R$, use $x=x_0/x_3$, $y=x_1/x_3$, $z=x_2/x_3$. The maps into the middle space become the two closed immersions defined by $x$ and $y$ in $B=R[x,y,z]/(z^2-f-xy)$. The free basis $1,z$ over $R[x,y]$ makes $y$ regular before and after setting $x=0$. Thus the two-term free resolution of $B/(y)$ stays exact in positive degree after tensoring with $B/(x)$, with quotient $R[z]/(z^2-f)$. The first label is $z$ and the return label is $-z$. These equations also hold when $f=0$. The first projection identifies $Z$ with $T$, so the outer map $e$ is the exchange graph under that identification.
+
+**Comparison to relative Chow.** In [relative composition](https://www.ma.imperial.ac.uk/~acorti/download/md-ich.pdf#page=6) take the refined pullback along the diagonal of the smooth middle space. Its support has the expected dimension $2(m+1)-(m+2)=m$. Near the intersection the two maps are Cartier immersions. The [proper intersection multiplicity formula](https://stacks.math.columbia.edu/tag/0B01) gives the fundamental cycle of the scheme intersection. The projection onto $W$ pushes it to the graph with degree one. This proves $JI=e_*[Z]=F$ and hence $-I p^-J=-I p^-I^t$. Only the last substitution uses the divisor argument.
+
+**Lean boundary.** The [local square](../HodgeConjecture/Correspondence/MovedRuling.lean) and [exact sequences](../HodgeConjecture/Correspondence/RulingIntersection.lean) work over an arbitrary commutative ring. The graph computation keeps the scheme structure. The [global gluing](../HodgeConjecture/Correspondence/RulingCharts.lean) takes the cartesian charts and label identifications on a cover as input. If $T$ is reduced then $Z$ is reduced and its degree-$m$ generic stalk lengths are one. [The computed product](../HodgeConjecture/Correspondence/MovedIncidence.lean) uses the finite push of that fundamental cycle. Its identification with the product of a given composition law is an explicit hypothesis in `surface_of_moved`. Constructing the projective family, realizing the charts and proving the divisor and refined composition formulas remain written steps.
+
 ## Relative comparison for the family of §9
 
 Use the [specific coordinates of §9](QUADRIC-FAMILY.md), with $U=S\setminus V(f)$, $T=\{v^2=f\}$, $\tau(v)=-v$ and $\sigma(x_2)=-x_2$. Here choose the **explicit** incidence on $T\times_S X$ cut out by $x_0=0$, $x_2=v x_3$. It is a projective line bundle over $T$, hence the closure of its restriction over $U$. Put $E=(\Delta_X-\Gamma_\sigma)/2$ in $\mathrm{CH}_4(X\times_S X)$. We claim
@@ -140,4 +165,4 @@ For other families the output across the discriminant is a summand of the smooth
 
 ## Verification record
 
-The [parity table, §10](PARITY.md#10--extending-the-ruling-projector) and [§12](PARITY.md#12--descending-the-ruling-pairing) link to the audited declarations. Lean proves the boundary vanishing and restriction isomorphism for rational Chow groups, and constructs the projector and isomorphism of summands given compatible composition. It derives the signed normalization from the sheet pairing and proves the comparison criterion from equivariance, agreement over the open and fixed boundary action. The geometric operations supplying those hypotheses, the plane family and its intersection calculation, the cone action on Chow, and the Betti identification above are written arguments. The [separate split proof](INCIDENCE.md) verifies the mixed classes, their geometric degrees and the kernel comparison for a single split surface against the pinned research checkout. It leaves the relative diagonal operation as a geometric input.
+The [parity table, §10](PARITY.md#10--extending-the-ruling-projector), [§12](PARITY.md#12--descending-the-ruling-pairing) and [§13](PARITY.md#13--moving-the-return-incidence) link to the audited declarations. Lean proves the boundary vanishing and restriction isomorphism for rational Chow groups, and constructs the projector and isomorphism of summands given compatible composition. It derives the signed normalization from the sheet pairing and proves the comparison criterion from equivariance, agreement over the open and fixed boundary action. The geometric operations supplying those hypotheses, the plane family and its intersection calculation, the cone action on Chow, and the Betti identification above are written arguments. The [separate split proof](INCIDENCE.md) verifies the mixed classes, their geometric degrees and the kernel comparison for a single split surface against the pinned research checkout. It leaves the relative diagonal operation as a geometric input.

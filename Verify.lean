@@ -104,6 +104,14 @@ import all HodgeConjecture.Correspondence.CoverConvolution
 import all HodgeConjecture.Correspondence.SheetDescent
 import all HodgeConjecture.Correspondence.ExchangePushforward
 import all HodgeConjecture.Correspondence.GenericIncidence
+import all HodgeConjecture.Correspondence.RulingEquations
+import all HodgeConjecture.Correspondence.RulingIntersection
+import all HodgeConjecture.Correspondence.MovedRuling
+import all HodgeConjecture.Correspondence.GraphImage
+import all HodgeConjecture.Correspondence.RulingCharts
+import all HodgeConjecture.Correspondence.TopMultiplicity
+import all HodgeConjecture.Correspondence.RulingImage
+import all HodgeConjecture.Correspondence.MovedIncidence
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 
@@ -551,6 +559,110 @@ run_cmd do
   let tpExchangeOfPushforward := `HodgeConjecture.Incidence.PairOver.exchange_of_pushforward
   let tpExchangeLaws := `HodgeConjecture.Incidence.PairOver.exchange_laws
   let tpSurfaceOfGeneric := `HodgeConjecture.Incidence.PairOver.surface_of_generic
+  let rmEqCover := `HodgeConjecture.Incidence.RulingEquations.Cover
+  let rmEqLine := `HodgeConjecture.Incidence.RulingEquations.Line
+  let rmEqSurface := `HodgeConjecture.Incidence.RulingEquations.Surface
+  let rmEqX := `HodgeConjecture.Incidence.RulingEquations.x
+  let rmEqY := `HodgeConjecture.Incidence.RulingEquations.y
+  let rmEqSpecialize := `HodgeConjecture.Incidence.RulingEquations.specialize
+  let rmEqSpecializeSurjective := `HodgeConjecture.Incidence.RulingEquations.specialize_surjective
+  let rmEqKerSpecialize := `HodgeConjecture.Incidence.RulingEquations.ker_specialize
+  let rmEqLeft := `HodgeConjecture.Incidence.RulingEquations.left
+  let rmEqRight := `HodgeConjecture.Incidence.RulingEquations.right
+  let rmEqZeroSection := `HodgeConjecture.Incidence.RulingEquations.zeroSection
+  let rmEqLeftSurjective := `HodgeConjecture.Incidence.RulingEquations.left_surjective
+  let rmEqRightSurjective := `HodgeConjecture.Incidence.RulingEquations.right_surjective
+  let rmEqZeroSectionSurjective := `HodgeConjecture.Incidence.RulingEquations.zeroSection_surjective
+  let rmEqBothLegs := `HodgeConjecture.Incidence.RulingEquations.both_legs
+  let rmEqLeftY := `HodgeConjecture.Incidence.RulingEquations.left_y
+  let rmEqRightY := `HodgeConjecture.Incidence.RulingEquations.right_y
+  let rmEqCoordinateEquations := `HodgeConjecture.Incidence.RulingEquations.coordinate_equations
+  let rmEqCoordinateLabels := `HodgeConjecture.Incidence.RulingEquations.coordinate_labels
+  let rmEqKerLeft := `HodgeConjecture.Incidence.RulingEquations.ker_left
+  let rmEqKerRight := `HodgeConjecture.Incidence.RulingEquations.ker_right
+  let rmEqKerZeroSection := `HodgeConjecture.Incidence.RulingEquations.ker_zeroSection
+  let rmEqXRegular := `HodgeConjecture.Incidence.RulingEquations.x_regular
+  let rmEqLeftYRegular := `HodgeConjecture.Incidence.RulingEquations.left_y_regular
+  let rmEqYRegular := `HodgeConjecture.Incidence.RulingEquations.y_regular
+  let rmEqRightResolution := `HodgeConjecture.Incidence.RulingEquations.right_resolution
+  let rmEqRestrictMultiplication := `HodgeConjecture.Incidence.RulingEquations.restrict_multiplication
+  let rmEqRestrictedResolution := `HodgeConjecture.Incidence.RulingEquations.restricted_resolution
+  let rmEqKoszul₂ := `HodgeConjecture.Incidence.RulingEquations.koszul₂
+  let rmEqKoszul₁ := `HodgeConjecture.Incidence.RulingEquations.koszul₁
+  let rmEqKoszulInjective := `HodgeConjecture.Incidence.RulingEquations.koszul_injective
+  let rmEqKoszulExact := `HodgeConjecture.Incidence.RulingEquations.koszul_exact
+  let rmEqKerIntersection := `HodgeConjecture.Incidence.RulingEquations.ker_intersection
+  let rmEqKoszulAugmentation := `HodgeConjecture.Incidence.RulingEquations.koszul_augmentation
+  let rmEqKoszulResolution := `HodgeConjecture.Incidence.RulingEquations.koszul_resolution
+  let rmPushReduced := `HodgeConjecture.SchemeCycles.TopChow.pushReduced
+  let rmPushReducedEq := `HodgeConjecture.SchemeCycles.TopChow.pushReduced_eq
+  let rmMemGenericPoints := `HodgeConjecture.SchemeCycles.TopChow.mem_genericPoints
+  let rmStalkLength := `HodgeConjecture.SchemeCycles.TopChow.stalk_length
+  let rmFundamental := `HodgeConjecture.SchemeCycles.TopChow.fundamental
+  let rmFundamentalEq := `HodgeConjecture.SchemeCycles.TopChow.fundamental_eq
+  let rmPushReducedVal := `HodgeConjecture.SchemeCycles.TopChow.pushReduced_val
+  let rmClosedClass := `HodgeConjecture.SchemeCycles.TopChow.closedClass
+  let rmClosedClassTop := `HodgeConjecture.SchemeCycles.TopChow.closedClass_top
+  let rmPushReducedExchange := `HodgeConjecture.Incidence.RulingCover.pushReduced_exchange
+  let rmBase := `HodgeConjecture.Incidence.MovedRuling.base
+  let rmCover := `HodgeConjecture.Incidence.MovedRuling.cover
+  let rmLine := `HodgeConjecture.Incidence.MovedRuling.line
+  let rmSurface := `HodgeConjecture.Incidence.MovedRuling.surface
+  let rmProjection := `HodgeConjecture.Incidence.MovedRuling.projection
+  let rmFinite := `HodgeConjecture.Incidence.MovedRuling.finite
+  let rmSwap := `HodgeConjecture.Incidence.MovedRuling.swap
+  let rmSwapOver := `HodgeConjecture.Incidence.MovedRuling.swap_over
+  let rmSwapSquare := `HodgeConjecture.Incidence.MovedRuling.swap_square
+  let rmLabel := `HodgeConjecture.Incidence.MovedRuling.label
+  let rmMovedLabel := `HodgeConjecture.Incidence.MovedRuling.movedLabel
+  let rmFirst := `HodgeConjecture.Incidence.MovedRuling.first
+  let rmSecond := `HodgeConjecture.Incidence.MovedRuling.second
+  let rmOrigin := `HodgeConjecture.Incidence.MovedRuling.origin
+  let rmFirstClosed := `HodgeConjecture.Incidence.MovedRuling.first_closed
+  let rmSecondClosed := `HodgeConjecture.Incidence.MovedRuling.second_closed
+  let rmOriginLabel := `HodgeConjecture.Incidence.MovedRuling.origin_label
+  let rmOriginMoved := `HodgeConjecture.Incidence.MovedRuling.origin_moved
+  let rmRingSquare := `HodgeConjecture.Incidence.MovedRuling.ring_square
+  let rmSquare := `HodgeConjecture.Incidence.MovedRuling.square
+  let rmIntersection := `HodgeConjecture.Incidence.MovedRuling.intersection
+  let rmToBase := `HodgeConjecture.Incidence.MovedRuling.toBase
+  let rmFirstOver := `HodgeConjecture.Incidence.MovedRuling.first_over
+  let rmSecondOver := `HodgeConjecture.Incidence.MovedRuling.second_over
+  let rmOuter := `HodgeConjecture.Incidence.MovedRuling.outer
+  let rmOuterGraph := `HodgeConjecture.Incidence.MovedRuling.outer_graph
+  let rmOuterEq := `HodgeConjecture.Incidence.MovedRuling.outer_eq
+  let rmOuterClosed := `HodgeConjecture.Incidence.MovedRuling.outer_closed
+  let rmOuterRange := `HodgeConjecture.Incidence.MovedRuling.outer_range
+  let rmLastUnit := `HodgeConjecture.Incidence.MovedRuling.last_unit
+  let rmChart := `HodgeConjecture.Incidence.MovedRuling.Chart
+  let rmChartIdentify := `HodgeConjecture.Incidence.MovedRuling.Chart.identify
+  let rmChartIdentifyLeft := `HodgeConjecture.Incidence.MovedRuling.Chart.identify_left
+  let rmChartIdentifyRight := `HodgeConjecture.Incidence.MovedRuling.Chart.identify_right
+  let rmChartIdentifySource := `HodgeConjecture.Incidence.MovedRuling.Chart.identify_source
+  let rmChartIdentifyTarget := `HodgeConjecture.Incidence.MovedRuling.Chart.identify_target
+  let rmChartSourceIso := `HodgeConjecture.Incidence.MovedRuling.Chart.source_iso
+  let rmChartLabelEq := `HodgeConjecture.Incidence.MovedRuling.Chart.label_eq
+  let rmFirstIso := `HodgeConjecture.Incidence.MovedRuling.first_iso
+  let rmSecondEq := `HodgeConjecture.Incidence.MovedRuling.second_eq
+  let rmCharts := `HodgeConjecture.Incidence.MovedRuling.Charts
+  let rmGraphFactor := `HodgeConjecture.Incidence.MovedRuling.graph_factor
+  let rmClosed := `HodgeConjecture.Incidence.MovedRuling.closed
+  let rmGraphRange := `HodgeConjecture.Incidence.MovedRuling.graph_range
+  let rmImageClass := `HodgeConjecture.Incidence.MovedRuling.imageClass
+  let rmImageClassEq := `HodgeConjecture.Incidence.MovedRuling.imageClass_eq
+  let rmImageExchange := `HodgeConjecture.Incidence.MovedRuling.image_exchange
+  let rmReducedOfCover := `HodgeConjecture.Incidence.MovedRuling.reduced_of_cover
+  let rmImageRepresentative := `HodgeConjecture.Incidence.MovedRuling.image_representative
+  let rmAffineImage := `HodgeConjecture.Incidence.MovedRuling.affine_image
+  let rmMiddleLeft := `HodgeConjecture.Incidence.PairOver.middleLeft
+  let rmMiddleRight := `HodgeConjecture.Incidence.PairOver.middleRight
+  let rmMeeting := `HodgeConjecture.Incidence.PairOver.meeting
+  let rmEndpoints := `HodgeConjecture.Incidence.PairOver.endpoints
+  let rmMovedProduct := `HodgeConjecture.Incidence.PairOver.movedProduct
+  let rmMovedProductEq := `HodgeConjecture.Incidence.PairOver.movedProduct_eq
+  let rmOutgoing := `HodgeConjecture.Incidence.PairOver.outgoing
+  let rmReturning := `HodgeConjecture.Incidence.PairOver.returning
+  let rmSurfaceOfMoved := `HodgeConjecture.Incidence.PairOver.surface_of_moved
   let imageStatement := `HodgeConjecture.RealizationSquare.map_range_of_commutes
   let coverageStatement := `HodgeConjecture.RealizationSquare.coverage_iff_of_commutes
   let targets := [offDiagonal, imageStatement, coverageStatement, projectorLift, criterion]
@@ -745,6 +857,52 @@ run_cmd do
   checkUses tpExchangeLaws [tpExt, tpEntryDiagonal, tpEntryExchange]
   checkUses tpSurfaceOfGeneric [tpExchangeLaws, tpExt, mnSurfaceProjector,
     mnFactorProjectorIdem, mnFactorSummandIso]
+  checkUses rmEqCoordinateEquations [`QuadraticAlgebra.omega_mul_omega_eq_algebraMap]
+  checkUses rmEqCoordinateLabels [rmEqLeft, rmEqRight, rmEqZeroSection, `starRingEnd]
+  checkUses rmEqKerLeft [rmEqKerSpecialize]
+  checkUses rmEqKerRight [rmEqKerSpecialize]
+  checkUses rmEqKerZeroSection [rmEqKerSpecialize, rmEqLeftY]
+  checkUses rmEqRightResolution [rmEqYRegular, rmEqKerRight, rmEqRightSurjective]
+  checkUses rmEqRestrictedResolution [rmEqLeftYRegular, rmEqKerZeroSection, rmEqZeroSectionSurjective]
+  checkUses rmEqKoszulExact [rmEqKerLeft, rmEqXRegular, rmEqLeftYRegular]
+  checkUses rmEqKerIntersection [rmEqRestrictedResolution, rmEqKerLeft, rmEqLeftSurjective]
+  checkUses rmEqKoszulAugmentation [rmEqKerIntersection]
+  checkUses rmEqKoszulResolution [rmEqKoszulInjective, rmEqKoszulExact, rmEqKoszulAugmentation]
+  checkUses rmRingSquare [rmEqBothLegs, rmEqKerZeroSection, rmEqRightY, rmEqRightSurjective,
+    rmEqZeroSectionSurjective]
+  checkUses rmSquare [rmRingSquare]
+  checkUses rmOuter [rmFirstOver, rmSecondOver]
+  checkUses rmOuterGraph [rmOriginLabel, rmOriginMoved]
+  checkUses rmOuterEq [rmOuterGraph]
+  checkUses rmOuterRange [rmOuterEq, rmOuterGraph]
+  checkUses rmChartIdentify [rmSquare]
+  checkUses rmChartIdentifySource [rmChartIdentifyLeft, rmOriginLabel]
+  checkUses rmChartIdentifyTarget [rmChartIdentifyRight, rmOriginMoved]
+  checkUses rmFirstIso [rmChartSourceIso]
+  checkUses rmSecondEq [rmChartLabelEq]
+  checkUses rmGraphFactor [rmFirstIso, rmSecondEq]
+  checkUses rmGraphRange [rmGraphFactor]
+  checkUses rmPushReduced [`HodgeConjecture.SchemeCycles.finitePushforward]
+  checkUses rmPushReducedEq [tpTopAtPointClass, tpTopAtPointReduced,
+    `HodgeConjecture.SchemeCycles.finitePushforward_apply_pointSupport,
+    `HodgeConjecture.SchemeCycles.finitePushforwardDegree_of_isClosedImmersion]
+  checkUses rmPushReducedExchange [rmPushReducedEq]
+  checkUses rmStalkLength [rmMemGenericPoints, `Module.length_eq_one]
+  checkUses rmFundamental [`Module.length, tpTopClassEquiv, tpTopCoordinates]
+  checkUses rmFundamentalEq [rmStalkLength]
+  checkUses rmPushReducedVal [rmFundamentalEq]
+  checkUses rmImageClass [rmPushReduced]
+  checkUses rmImageClassEq [rmPushReducedEq, rmGraphRange]
+  checkUses rmImageExchange [rmPushReducedExchange, rmGraphRange]
+  checkUses rmImageRepresentative [rmPushReducedVal]
+  checkUses rmAffineImage [rmPushReducedEq, rmOuterRange]
+  checkUses rmClosedClass [rmFundamental, `HodgeConjecture.SchemeCycles.finitePushforward]
+  checkUses rmClosedClassTop [rmPushReducedVal]
+  checkUses rmMovedProduct [rmClosedClass, rmReducedOfCover, rmClosed]
+  checkUses rmMovedProductEq [rmClosedClassTop, rmImageExchange]
+  checkUses rmOutgoing [rmClosedClass]
+  checkUses rmReturning [rmClosedClass]
+  checkUses rmSurfaceOfMoved [rmMovedProductEq, tpSurfaceOfGeneric, tpEntryExchange]
   checkUses assemble [chosenSquare, squareKernel, periods]
   checkUses geometric [assemble, positive, connected]
   checkUses geometricPiece [geometric, transfer]
@@ -926,6 +1084,41 @@ run_cmd do
       tpEntryDescend, tpChangeFirstSquare, tpFirstIso,
       tpPushFirst, tpExchangePush, tpExchangeAction,
       tpExchangeOfPushforward, tpExchangeLaws, tpSurfaceOfGeneric,
+      rmEqCoordinateEquations, rmEqCoordinateLabels,
+      rmEqCover, rmEqLine, rmEqSurface,
+      rmEqX, rmEqY, rmEqSpecialize,
+      rmEqSpecializeSurjective, rmEqKerSpecialize, rmEqLeft,
+      rmEqRight, rmEqZeroSection, rmEqLeftSurjective,
+      rmEqRightSurjective, rmEqZeroSectionSurjective, rmEqBothLegs,
+      rmEqLeftY, rmEqRightY, rmEqKerLeft,
+      rmEqKerRight, rmEqKerZeroSection, rmEqXRegular,
+      rmEqLeftYRegular, rmEqYRegular, rmEqRightResolution,
+      rmEqRestrictMultiplication, rmEqRestrictedResolution, rmEqKoszul₂,
+      rmEqKoszul₁, rmEqKoszulInjective, rmEqKoszulExact,
+      rmEqKerIntersection, rmEqKoszulAugmentation, rmEqKoszulResolution,
+      rmPushReduced, rmPushReducedEq, rmMemGenericPoints,
+      rmStalkLength, rmFundamental, rmFundamentalEq,
+      rmPushReducedVal, rmClosedClass, rmClosedClassTop,
+      rmPushReducedExchange, rmBase, rmCover,
+      rmLine, rmSurface, rmProjection,
+      rmFinite, rmSwap, rmSwapOver,
+      rmSwapSquare, rmLabel, rmMovedLabel,
+      rmFirst, rmSecond, rmOrigin,
+      rmFirstClosed, rmSecondClosed, rmOriginLabel,
+      rmOriginMoved, rmRingSquare, rmSquare,
+      rmIntersection, rmToBase, rmFirstOver,
+      rmSecondOver, rmOuter, rmOuterGraph,
+      rmOuterEq, rmOuterClosed, rmOuterRange,
+      rmLastUnit, rmChart, rmChartIdentify,
+      rmChartIdentifyLeft, rmChartIdentifyRight, rmChartIdentifySource,
+      rmChartIdentifyTarget, rmChartSourceIso, rmChartLabelEq,
+      rmFirstIso, rmSecondEq, rmCharts,
+      rmGraphFactor, rmClosed, rmGraphRange,
+      rmImageClass, rmImageClassEq, rmImageExchange,
+      rmReducedOfCover, rmImageRepresentative, rmAffineImage,
+      rmMiddleLeft, rmMiddleRight, rmMeeting,
+      rmEndpoints, rmMovedProduct, rmMovedProductEq,
+      rmOutgoing, rmReturning, rmSurfaceOfMoved,
       residualDetect, residualGrow, residualLift, selectedLift, correctLift,
       otherSquare, projectedImage, fullImage, part, obstruction, obsLift, obs,
       splitCoverage, signedProjector, signIdem, signRange, testSplit,

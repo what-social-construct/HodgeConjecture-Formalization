@@ -117,6 +117,13 @@ sources:
       Section 3.1 gives the relative composition and grading conventions
       used in the written extension theorem. Compatible composition on
       the Chow groups remains an input to the Lean construction.
+  - title: "Computing intersection multiplicities"
+    location: "https://stacks.math.columbia.edu/tag/0B01"
+    relationship: "background"
+    note: >-
+      Lemma 43.16.1 supplies the classical proper-intersection step in
+      section 13. Lean computes the local equations, exact resolutions
+      and push of the intersection cycle given the chart identifications.
   - title: "The Algebraic and Geometric Theory of Quadratic Forms"
     authors: ["Richard Elman", "Nikita Karpenko", "Alexander Merkurjev"]
     location: "https://www.math.ucla.edu/~rse/old_book/Kniga.pdf#page=308"
